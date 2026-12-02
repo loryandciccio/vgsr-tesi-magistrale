@@ -114,5 +114,6 @@ Le impostazioni dei modelli e i budget sono riassunti nella Tabella 4.2 della te
 ## Note
 
 - Questa cartella è una selezione del progetto: non contiene i dati completi delle run, i dataset dei benchmark, le credenziali e i documenti di lavoro interni. Alcuni rapporti nominano file che non fanno parte di questa selezione.
+- I test automatici del codice non sono inclusi, perché in gran parte leggono i dataset dei benchmark; restano nell'archivio del progetto.
 - Rispetto alla versione originale sono stati tolti alcuni commenti e note interne, e l'indirizzo del servizio dei modelli è sostituito da un segnaposto. Per questo le impronte del codice e dei protocolli registrate nei protocolli e nei rapporti delle run si riferiscono alla versione originale, conservata nell'archivio del progetto.
 - I rapporti delle run riportano gli identificativi dei commit dell'archivio originale, che non fanno parte di questa cartella.
