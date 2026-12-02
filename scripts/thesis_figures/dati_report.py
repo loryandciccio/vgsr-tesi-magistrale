@@ -175,7 +175,7 @@ GUIDA = [
      'TravelPlanner, Qwen: senza archi o senza contesto 0--2 piani validi su 308, con entrambi 196'),
     ('La forma del grafo non è ovvia',
      'Ricavarla dai vincoli o usare la catena, non chiederla al modello',
-     'TravelPlanner: GM vale quanto GC con 1,4 chiamate in più; su Trip GV vale quanto GC, ma ogni decisione vede tutto il piano parziale'),
+     'TravelPlanner: GM non supera GC in modo misurabile e costa 1,4 chiamate in più; su Trip GV vale quanto GC, ma ogni decisione vede tutto il piano parziale'),
     ('Le opzioni ammesse si possono calcolare',
      'Candidati vincolanti con backtracking',
      'Trip: 63 punti in più della costruzione greedy'),
