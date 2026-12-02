@@ -53,7 +53,7 @@ La Tabella~\ref{tab:tp-ablazione} spiega il motivo, mostrando quante volte ogni 
 
 \begin{table}[t]
   \centering
-  \caption[Regole violate nell'ablazione di archi e contesto]{Piani consegnati che violano le regole principali nell'ablazione di archi e contesto (validation, Qwen). Gli archi eliminano le ripetizioni, il contesto l'alloggio mancante; solo GC li elimina entrambi.}
+  \caption[Regole violate nell'ablazione di archi e contesto]{Piani consegnati che violano le regole principali nell'ablazione di archi e contesto (validation, Qwen). Gli archi riducono le ripetizioni, il contesto l'alloggio mancante; solo GC li riduce entrambi, e con GC le ripetizioni scompaiono.}
   \label{tab:tp-ablazione}
   \input{tabelle/tp_ablazione_regole.tex}
 \end{table}
@@ -124,7 +124,7 @@ Per misurare quanto contribuisce ogni blocco del sistema si confrontano a coppie
 \begin{figure}[t]
   \centering
   \includegraphics[width=.85\textwidth]{figure/grafici/travelplanner_vincoli.pdf}
-  \caption[Controlli ufficiali superati per vincolo]{Percentuale dei piani consegnati che superano ciascun controllo del valutatore ufficiale (Qwen, 308 richieste). I vincoli \emph{hard} contano solo le richieste che li esprimono. Senza archi fra i giorni (GI) falliscono solo le ripetizioni; con GC restano il piano incompleto e il budget, che la riparazione corregge quasi del tutto.}
+  \caption[Controlli ufficiali superati per vincolo]{Percentuale dei piani consegnati che superano ciascun controllo del valutatore ufficiale (Qwen, 308 richieste). I vincoli \emph{hard} contano solo le richieste che li esprimono. Senza archi fra i giorni (GI) falliscono soprattutto i controlli che legano giorni diversi, come le ripetizioni; con GC restano il piano incompleto e il budget, che la riparazione corregge quasi del tutto.}
   \label{fig:tp-vincoli}
 \end{figure}
 
@@ -148,7 +148,7 @@ Fra i bracci selettivi le differenze sono piccole. RBC e RB differiscono di 0,3 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figure/grafici/riparazione_r4_r5.pdf}
-  \caption[Piani salvati da RB e RBC al crescere delle chiamate]{Quota dei piani da riparare salvati da RB e da RBC in funzione delle chiamate spese (Qwen). A budget pieno i due ordinamenti si equivalgono; RBC ne salva la maggior parte già entro 4 chiamate per piano, RB nessuno.}
+  \caption[Piani salvati da RB e RBC al crescere delle chiamate]{Quota dei piani da riparare salvati da RB e da RBC in funzione delle chiamate spese (Qwen). A budget pieno i due ordinamenti salvano quasi gli stessi piani; RBC ne salva la maggior parte già entro 4 chiamate per piano, RB quasi nessuno.}
   \label{fig:rip-rb-rbc}
 \end{figure}
 
@@ -171,7 +171,7 @@ Per la riparazione globale una spiegazione compatibile con i dati è opposta: ri
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figure/grafici/travelplanner_esiti.pdf}
-  \caption[Esito delle 308 richieste per configurazione]{Esito delle 308 richieste di tre giorni secondo il valutatore ufficiale. Quando il valutatore trova un errore \emph{commonsense} spesso non valuta i vincoli \emph{hard}, per cui le due classi di errore sono distinte. Con GC + RBC le richieste perdute sono quasi tutte non consegnate.}
+  \caption[Esito delle 308 richieste per configurazione]{Esito delle 308 richieste di tre giorni secondo il valutatore ufficiale. Quando il valutatore trova un errore \emph{commonsense} spesso non valuta i vincoli \emph{hard}, per cui le due classi di errore sono distinte. Con GC + RBC la maggior parte delle richieste perdute non è consegnata.}
   \label{fig:tp-esiti}
 \end{figure}
 
@@ -193,7 +193,7 @@ La Figura~\ref{fig:tp-difficolta} divide i risultati per livello di difficoltà.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figure/grafici/travelplanner_difficolta.pdf}
-  \caption[Piani validi per livello di difficoltà]{Piani validi per livello di difficoltà delle richieste, con Qwen e con GLM. L'LLM da solo perde gran parte dei piani validi passando dalle richieste facili a quelle difficili; con la riparazione selettiva la quota resta quasi costante.}
+  \caption[Piani validi per livello di difficoltà]{Piani validi per livello di difficoltà delle richieste, con Qwen e con GLM. L'LLM da solo perde gran parte dei piani validi passando dalle richieste facili a quelle difficili; con la riparazione selettiva la quota non scende con la difficoltà.}
   \label{fig:tp-difficolta}
 \end{figure}
 

@@ -10,7 +10,7 @@ La Figura~\ref{fig:contributi} mette a confronto il contributo dei blocchi nei d
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figure/grafici/contributi_blocchi.pdf}
-  \caption[Contributo dei blocchi nei due benchmark]{Piani validi in più aggiungendo ciascun blocco, in punti percentuali, e chiamate in più per richiesta, su TravelPlanner con Qwen (a) e su Trip (b). In entrambi il guadagno viene dal collegare le decisioni e dal filtrare le scelte; il grafo scelto dal modello o ricavato dai vincoli non aggiunge nulla; la riparazione che funziona è opposta nei due benchmark.}
+  \caption[Contributo dei blocchi nei due benchmark]{Piani validi in più aggiungendo ciascun blocco, in punti percentuali, e chiamate in più per richiesta su TravelPlanner con Qwen (a) e per record su Trip (b). In entrambi il guadagno viene dal collegare le decisioni e dal filtrare le scelte; il grafo scelto dal modello o ricavato dai vincoli non aggiunge nulla; la riparazione che funziona è opposta nei due benchmark.}
   \label{fig:contributi}
 \end{figure}
 
@@ -97,7 +97,7 @@ La Figura~\ref{fig:validita-costo} mette in relazione validità e costo delle co
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figure/grafici/costo_per_fase.pdf}
-  \caption[Tempo per fase nei due benchmark]{Secondi di attesa delle risposte per fase, in media per richiesta, su TravelPlanner con Qwen (a) e su Trip (b). La riparazione è mediata su tutte le richieste, comprese quelle che non la richiedono.}
+  \caption[Tempo per fase nei due benchmark]{Secondi di attesa delle risposte per fase, in media per richiesta su TravelPlanner con Qwen (a) e per record su Trip (b). La riparazione è mediata su tutti i casi, compresi quelli che non la richiedono.}
   \label{fig:costo-fase}
 \end{figure}
 
