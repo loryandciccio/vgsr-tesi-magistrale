@@ -1,0 +1,523 @@
+{
+ "note": "offline, from saved runs; request texts summarised, not copied",
+ "budget": {
+  "benchmark": "TravelPlanner",
+  "query": 692,
+  "request": "3 giorni, 2 persone, da Sioux Falls a Minneapolis, alloggio che accetta animali con stanze private, niente auto propria, budget 1.100 dollari",
+  "failing_at_start": [
+   "budget"
+  ],
+  "total_before": 1146.0,
+  "ceiling": 1100.0,
+  "total_after": 1052.0,
+  "rbc_rounds": [
+   {
+    "round": 1,
+    "decision": "rejected",
+    "calls": 1,
+    "regenerated": [
+     "bundle:03"
+    ],
+    "resolved": [],
+    "persisting": [
+     "budget"
+    ]
+   },
+   {
+    "round": 2,
+    "decision": "accepted",
+    "calls": 2,
+    "regenerated": [
+     "transfer:03",
+     "bundle:03"
+    ],
+    "resolved": [
+     "budget"
+    ],
+    "persisting": []
+   }
+  ],
+  "rbc_calls": 3,
+  "other_selective_calls": {
+   "R1": 5,
+   "R2": 5,
+   "R4": 5
+  },
+  "changed_by_rbc": [
+   {
+    "day": 3,
+    "field": "dinner",
+    "before": "Cheffron Bakery, Minneapolis",
+    "after": "-"
+   },
+   {
+    "day": 3,
+    "field": "transportation",
+    "before": "Flight Number: F3637258, from Minneapolis to Sioux Falls, Departure Time: 11:24, Arrival Time: 12:52",
+    "after": "Flight Number: F3806371, from Minneapolis to Sioux Falls, Departure Time: 16:05, Arrival Time: 16:57"
+   }
+  ],
+  "global_attempts": [
+   {
+    "attempt": 1,
+    "status": "rejected",
+    "failing": [
+     "activity:02",
+     "minimum_stay:1",
+     "minimum_stay:2"
+    ]
+   },
+   {
+    "attempt": 2,
+    "status": "invalid",
+    "failing": []
+   },
+   {
+    "attempt": 3,
+    "status": "rejected",
+    "failing": [
+     "activity:02",
+     "minimum_stay:1",
+     "minimum_stay:2"
+    ]
+   },
+   {
+    "attempt": 4,
+    "status": "invalid",
+    "failing": []
+   },
+   {
+    "attempt": 5,
+    "status": "rejected",
+    "failing": [
+     "activity:02",
+     "minimum_stay:1",
+     "minimum_stay:2"
+    ]
+   },
+   {
+    "attempt": 6,
+    "status": "invalid",
+    "failing": []
+   }
+  ],
+  "global_recovered": false,
+  "official": {
+   "LLM da solo": {
+    "valid": false,
+    "delivered": true,
+    "failed": [
+     "is_valid_information_in_sandbox"
+    ]
+   },
+   "GC": {
+    "valid": false,
+    "delivered": true,
+    "failed": [
+     "valid_cost"
+    ]
+   },
+   "GC + RBC": {
+    "valid": true,
+    "delivered": true,
+    "failed": []
+   },
+   "GC + RG": {
+    "valid": false,
+    "delivered": true,
+    "failed": [
+     "valid_cost"
+    ]
+   }
+  }
+ },
+ "lettura": {
+  "benchmark": "TravelPlanner",
+  "query": 32,
+  "request": "3 giorni, una persona, da Salt Lake City a Fresno, budget 900 dollari",
+  "read_terminal": {
+   "value": "Fresno",
+   "evidence": "ends in Fresno"
+  },
+  "read_origin": {
+   "value": "Salt Lake City",
+   "evidence": "starts in Salt Lake City"
+  },
+  "stop_reason": "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop",
+  "llm_alone_route": [
+   "from Salt Lake City to Fresno",
+   "Fresno",
+   "from Fresno to Salt Lake City"
+  ],
+  "official": {
+   "LLM da solo, Qwen": {
+    "valid": true,
+    "delivered": true,
+    "failed": []
+   },
+   "GC + RBC, Qwen": {
+    "valid": false,
+    "delivered": false,
+    "failed": []
+   },
+   "LLM da solo, GLM": {
+    "valid": false,
+    "delivered": true,
+    "failed": [
+     "is_valid_information_in_sandbox"
+    ]
+   },
+   "GC + RBC, GLM": {
+    "valid": false,
+    "delivered": false,
+    "failed": []
+   }
+  }
+ },
+ "causa_prima": {
+  "benchmark": "Trip",
+  "run": "replica",
+  "record": "trip_planning_example_475",
+  "record_facts": {
+   "cities": "5",
+   "events": [
+    [
+     "Stuttgart",
+     12,
+     13
+    ]
+   ],
+   "solution": [
+    [
+     "Vilnius",
+     7
+    ],
+    [
+     "Split",
+     2
+    ],
+    [
+     "London",
+     4
+    ],
+    [
+     "Venice",
+     2
+    ],
+    [
+     "Stuttgart",
+     2
+    ]
+   ]
+  },
+  "greedy_first_plan": [
+   [
+    "Venice",
+    2
+   ],
+   [
+    "London",
+    4
+   ],
+   [
+    "Split",
+    2
+   ],
+   [
+    "Stuttgart",
+    2
+   ]
+  ],
+  "greedy_fails": [
+   "city_set:5",
+   "direct_flight:5",
+   "event_window:4"
+  ],
+  "rg_plan": [
+   [
+    "Vilnius",
+    7
+   ],
+   [
+    "Split",
+    2
+   ],
+   [
+    "London",
+    4
+   ],
+   [
+    "Venice",
+    2
+   ],
+   [
+    "Stuttgart",
+    2
+   ]
+  ],
+  "rg_valid": true,
+  "rg_calls": 1,
+  "selective": {
+   "RB": {
+    "valid": false,
+    "calls": 12,
+    "attempts": 5,
+    "unchanged": 4,
+    "targets": [
+     [
+      "city[1]",
+      "city[5]"
+     ],
+     [
+      "city[4]"
+     ],
+     [
+      "city[1]",
+      "city[4]"
+     ],
+     [
+      "city[1]",
+      "city[2]",
+      "city[3]",
+      "city[4]",
+      "city[5]"
+     ],
+     [
+      "city[2]",
+      "city[4]"
+     ]
+    ]
+   },
+   "RBC": {
+    "valid": false,
+    "calls": 12,
+    "attempts": 6,
+    "unchanged": 5,
+    "targets": [
+     [
+      "city[4]"
+     ],
+     [
+      "city[5]"
+     ],
+     [
+      "city[4]"
+     ],
+     [
+      "city[1]",
+      "city[4]"
+     ],
+     [
+      "city[1]",
+      "city[2]",
+      "city[3]",
+      "city[4]",
+      "city[5]"
+     ],
+     [
+      "city[2]",
+      "city[4]"
+     ]
+    ]
+   }
+  },
+  "others": {
+   "A_greedy/guards": false,
+   "S_search/guards": true,
+   "main/direct": true,
+   "main/guards": true
+  }
+ },
+ "viaggio_lungo": {
+  "benchmark": "Trip",
+  "run": "replica",
+  "record": "trip_planning_example_1425",
+  "record_facts": {
+   "cities": "10",
+   "events": [
+    [
+     "Athens",
+     1,
+     2
+    ],
+    [
+     "Nice",
+     6,
+     7
+    ],
+    [
+     "Florence",
+     22,
+     24
+    ],
+    [
+     "Manchester",
+     7,
+     10
+    ]
+   ],
+   "solution": [
+    [
+     "Athens",
+     2
+    ],
+    [
+     "Berlin",
+     3
+    ],
+    [
+     "Porto",
+     3
+    ],
+    [
+     "Nice",
+     2
+    ],
+    [
+     "Manchester",
+     4
+    ],
+    [
+     "Santorini",
+     3
+    ],
+    [
+     "Geneva",
+     3
+    ],
+    [
+     "Dubrovnik",
+     5
+    ],
+    [
+     "Frankfurt",
+     5
+    ],
+    [
+     "Florence",
+     3
+    ]
+   ]
+  },
+  "backtracking": {
+   "valid": false,
+   "calls": 40,
+   "stops_filled": [
+    [
+     "Porto",
+     3
+    ],
+    [
+     "Berlin",
+     3
+    ],
+    [
+     "Geneva",
+     3
+    ]
+   ],
+   "repaired": {
+    "R4-P0": false,
+    "R5-P1": false,
+    "global": false
+   }
+  },
+  "llm_alone": {
+   "valid": false,
+   "fails": [
+    "direct_flight:10",
+    "event_window:2",
+    "event_window:3"
+   ],
+   "plan": [
+    [
+     "Athens",
+     2
+    ],
+    [
+     "Nice",
+     2
+    ],
+    [
+     "Manchester",
+     4
+    ],
+    [
+     "Dubrovnik",
+     5
+    ],
+    [
+     "Frankfurt",
+     5
+    ],
+    [
+     "Porto",
+     3
+    ],
+    [
+     "Berlin",
+     3
+    ],
+    [
+     "Geneva",
+     3
+    ],
+    [
+     "Santorini",
+     3
+    ],
+    [
+     "Florence",
+     3
+    ]
+   ],
+   "rg_valid": false
+  },
+  "search": {
+   "valid": true,
+   "extra_calls": 0,
+   "plan": [
+    [
+     "Athens",
+     2
+    ],
+    [
+     "Berlin",
+     3
+    ],
+    [
+     "Porto",
+     3
+    ],
+    [
+     "Nice",
+     2
+    ],
+    [
+     "Manchester",
+     4
+    ],
+    [
+     "Santorini",
+     3
+    ],
+    [
+     "Geneva",
+     3
+    ],
+    [
+     "Dubrovnik",
+     5
+    ],
+    [
+     "Frankfurt",
+     5
+    ],
+    [
+     "Florence",
+     3
+    ]
+   ]
+  }
+ }
+}

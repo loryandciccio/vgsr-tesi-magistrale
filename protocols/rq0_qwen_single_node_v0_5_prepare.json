@@ -1,0 +1,19 @@
+{
+  "protocol_id": "rq0-qwen-single-node-v0.5-prepare-only",
+  "mode": "PREPARE",
+  "execution_enabled": false,
+  "proposal": "protocols/rq0_qwen_single_node_v0_1_proposed.json",
+  "proposal_sha256": "305bfcd54caa03b728853868b6ab714272b715ee609e133c65adfea37632867d",
+  "adapter": "rq0_v5_qwen.QwenTransport",
+  "transport_boundary": "exact OfflineHTTP in-memory fixtures only; no live sender or credential lookup",
+  "execute": "unimplemented; requires a distinct frozen protocol, reviewed network integration and explicit owner authorization",
+  "verified_limits": {
+    "input": null,
+    "output": null,
+    "total": null,
+    "evidence": null,
+    "counting_policy": null
+  },
+  "historical_131072": "unverified; not an admission limit",
+  "outcome": "technical preparation only; no model tokens consumed, no itinerary or efficacy evaluation"
+}

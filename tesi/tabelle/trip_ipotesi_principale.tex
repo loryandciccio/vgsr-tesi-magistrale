@@ -1,0 +1,20 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.IPOTESI_PRINCIPALE (run principale: ipotesi e verifica nei report della run)
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+& Ipotesi & Esito & Dati \\
+\midrule
+1 & La struttura batte l'LLM da solo: primo piano con GV e con GC & confermata & 23 a 1 in entrambi i confronti, $p = 3{,}0\cdot 10^{-6}$ (Holm $6{,}0\cdot 10^{-6}$) \\
+2 & Il backtracking batte la costruzione greedy di almeno 25 piani su 60, e la greedy risolve quasi solo record che risolve anche il backtracking & confermata & differenza minima 28 (GV + RG: 51 contro 23), $p \le 5{,}8\cdot 10^{-8}$; al più 1 record risolto solo dalla greedy \\
+\addlinespace
+3 & Con il backtracking la riparazione salva al più 3 piani & confermata & RG 1, RB 0, RBC 0, con GV e con GC \\
+4 & Con la costruzione greedy la riparazione salva da 0 a 15 piani, e RG non fa peggio di RB e RBC & smentita sul primo punto, confermata sul secondo & RG salva 16 piani con GV (uno oltre l'intervallo) e 15 con GC; RB e RBC 0 con GV e 4 con GC \\
+5 & GC almeno pari a GV ovunque, con al più 5 piani di differenza & smentita sul primo punto, confermata sul secondo & costruzione greedy + RG: GC 22, GV 23 ($p = 1$); altrove pari, o GC avanti di 4 ($p = 0{,}125$) \\
+6 & La ricerca deterministica risolve almeno 58 record su 60 & confermata & 60 su 60; soluzione ufficiale ritrovata in 60 su 60 \\
+7 & Nessun piano coincide con la soluzione ufficiale senza essere valido per il verificatore & confermata & 0 casi \\
+8 & Almeno due terzi dei fallimenti del backtracking sono viaggi da 8 o più città, soprattutto per budget di chiamate & confermata & 7 su 9 (RG) e 7 su 10 (RB e RBC); primi piani non validi: 6 per budget esaurito, 4 senza alternative \\
+9 & Esecuzione pulita, fra 4.000 e 8.500 chiamate & confermata & replica dei dati identica, 0 richieste incerte, 4.947 chiamate, circa 3 ore e 20 minuti \\
+\bottomrule
+\end{tabular}

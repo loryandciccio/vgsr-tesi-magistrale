@@ -1,0 +1,27 @@
+% Generato da scripts/thesis_figures/tabelle_tesi.py: non modificare a mano.
+% Fonte: structure_full_20261127.metrics.json; token e secondi riportati dal server, tentativo riuscito
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Chiamate} & \multicolumn{2}{c}{Token (migliaia)} & Secondi \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Configurazione & per richiesta & per valido & input & output & medi \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{TravelPlanner, Qwen (308 richieste)}} \\
+LLM da solo & 1,0 & 4,5 & 4,2 & 0,29 & 7,2 \\
+GC & 7,1 & 11,2 & 44,1 & 1,18 & 37,7 \\
+GC + RG & 8,5 & 12,9 & 51,0 & 2,34 & 56,9 \\
+GC + RBC & 8,2 & 10,1 & 54,1 & 1,36 & 45,1 \\
+\multicolumn{6}{@{}l}{\emph{TravelPlanner, GLM (308 richieste)}} \\
+LLM da solo & 1,0 & 3,9 & 3,7 & 0,34 & 14,7 \\
+GC & 6,7 & 9,9 & 37,4 & 0,95 & 55,9 \\
+GC + RG & 7,4 & 10,8 & 40,4 & 1,38 & 70,2 \\
+GC + RBC & 7,3 & 9,6 & 42,4 & 1,12 & 66,8 \\
+\multicolumn{6}{@{}l}{\emph{Trip, run principale e replica (120 record, estrazione inclusa)}} \\
+LLM da solo & 2,0 & 5,1 & 1,6 & 0,15 & 4,1 \\
+Costruzione con backtracking & 12,7 & 16,1 & 8,6 & 0,16 & 13,7 \\
+Costruzione con backtracking + RG & 13,2 & 16,3 & 9,5 & 0,21 & 15,1 \\
+Costruzione greedy + RG & 7,0 & 16,7 & 5,7 & 0,24 & 10,3 \\
+Ricerca deterministica & 1,0 & 1,0 & 0,4 & 0,06 & 1,8 \\
+\bottomrule
+\end{tabular}

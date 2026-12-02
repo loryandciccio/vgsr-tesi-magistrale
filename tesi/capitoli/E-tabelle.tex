@@ -1,0 +1,46 @@
+% Appendice E. Risultati completi per configurazione e modello.
+
+Questa appendice riporta le tabelle complete dei risultati che nei capitoli sperimentali sono citati solo in parte.
+
+\section{TravelPlanner}\label{sec:app-tabelle-tp}
+
+La Tabella~\ref{tab:tp-final-pass} riporta le metriche ufficiali di TravelPlanner sull'intero test di 1.000 richieste per tutte le configurazioni (Sezione~\ref{sec:tp-test}). Le richieste di cinque e sette giorni, che il sistema non pianifica, contano come fallite.
+
+\begin{table}[t]
+  \centering
+  \caption[Metriche ufficiali sull'intero test di 1.000 richieste]{Metriche ufficiali sull'intero test di 1.000 richieste, in percentuale. Le 692 richieste di cinque e sette giorni, che il sistema non pianifica, sono valutate come piani vuoti; il massimo ottenibile è quindi il 30,8\%. Per GLM è riportato solo il \emph{Final Pass Rate}.}
+  \label{tab:tp-final-pass}
+  \input{tabelle/tp_final_pass.tex}
+\end{table}
+
+La Tabella~\ref{tab:cache} riporta la stima, fatta a posteriori sui testi delle richieste salvate, della parte dei token di input che una cache dei prompt potrebbe riusare (Sezioni~\ref{sec:tp-costi} e~\ref{sec:conf-costi}). La stima è in caratteri, riportata ai token di ciascuna chiamata, ed è indicativa: le cache reali lavorano a blocchi e hanno una durata limitata.
+
+\begin{table}[t]
+  \centering
+  \caption[Stima dei token di input riusabili da una cache]{Token di input per richiesta (Qwen, media sulle 308 richieste di TravelPlanner) e quota che ripete l'inizio di una richiesta già inviata nella stessa configurazione, per configurazione e, con GC, per fase. Stima a posteriori.}
+  \label{tab:cache}
+  \input{tabelle/cache_stima.tex}
+\end{table}
+
+\section{Trip}\label{sec:app-tabelle-trip}
+
+La Tabella~\ref{tab:trip-completa} riporta tutte le configurazioni eseguite su Trip, run per run e per entrambe le forme del grafo, con i piani validi e le chiamate medie per record. Nel Capitolo~\ref{cap:capitoli/06-trip} la Tabella~\ref{tab:trip-risultati} ne riporta l'aggregato sulle due run principali, quasi solo con GV. Le chiamate comprendono quella di estrazione, condivisa da tutte le configurazioni. La ricerca deterministica produce un piano valido per ogni record, per cui la riparazione non viene mai avviata.
+
+\begin{table}[t]
+  \centering
+  \caption[Tutte le configurazioni eseguite su Trip]{Piani validi per configurazione su Trip, nelle tre run e con le due forme del grafo; fra parentesi le chiamate medie per record, compresa l'estrazione. La run pilota non comprendeva l'LLM da solo né il grafo GC; l'LLM da solo non usa un grafo. Qwen.}
+  \label{tab:trip-completa}
+  \input{tabelle/trip_completa}
+\end{table}
+
+\section{Lavori pubblicati}\label{sec:app-letteratura}
+
+La Tabella~\ref{tab:letteratura} riporta i risultati pubblicati sui due benchmark citati nella Sezione~\ref{sec:conf-letteratura}, accanto a quelli della tesi. Le cifre dei lavori pubblicati sono state controllate sulle tabelle degli articoli. Il confronto non è alla pari: modelli, insiemi di richieste valutate, chiamate consentite e uso della valutazione nel ciclo cambiano da una riga all'altra.
+
+\begin{table}[t]
+  \centering
+  \caption[Risultati pubblicati e risultati della tesi]{Risultati pubblicati su TravelPlanner (\emph{sole-planning}) e su Trip, accanto a quelli della tesi, con il modello, l'insieme di richieste, le chiamate per richiesta e il tipo di verifica usato nel ciclo. Sull'intero test di TravelPlanner GC + RBC ottiene il 25,2\% con Qwen e il 23,6\% con GLM (Tabella~\ref{tab:tp-final-pass}). n.d.: non dichiarato.}
+  \label{tab:letteratura}
+  \input{tabelle/confronto_letteratura.tex}
+\end{table}
+

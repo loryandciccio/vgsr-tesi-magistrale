@@ -1,0 +1,429 @@
+{
+ "scope": "GLM lab-glm53-fast interpretation of the 308 three-day test queries vs official structured annotations; post hoc, offline, descriptive",
+ "annotations": {
+  "path": "build/travelplanner-test-c0edcef/test.csv",
+  "sha256": "841ad5d3d447b673ca208c2c620c9c1600267ca43c1aff135ffa1d92f1da06ea",
+  "hf_revision": "c0edcef5486863c597a7a070c0fa1860430c6343"
+ },
+ "mapping": {
+  "terminal": "annotations encode the benchmark closed loop; any extracted terminal is a divergence",
+  "room": {
+   "entire/requested": "entire room",
+   "private/requested": "private room",
+   "shared/requested": "shared room",
+   "shared/forbid": "not shared room"
+  },
+  "transportation": {
+   "avoid_flying": "no flight",
+   "avoid_self_driving": "no self-driving"
+  },
+  "house_rule": "house_permission value with \"_\" -> \" \"",
+  "cuisine": "set comparison, order and case ignored",
+  "cities": "case-insensitive exact match",
+  "modality": "preference/required/intent ignored: the annotation has no modality"
+ },
+ "raw": {
+  "field_accuracy": {
+   "origin": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "destination": {
+    "correct": 295,
+    "n": 308,
+    "accuracy": 0.9577922077922078
+   },
+   "city_count": {
+    "correct": 306,
+    "n": 308,
+    "accuracy": 0.9935064935064936
+   },
+   "days": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "dates": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "party": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "budget": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "terminal": {
+    "correct": 271,
+    "n": 308,
+    "accuracy": 0.8798701298701299
+   },
+   "room type": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "house rule": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "transportation": {
+    "correct": 300,
+    "n": 308,
+    "accuracy": 0.974025974025974
+   },
+   "cuisine": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   }
+  },
+  "constraints": {
+   "room type": {
+    "annotated": 94,
+    "predicted": 95,
+    "detected": 94,
+    "exact_on_annotated": 94,
+    "recall_exact": 1.0,
+    "precision_exact": 0.9894736842105263,
+    "query_accuracy": 0.9967532467532467,
+    "errors": {
+     "spurious": 1
+    }
+   },
+   "house rule": {
+    "annotated": 111,
+    "predicted": 111,
+    "detected": 111,
+    "exact_on_annotated": 111,
+    "recall_exact": 1.0,
+    "precision_exact": 1.0,
+    "query_accuracy": 1.0,
+    "errors": {}
+   },
+   "transportation": {
+    "annotated": 73,
+    "predicted": 81,
+    "detected": 73,
+    "exact_on_annotated": 73,
+    "recall_exact": 1.0,
+    "precision_exact": 0.9012345679012346,
+    "query_accuracy": 0.974025974025974,
+    "errors": {
+     "spurious": 8
+    }
+   },
+   "cuisine": {
+    "annotated": 72,
+    "predicted": 72,
+    "detected": 72,
+    "exact_on_annotated": 71,
+    "recall_exact": 0.9861111111111112,
+    "precision_exact": 0.9861111111111112,
+    "query_accuracy": 0.9967532467532467,
+    "errors": {
+     "wrong_value": 1
+    }
+   }
+  },
+  "all_fields_correct": 260,
+  "all_constraints_correct": 298,
+  "scalars_except_terminal_correct": 293,
+  "by_level": {
+   "easy": {
+    "n": 122,
+    "all_fields_correct": 91
+   },
+   "medium": {
+    "n": 104,
+    "all_fields_correct": 93
+   },
+   "hard": {
+    "n": 82,
+    "all_fields_correct": 76
+   }
+  }
+ },
+ "effective": {
+  "field_accuracy": {
+   "origin": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "destination": {
+    "correct": 295,
+    "n": 308,
+    "accuracy": 0.9577922077922078
+   },
+   "city_count": {
+    "correct": 306,
+    "n": 308,
+    "accuracy": 0.9935064935064936
+   },
+   "days": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "dates": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "party": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "budget": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "terminal": {
+    "correct": 271,
+    "n": 308,
+    "accuracy": 0.8798701298701299
+   },
+   "room type": {
+    "correct": 308,
+    "n": 308,
+    "accuracy": 1.0
+   },
+   "house rule": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "transportation": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   },
+   "cuisine": {
+    "correct": 307,
+    "n": 308,
+    "accuracy": 0.9967532467532467
+   }
+  },
+  "constraints": {
+   "room type": {
+    "annotated": 94,
+    "predicted": 94,
+    "detected": 94,
+    "exact_on_annotated": 94,
+    "recall_exact": 1.0,
+    "precision_exact": 1.0,
+    "query_accuracy": 1.0,
+    "errors": {}
+   },
+   "house rule": {
+    "annotated": 111,
+    "predicted": 110,
+    "detected": 110,
+    "exact_on_annotated": 110,
+    "recall_exact": 0.990990990990991,
+    "precision_exact": 1.0,
+    "query_accuracy": 0.9967532467532467,
+    "errors": {
+     "missed": 1
+    }
+   },
+   "transportation": {
+    "annotated": 73,
+    "predicted": 72,
+    "detected": 72,
+    "exact_on_annotated": 72,
+    "recall_exact": 0.9863013698630136,
+    "precision_exact": 1.0,
+    "query_accuracy": 0.9967532467532467,
+    "errors": {
+     "missed": 1
+    }
+   },
+   "cuisine": {
+    "annotated": 72,
+    "predicted": 72,
+    "detected": 72,
+    "exact_on_annotated": 71,
+    "recall_exact": 0.9861111111111112,
+    "precision_exact": 0.9861111111111112,
+    "query_accuracy": 0.9967532467532467,
+    "errors": {
+     "wrong_value": 1
+    }
+   }
+  },
+  "all_fields_correct": 266,
+  "all_constraints_correct": 305,
+  "scalars_except_terminal_correct": 293,
+  "by_level": {
+   "easy": {
+    "n": 122,
+    "all_fields_correct": 99
+   },
+   "medium": {
+    "n": 104,
+    "all_fields_correct": 92
+   },
+   "hard": {
+    "n": 82,
+    "all_fields_correct": 75
+   }
+  }
+ },
+ "prefix_errors": {
+  "none": 256,
+  "ineligible_single_destination:interpretation_incomplete": 15,
+  "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 37
+ },
+ "spec_status": {
+  "complete": 278,
+  "unknown": 30
+ },
+ "interpretation_incomplete": {
+  "queries": 15,
+  "unknown_kinds": {
+   "constraint_not_in_evidence": 10,
+   "value_not_in_evidence": 6
+  },
+  "raw_model_output_correct_except_terminal": 7
+ },
+ "nondelivery_causes": {
+  "D-chain": {
+   "interpretation_incomplete|extraction_correct": 13,
+   "interpretation_incomplete|house rule:missed": 1,
+   "interpretation_incomplete|transportation:missed": 1,
+   "invalid_output|destination:surface_alias": 1,
+   "invalid_output|extraction_correct": 10,
+   "invalid_output|origin:surface_alias": 1,
+   "terminal_conflict|city_count:missing+destination:missing+terminal:spurious": 2,
+   "terminal_conflict|destination:missing+terminal:spurious": 10,
+   "terminal_conflict|party:missing+terminal:spurious": 1,
+   "terminal_conflict|terminal:spurious": 24
+  },
+  "D-auto": {
+   "interpretation_incomplete|extraction_correct": 13,
+   "interpretation_incomplete|house rule:missed": 1,
+   "interpretation_incomplete|transportation:missed": 1,
+   "invalid_output|destination:surface_alias": 1,
+   "invalid_output|extraction_correct": 21,
+   "invalid_output|origin:surface_alias": 1,
+   "terminal_conflict|city_count:missing+destination:missing+terminal:spurious": 2,
+   "terminal_conflict|destination:missing+terminal:spurious": 10,
+   "terminal_conflict|party:missing+terminal:spurious": 1,
+   "terminal_conflict|terminal:spurious": 24
+  }
+ },
+ "terminal_divergence": {
+  "queries": 37,
+  "equal_to_destination": 37,
+  "prefix_errors": {
+   "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 37
+  },
+  "b0_official_final_pass": 13
+ },
+ "outcome_by_extraction": {
+  "D-chain-initial": {
+   "extraction_correct|delivered_fail": 34,
+   "extraction_correct|not_delivered": 23,
+   "extraction_correct|pass": 209,
+   "extraction_error|delivered_fail": 1,
+   "extraction_error|not_delivered": 41
+  },
+  "D-chain-R5": {
+   "extraction_correct|delivered_fail": 7,
+   "extraction_correct|not_delivered": 23,
+   "extraction_correct|pass": 236,
+   "extraction_error|delivered_fail": 1,
+   "extraction_error|not_delivered": 41
+  },
+  "D-auto-R5": {
+   "extraction_correct|delivered_fail": 11,
+   "extraction_correct|not_delivered": 34,
+   "extraction_correct|pass": 221,
+   "extraction_error|delivered_fail": 1,
+   "extraction_error|not_delivered": 41
+  },
+  "D-chain-global": {
+   "extraction_correct|delivered_fail": 32,
+   "extraction_correct|not_delivered": 23,
+   "extraction_correct|pass": 211,
+   "extraction_error|delivered_fail": 1,
+   "extraction_error|not_delivered": 41
+  },
+  "B0-initial": {
+   "extraction_correct|delivered_fail": 191,
+   "extraction_correct|not_delivered": 10,
+   "extraction_correct|pass": 65,
+   "extraction_error|delivered_fail": 28,
+   "extraction_error|not_delivered": 1,
+   "extraction_error|pass": 13
+  }
+ },
+ "constraint_errors_vs_official_hard_rule_D_chain_R5": {
+  "room type": {
+   "correct|True": 82,
+   "correct|not_delivered": 12
+  },
+  "house rule": {
+   "correct|True": 94,
+   "correct|not_delivered": 16,
+   "missed|not_delivered": 1
+  },
+  "transportation": {
+   "correct|True": 62,
+   "correct|not_delivered": 10,
+   "missed|not_delivered": 1
+  },
+  "cuisine": {
+   "correct|False": 1,
+   "correct|True": 60,
+   "correct|not_delivered": 10,
+   "wrong_value|False": 1
+  }
+ },
+ "paired_D_chain_R5_vs_B0": {
+  "extraction_error_queries": {
+   "n": 42,
+   "wins": 0,
+   "losses": 13,
+   "ties": 29,
+   "difference": -0.30952380952380953,
+   "exact_two_sided_p": 0.000244140625,
+   "bootstrap_95": [
+    -0.4523809523809524,
+    -0.16666666666666666
+   ],
+   "bonferroni_wilson_95": [
+    -0.4823439346617224,
+    -0.07056655632644543
+   ]
+  },
+  "extraction_correct_queries": {
+   "n": 266,
+   "wins": 178,
+   "losses": 7,
+   "ties": 81,
+   "difference": 0.6428571428571429,
+   "exact_two_sided_p": 5.566550507329689e-44,
+   "bootstrap_95": [
+    0.5789473684210527,
+    0.706766917293233
+   ],
+   "bonferroni_wilson_95": [
+    0.5433080164886468,
+    0.7185733800596664
+   ]
+  }
+ },
+ "note": "per-query rows omitted from the versioned copy; full output in results/evaluation/glm308_official_20261121/extraction-accuracy.json (local, ignored)"
+}

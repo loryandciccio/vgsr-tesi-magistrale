@@ -1,0 +1,45 @@
+{
+ "name": "toy_meetings",
+ "spec": "domains.meetings:SPEC",
+ "data": {
+  "path": "data.jsonl",
+  "id": "id",
+  "query": "query",
+  "context": "context",
+  "gold": "gold"
+ },
+ "catalogs": [
+  {
+   "match": "times",
+   "catalog": "times",
+   "key": "{label}",
+   "numbers": [
+    "minute"
+   ]
+  },
+  {
+   "match": "busy",
+   "catalog": "busy",
+   "key": "{id}",
+   "numbers": [
+    "start",
+    "end"
+   ]
+  },
+  {
+   "match": "rooms",
+   "catalog": "rooms",
+   "key": "{name}",
+   "numbers": [
+    "capacity",
+    "cost"
+   ]
+  }
+ ],
+ "export": {
+  "format": "text",
+  "per": "meeting",
+  "separator": "\n",
+  "block": "Meeting {i}: {start} in room {room}"
+ }
+}

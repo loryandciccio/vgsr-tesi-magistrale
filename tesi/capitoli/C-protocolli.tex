@@ -1,0 +1,32 @@
+% Appendice C. Analisi preregistrate della validation; ipotesi delle run di Trip con l'esito.
+% Fonti: piani di analisi dei tre protocolli della validation (docs/cohort_v4_3_*, docs/phase_b_validation_test_frozen_*) e rapporti delle run di Trip (trip/docs/).
+
+Questa appendice riporta le ipotesi fissate nei protocolli prima di ciascuna run, con l'esito ottenuto applicando le regole di decisione come erano state scritte. Le ipotesi smentite sono riportate come tali, senza riformularle.
+
+\section{Prove sulla validation di TravelPlanner}\label{sec:app-protocolli-tp}
+
+Le tre prove preregistrate su TravelPlanner (Sezione~\ref{sec:tp-validation}) hanno lo stesso schema di analisi. La misura è il successo ufficiale di ogni richiesta, o di ogni piano da riparare, secondo il valutatore del benchmark eseguito dopo la prova; una richiesta non eseguita o una riparazione non completata contano come fallite. Ogni ipotesi confronta due configurazioni sugli stessi casi con il test dei segni esatto a due code sui casi discordanti, con livello 0,05; quando le ipotesi primarie sono più di una, i valori $p$ sono corretti con il metodo di Holm. Il protocollo della prima prova vietava in modo esplicito di escludere casi, di ripetere esecuzioni e di modificare il metodo dopo il congelamento. Gli esiti sono nella Tabella~\ref{tab:tp-test-prereg}.
+
+\paragraph{Il grafo del piano.} Sulle 60 richieste di tre giorni della validation, già usate nella prima prova del progetto ma non nello sviluppo dei grafi, con GI, GC e GM. Ipotesi primarie: GC contro GI, GM contro GI e GM contro GC, con la correzione di Holm sulle tre. Analisi secondarie: il confronto con l'LLM da solo sulle stesse richieste, le metriche ufficiali sui vincoli, la consegna e le chiamate. Tetto di 989 chiamate: 7 per richiesta con GI e GC, 9 con GM. Esito: le prime due ipotesi sono confermate, la terza no.
+
+\paragraph{Archi e contesto.} Sulle stesse 60 richieste, con GI e GC privati del contesto. Ipotesi primarie: GC contro GC senza contesto, per l'effetto del contesto con i giorni collegati, e GC senza contesto contro GI senza contesto, per l'effetto degli archi senza contesto, con la correzione di Holm sulle due. Analisi secondarie: GI contro GI senza contesto, l'interazione fra i due fattori, il confronto con l'LLM da solo, le violazioni per regola. Limite dichiarato nel protocollo: le configurazioni con contesto vengono dalla prova precedente, con le stesse richieste, gli stessi input, lo stesso modello e la temperatura zero. Esito: la prima ipotesi è confermata, la seconda no.
+
+\paragraph{L'ordine della riparazione.} Sui 75 piani non validi prodotti dalle costruzioni a grafo della prova precedente, provenienti da 42 richieste, con i bracci RG, RS, RB e RBC, tutti con 12 chiamate e lo stesso stato di partenza. Ipotesi primaria: RBC contro RB. Analisi secondarie: RB contro RS, RS contro RG e RBC contro RG, con la correzione di Holm sulle tre. Analisi descrittive: la quota di piani salvati entro 2, 4, 6, 8, 10 e 12 chiamate, le chiamate e i token, i peggioramenti e la concordanza fra verificatore e valutatore ufficiale. Il protocollo dichiarava un rischio: i piani di GI, 42 su 75, non erano stati salvati da nessun braccio nelle prove di sviluppo, e molti casi concordi avrebbero ridotto la potenza del test. La prova è stata eseguita in due parti con lo stesso protocollo, perché la prima si era fermata prima di avviare le ultime 116 riparazioni. Esito: il criterio dell'ipotesi primaria è raggiunto, 7 a 0, ma il risultato è confuso dal difetto descritto nella Sezione~\ref{sec:tp-validation}.
+
+\section{Run di Trip}\label{sec:app-ipotesi-trip}
+
+Nella run principale e nella replica le prime due ipotesi sono confermative, con la correzione di Holm sui due test; le altre sono esplorative (Sezione~\ref{sec:trip-run}). Le Tabelle~\ref{tab:trip-ipotesi-principale} e~\ref{tab:trip-ipotesi-replica} riportano le ipotesi delle due run.
+
+\begin{table}[t]
+  \centering
+  \caption[Ipotesi della run principale di Trip]{Ipotesi fissate prima della run principale di Trip (60 record) ed esito. Le ipotesi 1 e 2 sono confermative, le altre esplorative.}
+  \label{tab:trip-ipotesi-principale}
+  \input{tabelle/trip_ipotesi_principale.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption[Ipotesi della replica di Trip]{Ipotesi fissate prima della replica di Trip (60 record nuovi) ed esito. Le ipotesi 1 e 2 sono confermative, le altre esplorative.}
+  \label{tab:trip-ipotesi-replica}
+  \input{tabelle/trip_ipotesi_replica.tex}
+\end{table}

@@ -1,0 +1,10 @@
+{
+  "template_id": "travelplanner_direct",
+  "version": "1",
+  "family": "official",
+  "sha256": "62c9858ea22f5b9fbd3cd3ee8d2bd149a96126333e64bddc084b2f5cbdfeac07",
+  "upstream_commit": "e52c87f4ac348a3410c46dc3553c519db5ec5e23",
+  "source_url": "https://github.com/OSU-NLP-Group/TravelPlanner/blob/e52c87f4ac348a3410c46dc3553c519db5ec5e23/agents/prompts.py",
+  "source_symbol": "PLANNER_INSTRUCTION",
+  "license": "MIT"
+}

@@ -1,0 +1,131 @@
+% Capitolo 7. Confronto fra i due benchmark. Fonti: docs/reports/repair_locality_20261126.md, analisi_aggiuntive_20261129.md,
+% tabelle generate in tabelle/.
+
+I Capitoli~\ref{cap:capitoli/05-travelplanner} e~\ref{cap:capitoli/06-trip} hanno presentato i due benchmark uno alla volta. Questo capitolo li mette a confronto: che cosa vale in entrambi (Sezione~\ref{sec:conf-comune}), perché la riparazione si comporta in modo opposto (Sezioni~\ref{sec:conf-misure} e~\ref{sec:conf-causa}), dove costa la struttura (Sezione~\ref{sec:conf-costi}) e quale ruolo ha il verificatore (Sezione~\ref{sec:conf-verificatore}). La Sezione~\ref{sec:conf-guida} raccoglie le indicazioni per applicare il metodo a un problema nuovo, e la Sezione~\ref{sec:conf-letteratura} colloca i risultati rispetto ai lavori pubblicati. Le analisi delle Sezioni~\ref{sec:conf-causa} e~\ref{sec:conf-guida} sono state costruite dopo aver visto i risultati dei due benchmark: propongono una spiegazione dei dati, non la confermano.
+
+\section{Cosa vale per entrambi i benchmark}\label{sec:conf-comune}
+
+La Figura~\ref{fig:contributi} mette a confronto il contributo dei blocchi nei due benchmark. Quattro risultati sono comuni.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/contributi_blocchi.pdf}
+  \caption[Contributo dei blocchi nei due benchmark]{Piani validi in più aggiungendo ciascun blocco, in punti percentuali, e chiamate in più per richiesta, su TravelPlanner con Qwen (a) e su Trip (b). In entrambi il guadagno viene dal collegare le decisioni e dal filtrare le scelte; il grafo scelto dal modello o ricavato dai vincoli non aggiunge nulla; la riparazione che funziona è opposta nei due benchmark.}
+  \label{fig:contributi}
+\end{figure}
+
+Il primo è il guadagno della struttura sull'LLM da solo, a parità di modello: 41,6 punti su TravelPlanner con Qwen, 42,5 con GLM e 40,0 su Trip (Tabelle~\ref{tab:tp-effetti} e~\ref{tab:trip-effetti}). I due sistemi sono diversi: su TravelPlanner la conoscenza del dominio è codice scritto per quel benchmark, su Trip è una specifica letta dal nucleo generico. Che il guadagno abbia lo stesso ordine di grandezza in entrambi indica che dipende dal metodo più che dal codice di un dominio.
+
+Il secondo riguarda la fonte del guadagno. In entrambi i benchmark il blocco che conta di più è quello che porta alle decisioni l'informazione sulle decisioni già prese: su TravelPlanner gli archi fra i giorni insieme al contesto, che valgono più di 60 punti; su Trip i candidati vincolanti con il backtracking, che valgono 63 punti rispetto alla costruzione greedy. Sono due forme della stessa idea. Il modello non deve ricordare né calcolare che cosa è già stato scelto e quali opzioni restano ammesse: glielo dice il codice, nella richiesta o nell'elenco dei candidati.
+
+Il terzo è un risultato negativo: la forma del grafo, una volta che le decisioni sono collegate, non ha dato vantaggi misurabili. Su TravelPlanner il grafo proposto dal modello non migliora la catena fissa e costa 1,4 chiamate in più per richiesta; su Trip il grafo ricavato dai soli archi di guardia dà gli stessi piani della catena su tutti i 120 record con il backtracking, ma lì ogni decisione riceve comunque tutte le decisioni già prese, e il confronto dice meno. Per un problema nuovo il grafo si può quindi ricavare dalla specifica o fissare a catena, senza chiederlo al modello.
+
+Il quarto riguarda la riparazione selettiva: fra i suoi ordinamenti non c'è una graduatoria stabile nei piani salvati. Su TravelPlanner RS, RB e RBC salvano quasi gli stessi piani; RBC li salva con meno chiamate (Sezione~\ref{sec:tp-blocchi}). Su Trip le riparazioni selettive salvano troppo pochi piani perché il confronto fra gli ordinamenti dica qualcosa.
+
+\section{Riparazione selettiva e globale: le misure}\label{sec:conf-misure}
+
+Fra i risultati della tesi, il comportamento della riparazione è quello che più distingue i due benchmark. La Figura~\ref{fig:curve-riparazione} mostra, per i piani da riparare di ciascun benchmark, la quota salvata da RBC e da RG al crescere delle chiamate spese. Le curve sono speculari. Su TravelPlanner, sui 71 piani da riparare di GC, RBC arriva al 70\% entro 4 chiamate e al 79\% a budget pieno, mentre RG si ferma all'1\% secondo il verificatore interno (10\% secondo il valutatore ufficiale). Su Trip, sui 101 piani da riparare della costruzione greedy con GV nella run principale e nella replica, RG arriva al 31\% e RBC all'1\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/curve_riparazione.pdf}
+  \caption[Riparazione selettiva e globale nei due benchmark]{Quota dei piani da riparare salvati dalla riparazione selettiva RBC e dalla riparazione globale RG in funzione delle chiamate di riparazione spese: TravelPlanner, GC, Qwen (a); Trip, costruzione greedy, run principale e replica (b). Il metodo che vince in un benchmark perde nell'altro.}
+  \label{fig:curve-riparazione}
+\end{figure}
+
+Lo stesso rovesciamento si vede nel costo. Su TravelPlanner RBC spende 6,3 chiamate per piano salvato, mentre RG ne spende circa 60 per ciascuno dei 7 piani che il valutatore ufficiale le riconosce. Su Trip RG spende 6,1 chiamate per piano salvato, mentre le riparazioni selettive ne spendono fra 571 e 1.147, perché salvano uno o due piani con tutto il budget. Anche il confronto appaiato ha la stessa forma in direzioni opposte: sulle stesse richieste RBC batte RG 49 a 0 su TravelPlanner, e RG batte RBC 30 a 0 su Trip.
+
+Il rovesciamento non si spiega con il modello, che è lo stesso, né con le differenze di realizzazione fra le due riparazioni. Su TravelPlanner queste differenze favoriscono la selettiva e possono spiegare una parte della distanza (Sezione~\ref{sec:tp-blocchi}). Su Trip le due riparazioni hanno lo stesso budget di dodici chiamate e differiscono per il criterio di accettazione, più permissivo per la selettiva (Sezione~\ref{sec:riparazione}): anche qui la differenza favorisce la selettiva, eppure vince la globale. Non si spiega neanche con la qualità del primo piano: su Trip la riparazione globale vince anche sui piani della costruzione con backtracking, dove salva 2 piani contro nessuno, e su TravelPlanner la riparazione selettiva vince sia sui piani di GC sia su quelli di GM. Una spiegazione candidata sta nelle proprietà dei due problemi, discussa nella sezione seguente.
+
+\section{Dove sta la causa dell'errore}\label{sec:conf-causa}
+
+Una prima spiegazione, formulata durante gli esperimenti, era che su Trip la riparazione selettiva fallisse perché riapre quasi tutto il piano, e quindi non è più davvero selettiva. I dati la smentiscono. Su TravelPlanner il primo tentativo di RB rigenera sempre l'82\% dei nodi del piano, e quello di RBC in media il 52\%, eppure le due riparazioni salvano quattro piani su cinque; su Trip il primo tentativo selettivo riapre in media circa metà delle celle, e fra i tentativi che ne riaprono meno di un quarto non c'è nessun successo. Quanto del piano si riapre non è ciò che decide.
+
+Le tracce della riparazione indicano invece che cosa accade a ogni tentativo (Tabella~\ref{tab:rip-round}). Su TravelPlanner un tentativo selettivo viene accettato, cioè migliora il piano, nel 61\% dei casi, e aumenta il numero di errori nell'1\%. Su Trip viene accettato nel 27--33\% dei casi, aumenta gli errori nel 7--8\% e, più spesso che in ogni altro esito, li lascia invariati. Una spiegazione compatibile con questi dati è che il modello cambi la decisione indicata, ma che con le decisioni a monte fisse nessun valore di quella decisione possa soddisfare il vincolo violato.
+
+\begin{table}[t]
+  \centering
+  \caption[Esito dei singoli tentativi di riparazione selettiva]{Esito dei singoli tentativi di riparazione selettiva nei due benchmark: tentativi accettati, cioè che migliorano il piano, e variazione del numero di errori. Su Trip più della metà dei tentativi lascia gli errori invariati.}
+  \label{tab:rip-round}
+  \input{tabelle/riparazione_round.tex}
+\end{table}
+
+\paragraph{Dove cambia il piano.} Su Trip si può guardare dove una riparazione riuscita ha cambiato il piano: in quale tappa compare la prima differenza fra il piano riparato e quello di partenza, rispetto alla prima tappa in cui il nucleo segnala un errore. La Tabella~\ref{tab:rip-dove} riporta il risultato. Delle 68 riparazioni globali riuscite, 37 cambiano una tappa che viene prima di quella dell'errore; delle 16 riparazioni selettive riuscite, una sola. La riparazione globale riesce soprattutto cambiando una tappa che viene prima di quella dell'errore. Anche la selettiva potrebbe farlo, perché le tappe precedenti, da cui dipendono le date lette dal vincolo, fanno parte del supporto del sintomo (Sezione~\ref{sec:riparazione}); ma le sue riparazioni riuscite passano quasi sempre dalla tappa in cui l'errore si vede o da quelle successive. Quanto spesso i tentativi selettivi, riusciti o no, cambino le tappe a monte dell'errore non è stato misurato. Il caso di Stoccarda nella Sezione~\ref{sec:trip-errori} ne è un esempio: l'errore compare nella quarta tappa, ma si corregge cambiando la prima. Il confronto riguarda solo l'ordine delle città e mostra che la riparazione ha toccato l'inizio del viaggio, non che quella fosse l'unica correzione possibile.
+
+\begin{table}[t]
+  \centering
+  \caption[Dove cambia il piano nelle riparazioni riuscite su Trip]{Riparazioni riuscite su Trip, divise secondo la posizione della prima tappa cambiata rispetto alla prima tappa in cui il nucleo segnala un errore (tutte le run, grafi GV e GC).}
+  \label{tab:rip-dove}
+  \input{tabelle/riparazione_dove_cambia.tex}
+\end{table}
+
+\paragraph{Una proprietà della specifica.} Questo suggerisce una definizione di errore \emph{locale} diversa da quella intuitiva. Un errore è locale, nel senso che conta per la riparazione, quando le celle lette dal vincolo violato contengono anche la causa dell'errore. Su TravelPlanner accade quasi sempre: un budget superato si corregge cambiando proprio le decisioni che il controllo del budget legge, come nel caso dei 46 dollari della Sezione~\ref{sec:tp-blocchi}. Su Trip accade di rado, perché le date di ogni tappa dipendono dalle durate di tutte le tappe precedenti.
+
+La proprietà si può misurare sulla specifica, prima di eseguire il sistema. Per ogni vincolo si seguono le celle che legge fino alle decisioni da cui dipendono, passando per i valori calcolati. La Tabella~\ref{tab:criterio} riporta il risultato per le specifiche dei due benchmark: su TravelPlanner tutti i vincoli dipendono dalle decisioni in modo diretto, o su una sola posizione o come somma o confronto di più posizioni; su Trip i vincoli sugli eventi e sulla durata totale dipendono da una catena di valori calcolati, con 15 e 16 passaggi di calcolo fino alla decisione più lontana in un viaggio di 8 tappe. In media, una decisione di Trip raggiunge attraverso valori calcolati il 50\% delle altre posizioni del piano, e la città della prima tappa le raggiunge tutte; su TravelPlanner nessuna.
+
+\begin{table}[t]
+  \centering
+  \caption[Vincoli e catene di valori calcolati nelle due specifiche]{Classificazione dei vincoli delle due specifiche secondo le posizioni del piano da cui dipendono e il numero di passaggi di calcolo fino alla decisione più lontana. In fondo, la quota media di posizioni che una decisione raggiunge attraverso valori calcolati.}
+  \label{tab:criterio}
+  \input{tabelle/criterio_spec.tex}
+\end{table}
+
+La Tabella~\ref{tab:rip-classi} mostra che su Trip la riparazione selettiva fallisce anche quando l'errore visibile è locale. Fra i piani della costruzione greedy che violano solo vincoli locali, di vicinato o aggregati, come una città fuori lista o un volo mancante, la selettiva ne salva il 3\%, la globale il 24\%. Correggere una città fuori lista significa cambiare una città, e cambiare una città cambia la durata di quel soggiorno, quindi le date di tutte le tappe successive e i loro eventi. L'errore si vede in un punto, ma la sua correzione si propaga. Questo suggerisce che a contare non sia la classe del vincolo violato ma una proprietà dell'intera specifica: l'esistenza di catene di valori calcolati che portano una decisione a tutte le posizioni successive.
+
+\begin{table}[t]
+  \centering
+  \caption[Riparazione secondo il tipo di errore]{Piani da riparare salvati dalla riparazione selettiva e da quella globale secondo il verificatore interno, divisi secondo i vincoli violati dal primo piano. Su TravelPlanner la selettiva è RBC; su Trip RB e RBC sono contati insieme, per cui i tentativi selettivi sono il doppio di quelli globali.}
+  \label{tab:rip-classi}
+  \input{tabelle/riparazione_classi.tex}
+\end{table}
+
+Ne segue un criterio per scegliere la riparazione: selettiva quando la specifica non contiene catene di valori calcolati fra le posizioni, globale quando le contiene, oppure una riparazione selettiva che segua la catena fino alle decisioni da cui il valore dipende. Il criterio va presentato con il suo limite. È stato costruito su due sole specifiche, dopo aver visto i risultati, e i due benchmark differiscono anche in altro: la dimensione delle decisioni, il modo in cui RG riscrive il piano, il modo di costruire il primo piano e, su Trip, il criterio con cui la riparazione globale accetta un tentativo. È un'ipotesi motivata dai dati, che andrebbe verificata su un terzo dominio scelto prima di eseguire il sistema, non un risultato dimostrato.
+
+Un secondo fattore può contribuire al vantaggio della riparazione selettiva su TravelPlanner. La riparazione globale riscrive il piano in una sola risposta, mentre quella selettiva lo rigenera un nodo alla volta, con il contesto: anche quando riapre quasi tutto il piano, conserva la struttura che rende valida la costruzione. Su Trip questo vantaggio si riduce, perché ogni decisione è una sola città e riscrivere in una risposta l'elenco delle città è un compito che il modello svolge bene.
+
+\section{Costi a confronto}\label{sec:conf-costi}
+
+La Figura~\ref{fig:validita-costo} mette in relazione validità e costo delle configurazioni principali, la Figura~\ref{fig:costo-fase} divide il tempo per fase. In entrambi i benchmark la struttura sposta le configurazioni verso l'alto e verso destra: più piani validi, più chiamate. Le chiamate per piano valido restano dello stesso ordine di quelle dell'LLM da solo: circa 2,2 volte su TravelPlanner, circa 3 volte su Trip (Sezioni~\ref{sec:tp-costi} e~\ref{sec:trip-costi}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/validita_costo.pdf}
+  \caption[Validità e costo nei due benchmark]{Piani validi in funzione delle chiamate medie al modello, su TravelPlanner (a) e su Trip (b). Su TravelPlanner la riparazione selettiva aggiunge piani validi con meno chiamate di quella globale; su Trip la ricerca deterministica risolve tutto con una chiamata.}
+  \label{fig:validita-costo}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/costo_per_fase.pdf}
+  \caption[Tempo per fase nei due benchmark]{Secondi di attesa delle risposte per fase, in media per richiesta, su TravelPlanner con Qwen (a) e su Trip (b). La riparazione è mediata su tutte le richieste, comprese quelle che non la richiedono.}
+  \label{fig:costo-fase}
+\end{figure}
+
+La composizione del costo è diversa. Su TravelPlanner la struttura costa soprattutto token di input, circa dieci volte quelli dell'LLM da solo, perché ogni nodo riceve i dati e il contesto che gli servono; la lettura della richiesta occupa circa un quarto del tempo. Su Trip costa soprattutto chiamate, perché ogni decisione è una città, e i token di output restano quasi quelli dell'LLM da solo; la costruzione occupa l'88\% del tempo, e il suo costo cresce con la lunghezza del viaggio. Le leve per ridurre il costo sono quindi diverse: su TravelPlanner passare ai nodi un contesto più compatto, perché una cache dei prompt toglierebbe solo un quinto dei token di input (Tabella~\ref{tab:cache} nell'Appendice~\ref{cap:capitoli/E-tabelle}); su Trip limitare le chiamate della costruzione, con un limite proporzionale alla lunghezza o con la ricerca deterministica oltre una certa dimensione. Su Trip un limite di 30 chiamate invece di 40 avrebbe dato gli stessi piani validi con il 13\% di chiamate in meno (Sezione~\ref{sec:trip-costi}).
+
+In entrambi i benchmark, infine, la riparazione che funziona è anche quella che costa meno per piano salvato: RBC su TravelPlanner, RG su Trip. Scegliere la riparazione giusta per il problema è quindi anche una scelta di costo.
+
+\section{Il verificatore come condizione}\label{sec:conf-verificatore}
+
+In nessuno dei due benchmark il sistema usa il valutatore ufficiale durante la costruzione o la riparazione. Tutto dipende dal verificatore interno, che decide quando un piano è valido e indica dove sbaglia. La sua affidabilità è stata misurata in entrambi (Tabelle~\ref{tab:verificatore} e~\ref{tab:affidabilita}). Con Qwen il verificatore di TravelPlanner non ha mai accettato un piano non valido, su 2.762 piani accettati contati su tutte le configurazioni; con GLM l'unico errore viene da una richiesta letta male. Il nucleo di verifica di Trip ha accettato tutte le soluzioni ufficiali, e nessun piano corrisponde alla soluzione ufficiale senza essere valido per il nucleo.
+
+Questa affidabilità è la condizione che rende possibile tutto il resto: senza di essa la riparazione potrebbe accettare piani sbagliati, e il sistema consegnerebbe come validi piani che non lo sono. Il limite comune ai due benchmark sta a monte del verificatore: il verificatore controlla il piano rispetto alla richiesta come è stata letta. Su Trip la lettura è quasi tutta deterministica e nelle due run ha dato un risultato utilizzabile per tutti i 120 record; su TravelPlanner è il collo di bottiglia che resta.
+
+\section{Indicazioni per un problema nuovo}\label{sec:conf-guida}
+
+La Tabella~\ref{tab:guida} raccoglie quanto i due benchmark suggeriscono per costruire la struttura di un problema nuovo. Ogni riga collega una proprietà del problema, leggibile dalla specifica o dai dati, a un blocco del sistema, con l'evidenza che la sostiene. Le righe hanno un sostegno diverso: alcune si basano su risultati che si ripetono nei due benchmark, come il ruolo delle decisioni collegate e del verificatore; altre su un solo benchmark, come la ricerca deterministica o il budget di chiamate proporzionale alla dimensione; la scelta della riparazione si basa sull'analisi a posteriori della Sezione~\ref{sec:conf-causa}. La tabella è quindi una guida da verificare, non un insieme di regole dimostrate.
+
+\begin{table}[t]
+  \centering
+  \caption[Proprietà del problema e blocchi consigliati]{Proprietà del problema e blocchi del sistema consigliati, con l'evidenza dei due benchmark. Le righe sostenute da un solo benchmark, o dall'analisi a posteriori, sono ipotesi.}
+  \label{tab:guida}
+  \input{tabelle/guida_blocchi.tex}
+\end{table}
+
+\section{I risultati rispetto ai lavori pubblicati}\label{sec:conf-letteratura}
+
+Questa tesi non ha cercato di competere con i migliori risultati pubblicati sui due benchmark, che usano modelli più grandi e molte più chiamate. L'obiettivo era misurare quanto la struttura migliori la pianificazione di uno stesso modello di dimensione media rispetto al modello da solo. I risultati pubblicati servono quindi a collocare i risultati, e i numeri non sono confrontabili alla pari: modelli, insiemi di richieste e chiamate consentite cambiano da un lavoro all'altro. La Tabella~\ref{tab:letteratura} nell'Appendice~\ref{cap:capitoli/E-tabelle} li riporta con queste informazioni.
+
+Il dato che i lavori pubblicati condividono con questa tesi è il comportamento del modello da solo. Su TravelPlanner, GPT-4-Turbo con la pianificazione diretta ottiene il 4,4\% di piani validi sul test~\cite{xie2024travelplanner}, e o1-preview il 10\% sulla validation~\cite{hao2024formal}; su Trip, GPT-4 e Gemini 1.5 Pro ottengono il 31,1\% e il 34,8\% di corrispondenza esatta nella valutazione degli autori del benchmark~\cite{zheng2024naturalplan}. I metodi che salgono molto aggiungono tutti una struttura esterna al modello: un ciclo di critici dei vincoli, che porta GPT-4-Turbo dal 4,4\% al 20,6\% sulla validation~\cite{gundawar2024robust}; la traduzione della richiesta in vincoli per un risolutore formale, che raggiunge il 93,9\% sul test~\cite{hao2024formal}; una ricerca evolutiva guidata da una funzione di valutazione, che raggiunge il 95,2\% su TravelPlanner e il 94,1\% su Trip con circa 170--200 chiamate per richiesta~\cite{lee2025evolving}. È lo stesso schema osservato in questa tesi, ottenuto qui con circa 8 chiamate per richiesta su TravelPlanner e senza usare il valutatore ufficiale nel ciclo.
+
+Tre differenze impediscono un confronto diretto. Su TravelPlanner la tesi pianifica solo i viaggi di tre giorni: l'81,8\% di GC + RBC con Qwen si riferisce alle 308 richieste di tre giorni, mentre sull'intero test di 1.000 richieste, il valore confrontabile con i lavori pubblicati, lo stesso sistema ottiene il 25,2\%. La funzione di valutazione della ricerca evolutiva su TravelPlanner deriva dal codice del valutatore ufficiale~\cite{lee2025evolving}, mentre il verificatore di questa tesi è indipendente da quel codice. Su Trip, infine, i risultati della tesi riguardano 120 record, l'LLM da solo usa una richiesta diversa da quella con esempi del benchmark, e il 97,5\% di corrispondenza esatta della ricerca deterministica parte da dati letti quasi tutti dal lettore di formato: non è un risultato del modello.

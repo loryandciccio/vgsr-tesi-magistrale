@@ -1,0 +1,16 @@
+% Generato da scripts/thesis_figures/tabelle_tesi.py: non modificare a mano.
+% Fonte: structure_full_20261127.metrics.json, repair_by_failure_class (classe dalla spec, prima della riparazione)
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Selettiva} & \multicolumn{2}{c}{Globale (RG)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Benchmark e costruzione & Errori del piano & Salvati & \% & Salvati & \% \\
+\midrule
+TravelPlanner, Qwen, GC & solo errori locali & 56 su 71 & 78,9 & 1 su 71 & 1,4 \\
+Trip, costruzione greedy & solo errori locali & 8 su 284 & 2,8 & 34 su 142 & 23,9 \\
+Trip, costruzione greedy & vincoli a catena & 8 su 174 & 4,6 & 30 su 87 & 34,5 \\
+Trip, costruzione con backtracking & solo errori locali & 0 su 104 & 0,0 & 4 su 52 & 7,7 \\
+\bottomrule
+\end{tabular}

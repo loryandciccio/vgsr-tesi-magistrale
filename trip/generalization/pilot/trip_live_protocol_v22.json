@@ -1,0 +1,27 @@
+{
+ "name": "pilot_trip_live_v22",
+ "purpose": "Twenty-second live pilot on NATURAL PLAN Trip (development). Pilot 21: the rotating, enforced focus made the spec converge (0 gold failures at round 6, agreement 100%); the export used block_first but dropped the flight lines, then invented an \"optional_parts\" key. Now unknown template keys are rejected with the allowed ones (optional parts go inline as [[...]]), the export report lists gold lines missing from the export and extra lines, and the neutral worked example shows block_first and a [[...{next.slot}]] transition line. Same records.",
+ "data_file": "data/natural_plan/trip_planning.json",
+ "data_sha256": "15c4755d",
+ "seed": "pilot_trip_live_v1",
+ "dev_size": 20,
+ "planning_records": 3,
+ "description_given_to_model": "A planning benchmark: each record asks for a plan; produce the artifacts that let the generic verifier check plans.",
+ "graded_field": "pred_5shot_pro",
+ "rounds_per_proposal": 3,
+ "conditions": [
+  "direct",
+  "guards"
+ ],
+ "arms": [
+  "global",
+  "cost_aware"
+ ],
+ "max_rounds": 3,
+ "improve_rounds": 2,
+ "call_budget_per_repair": 12,
+ "max_calls": 300,
+ "model": "Qwen lab-qwen38 via generalization/live (temperature 0, thinking off, concurrency 1)",
+ "official_evaluator_use": "onboarding gates on the 20 dev records, and final exports after all episodes; never repair feedback",
+ "outputs": "results/pilot_trip_live_v22/ (not versioned)"
+}

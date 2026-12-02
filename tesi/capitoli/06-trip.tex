@@ -1,0 +1,183 @@
+% Capitolo 6. Trip. Fonti: rapporti delle tre run (trip/docs/kernel_v1_live_np_trip_*),
+% docs/reports/failure_categories_20261126.md, repair_locality_20261126.md, analisi_aggiuntive_20261129.md,
+% tabelle generate in tabelle/.
+
+Questo capitolo riporta gli esperimenti sul compito Trip di NATURAL PLAN, eseguiti con il nucleo generico. Dopo aver motivato il passaggio a un secondo benchmark (Sezione~\ref{sec:trip-perche}) e descritto il compito (Sezione~\ref{sec:trip-dataset}), la Sezione~\ref{sec:trip-nucleo} misura l'affidabilità del nucleo di verifica. Le sezioni successive presentano le tre run preregistrate, il contributo di ciascun blocco, l'effetto della lunghezza del viaggio, i costi e gli errori che restano. Tutti gli esperimenti di questo capitolo usano Qwen.
+
+\section{Perché generalizzare}\label{sec:trip-perche}
+
+I risultati del Capitolo~\ref{cap:capitoli/05-travelplanner} sono stati ottenuti con un sistema in cui la conoscenza di TravelPlanner è scritta nel codice: la lettura della richiesta, i tipi di nodo, le informazioni passate nelle richieste al modello, il verificatore e i filtri della riparazione (Sezione~\ref{sec:realizzazioni}). Restano quindi aperte due domande. La prima è se i risultati dipendano da quel codice o dal metodo: un sistema in cui il dominio è descritto come dato, e il grafo, i candidati, la verifica e la riparazione sono ricavati dalla descrizione, ottiene lo stesso vantaggio sull'LLM da solo? La seconda è se le scelte che funzionano su TravelPlanner, in particolare la riparazione selettiva, funzionino anche su un problema con una struttura diversa.
+
+Trip si presta a entrambe le domande perché differisce da TravelPlanner proprio nelle proprietà che contano per il metodo. Le decisioni sono piccole, una città per tappa, invece di pacchetti di pasti e attività. I valori calcolati dalle decisioni sono cumulativi: la durata di ogni soggiorno sposta le date di tutte le tappe successive, mentre su TravelPlanner nessuna decisione modifica i valori calcolati di un'altra posizione del piano. Inoltre le informazioni del problema sono scritte nella richiesta in un formato regolare, e la loro lettura non è il collo di bottiglia che è su TravelPlanner.
+
+\section{Il benchmark}\label{sec:trip-dataset}
+
+Una richiesta di Trip chiede di visitare un insieme di città europee in un numero fissato di giorni. Per ogni città la richiesta indica quanti giorni restarci; per alcune indica un evento in un intervallo di date fisso, come un matrimonio, una conferenza o un incontro con amici, durante il quale il viaggiatore deve trovarsi in quella città. La richiesta elenca infine i voli diretti disponibili fra le città, e il viaggiatore può spostarsi solo con quei voli. Nelle soluzioni di riferimento il giorno del volo conta per entrambe le città, quella di partenza e quella di arrivo, per cui un viaggio di $n$ città dura la somma dei soggiorni meno $n-1$ giorni. Il compito è trovare l'ordine delle città che rispetta i voli, le durate e gli eventi~\cite{zheng2024naturalplan}. Le richieste vanno da tre a dieci città, e gli autori del benchmark osservano che le prestazioni dei modelli calano al crescere del numero di città~\cite{zheng2024naturalplan}.
+
+La metrica ufficiale è la corrispondenza esatta con la soluzione di riferimento (Sezione~\ref{sec:metriche}). Negli esperimenti il successo è invece definito dal nucleo di verifica, e la corrispondenza esatta è calcolata a posteriori. Le due misure possono differire quando un problema ammette più soluzioni: un piano che rispetta tutti i vincoli ma ordina le città in modo diverso dalla soluzione di riferimento è valido per il nucleo e non corrisponde per il valutatore ufficiale. La Sezione~\ref{sec:trip-nucleo} mostra quanto spesso accade.
+
+Nel sistema il piano di Trip ha una decisione per tappa, la città, e celle calcolate dal codice: il giorno di inizio e di fine di ogni soggiorno, ricavati dalle durate delle città precedenti (Figura~\ref{fig:trip-catena}). La specifica del problema contiene cinque vincoli obbligatori: ogni città deve essere fra quelle richieste, due città consecutive devono essere collegate da un volo diretto, le città devono essere tutte diverse, ogni evento deve cadere nel soggiorno della sua città e il viaggio deve durare il numero di giorni richiesto. I primi tre riguardano una tappa, due tappe vicine o l'insieme delle città; gli ultimi due dipendono dalle date, e quindi da tutte le città che precedono la tappa. È la differenza strutturale rispetto a TravelPlanner su cui torna il Capitolo~\ref{cap:capitoli/07-confronto}.
+
+Come descritto nella Sezione~\ref{sec:lettura}, su Trip le informazioni del problema non sono lette dal modello: città, durate, eventi e voli li ricava un lettore di formato deterministico, e il modello estrae dalla richiesta solo il numero di città e la durata del viaggio. In nessuno dei 120 record della run principale e della replica l'estrazione è fallita. I risultati di questo capitolo misurano quindi la pianificazione più che la lettura, a differenza di quelli di TravelPlanner.
+
+\section{Il nucleo generico su Trip}\label{sec:trip-nucleo}
+
+Nel nucleo generico la specifica di Trip è un insieme di dati, scritto a mano e qualificato su 40 record di sviluppo prima degli esperimenti (Sezione~\ref{sec:verifica}). Tutto il resto, cioè grafo, candidati, verifica, localizzazione degli errori e riparazione, è ricavato dalla specifica dal codice del nucleo. Il grafo GV usa solo gli archi di guardia, GC aggiunge gli archi di accoppiamento (Sezione~\ref{sec:grafo}).
+
+Poiché tutta la costruzione e la riparazione dipendono dal nucleo di verifica, la sua affidabilità è stata misurata prima e dopo gli esperimenti. La Tabella~\ref{tab:affidabilita} raccoglie i controlli. Sulle soluzioni ufficiali di tutti i 1.600 esempi di Trip il nucleo non ha respinto nessuna soluzione. Il file del benchmark contiene anche le risposte di Gemini: delle 556 che il valutatore ufficiale considera corrette, il nucleo le ha accettate tutte. Nelle run, nessun piano uguale alla soluzione ufficiale è stato respinto dal nucleo.
+
+Per collegare il nucleo al sistema di TravelPlanner, le regole pubbliche di TravelPlanner sono state riscritte nel linguaggio del nucleo e applicate a 516 piani di una parte della campagna sul test con Qwen. Controllo per controllo, la riscrittura dà lo stesso esito del verificatore di TravelPlanner su 14.077 coppie di piano e controllo su 14.964, il 94,1\%. Le 887 coppie in disaccordo non sono state esaminate una per una: la prova doveva mostrare che il linguaggio del nucleo sa esprimere le regole di TravelPlanner, non sostituire il verificatore negli esperimenti. Piano per piano, 16 dei 516 piani rispettano la riscrittura ma sono respinti dal verificatore di TravelPlanner, sui controlli delle attività, dei tempi, della copertura dei costi e dei requisiti. Sugli stessi 516 piani il nucleo di verifica dà sempre lo stesso esito della prima verifica generica, scritta per il nucleo prima di esso.
+
+\begin{table}[t]
+  \centering
+  \caption[Affidabilità della verifica]{Controlli sull'affidabilità della verifica nei due sistemi. Le righe su TravelPlanner riguardano il verificatore scritto a mano e la sua riscrittura nel linguaggio del nucleo generico; quelle su Trip il nucleo di verifica.}
+  \label{tab:affidabilita}
+  \input{tabelle/affidabilita_verifica.tex}
+\end{table}
+
+La concordanza fra il successo del nucleo e la corrispondenza esatta è stata misurata in ogni run dopo la fine degli esperimenti. Nella run principale le due misure coincidono su ogni piano di ogni configurazione. Nella replica coincidono tranne in quattro casi per ciascun braccio di riparazione: tre piani della ricerca deterministica e uno della costruzione con backtracking, sullo stesso record di uno dei tre, sono validi per il nucleo ma diversi dalla soluzione di riferimento. Controllati a mano su voli, durate, eventi e giorni totali, sono soluzioni alternative corrette. Nella run pilota il caso è uno solo, sempre della ricerca deterministica. In nessuna run un piano corrisponde alla soluzione ufficiale senza essere valido per il nucleo. Sui 120 record della run principale e della replica, la corrispondenza esatta è quindi di 47 piani per l'LLM da solo, 94 per la costruzione con backtracking e 117 per la ricerca deterministica, contro 47, 95 e 120 piani validi.
+
+\section{Dalle prove alle run preregistrate}\label{sec:trip-run}
+
+Il percorso che ha portato agli esperimenti è riassunto nella Tabella~\ref{tab:storia-trip} dell'Appendice~\ref{cap:capitoli/B-sviluppo}. Dopo la separazione del nucleo dal dominio e la qualificazione della specifica, i primi piloti hanno dato un segnale che le run successive avrebbero confermato: sui piani di Trip la riparazione globale salvava qualche piano, quella selettiva quasi nessuno. Le prove su due record di sviluppo hanno poi introdotto i candidati vincolanti, la costruzione con backtracking e la ricerca deterministica di riferimento, perché il viaggio da otto città di uno dei due record si risolveva solo tornando indietro.
+
+Seguono tre run sul test, su record estratti a caso e mai usati prima, ciascuna con un protocollo congelato e ipotesi fissate prima del lancio (Sezione~\ref{sec:protocollo}). La \emph{run pilota}, su 30 record, ha confrontato le tre modalità di costruzione con la riparazione: il backtracking ha prodotto 28 piani validi, la costruzione greedy 3 e la ricerca deterministica 30. La \emph{run principale}, su 60 record nuovi, ha aggiunto l'LLM da solo e le due forme del grafo, con due ipotesi confermative e sette esplorative. La \emph{replica}, su altri 60 record, ha ripetuto la stessa configurazione aggiungendo alla riparazione selettiva le due mosse descritte nella Sezione~\ref{sec:riparazione}: lo scambio di due tappe e la riapertura del suffisso del viaggio. Nella replica, inoltre, i limiti di risposta di ogni tipo di chiamata erano doppi rispetto alla run principale, dove tutte le risposte erano terminate entro il limite. Le ipotesi delle due run, con l'esito di ciascuna, sono riportate nelle Tabelle~\ref{tab:trip-ipotesi-principale} e~\ref{tab:trip-ipotesi-replica} dell'Appendice~\ref{cap:capitoli/C-protocolli}. Il campione della replica contiene più viaggi lunghi della run principale, 28 da otto o più città contro 19, e questo spiega perché alcune configurazioni scendono da una run all'altra anche a parità di codice.
+
+\paragraph{Le ipotesi confermative.} In entrambe le run le due ipotesi confermative, corrette con il metodo di Holm, riguardano la costruzione: la prima il piano costruito, la seconda il piano finale dopo la riparazione. La prima è che la struttura batta l'LLM da solo. È confermata in entrambe le run: la costruzione con backtracking risolve 23 record che l'LLM da solo non risolve e ne perde 1 nella run principale ($p$ corretto $6{,}0\cdot 10^{-6}$), 28 contro 2 nella replica ($1{,}7\cdot 10^{-6}$), con GV e con GC. La seconda è che, dopo ciascuna delle tre riparazioni e con entrambi i grafi, i piani validi siano più numerosi partendo dal backtracking che dalla costruzione greedy, con un margine fissato. Nella run principale la soglia era di 25 piani su 60 ed è superata, con una differenza minima di 28. Nella replica la soglia era di 20 piani; la direzione è confermata in tutti e sei i confronti (il $p$ più alto è $2{,}1\cdot 10^{-5}$), ma la differenza minima è di 19, un piano sotto la soglia, e l'ipotesi risulta quindi smentita sulla soglia.
+
+\paragraph{Le ipotesi esplorative.} Tra le ipotesi esplorative, quelle sulla riparazione sono le più informative. Nella run principale si attendeva che sulla costruzione greedy la riparazione salvasse da 0 a 15 piani: la riparazione globale ne ha salvati 16 con GV, uno oltre l'intervallo, e quelle selettive nessuno con GV e 4 con GC. Nella replica si attendeva che le due mosse nuove portassero la riparazione selettiva ad almeno il 10\% dei piani salvati con GV e il 15\% con GC: hanno salvato 2 e 1 piani su 48 con GV e 2 su 48 con GC, e l'ipotesi è smentita. L'ipotesi che la riparazione globale salvi almeno quanto quella selettiva è confermata in entrambe le run. Sono confermate anche le ipotesi sull'affidabilità del nucleo, sulla ricerca deterministica, che risolve tutti i record di entrambe le run, e sull'esecuzione, completata in entrambe le run senza richieste dall'esito incerto e con una replica identica dal registro. L'ipotesi che GV e GC diano gli stessi piani è confermata nella replica, secondo il criterio fissato nel protocollo, e solo in parte nella run principale; in entrambe le run le differenze riguardano solo la costruzione greedy e sono di pochi piani. Le altre due ipotesi della replica, sui tentativi di riparazione che lasciano invariati gli errori e sull'uso dello scambio, sono inconclusive.
+
+\paragraph{I risultati aggregati.} La Tabella~\ref{tab:trip-risultati} riporta i piani validi di ogni configurazione nelle due run e sul loro totale di 120 record, con l'intervallo di Wilson. L'aggregato è descrittivo: le ipotesi erano fissate run per run, e i test sul totale, nella Tabella~\ref{tab:trip-test}, non sono corretti per la molteplicità. L'LLM da solo produce 47 piani validi su 120, il 39\% (intervallo 31--48\%). La costruzione con backtracking ne produce 95, il 79\% (71--85\%), e con la riparazione globale 97, l'81\%. La costruzione greedy si ferma a 19, il 16\%, e arriva a 50 con la riparazione globale. La ricerca deterministica risolve tutti i 120 record.
+
+\begin{table}[t]
+  \centering
+  \caption[Risultati su Trip]{Piani validi per il nucleo di verifica nella run principale, nella replica e sul totale dei 120 record, con l'intervallo di confidenza di Wilson al 95\%. Dove non è indicato, il grafo è GV; le righe rientrate aggiungono la riparazione alla costruzione della riga precedente.}
+  \label{tab:trip-risultati}
+  \input{tabelle/trip_risultati.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption[Confronti appaiati su Trip]{Confronti appaiati sui 120 record della run principale e della replica: record risolti solo dalla prima configurazione, solo dalla seconda, da entrambe o da nessuna, e test dei segni esatto a due code (descrittivo, non corretto per la molteplicità).}
+  \label{tab:trip-test}
+  \input{tabelle/trip_test_appaiati.tex}
+\end{table}
+
+\section{Contributo dei singoli blocchi}\label{sec:trip-blocchi}
+
+Come per TravelPlanner, il contributo di ogni blocco si misura confrontando configurazioni che differiscono solo per quel blocco. La Tabella~\ref{tab:trip-blocchi} riporta i confronti appaiati e la variazione delle chiamate per record, la Tabella~\ref{tab:trip-effetti} la differenza in punti con l'intervallo di Newcombe.
+
+\begin{table}[t]
+  \centering
+  \caption[Contributo dei blocchi su Trip: test appaiati]{Contributo dei blocchi su Trip (120 record): piani validi prima e dopo l'aggiunta del blocco, record vinti e persi, test dei segni esatto a due code (non corretto) e variazione delle chiamate medie per record. «Struttura»: da LLM da solo a costruzione con backtracking; «Sistema intero»: fino alla costruzione con backtracking e riparazione globale.}
+  \label{tab:trip-blocchi}
+  \input{tabelle/trip_blocchi.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption[Contributo dei blocchi su Trip: dimensione dell'effetto]{Dimensione dell'effetto dei blocchi della Tabella~\ref{tab:trip-blocchi}: differenza fra le quote di piani validi, in punti percentuali, con l'intervallo di confidenza al 95\% di Newcombe per proporzioni appaiate.}
+  \label{tab:trip-effetti}
+  \input{tabelle/trip_effetti.tex}
+\end{table}
+
+\paragraph{La struttura.} Passare dall'LLM da solo alla costruzione con backtracking aggiunge 40,0 punti (intervallo 29,8--48,9), con 51 record vinti e 3 persi; con la riparazione globale il guadagno sale a 41,7 punti (32,0--50,0). È lo stesso ordine di grandezza di TravelPlanner, dove la struttura aggiunge 41,6 punti con Qwen, ottenuto con un sistema diverso su un problema diverso. Il costo è di 10,7 chiamate in più per record.
+
+\paragraph{Candidati vincolanti e backtracking.} È il blocco con l'effetto più grande: la costruzione greedy, che usa i candidati come suggerimenti e non torna mai indietro, ottiene 19 piani validi, il backtracking con candidati vincolanti 95, con un guadagno di 63,3 punti (53,5--70,7) e nessun record perso. I record risolti dalla costruzione greedy sono un sottoinsieme di quelli risolti dal backtracking, tranne al più un caso per configurazione. La Sezione~\ref{sec:trip-errori} mostra da dove viene la differenza: con candidati solo consigliati il modello sceglie spesso città fuori lista o senza volo diretto dalla precedente, scelte che i candidati vincolanti rendono impossibili.
+
+\paragraph{La forma del grafo.} GV e GC danno lo stesso risultato su tutti i 120 record, con la costruzione con backtracking e con la ricerca deterministica: i primi piani sono identici. Con la costruzione greedy le differenze sono di pochi piani e non sistematiche. Il risultato va nella stessa direzione di TravelPlanner, dove il grafo scelto dal modello non migliora la catena fissa, ma su Trip dice meno: ogni decisione riceve comunque tutte le decisioni già prese (Sezione~\ref{sec:contesto}), e il grafo incide solo sull'ordine delle decisioni e su quali diventano obsolete quando una cambia.
+
+\paragraph{La ricerca senza il modello.} Sostituire le scelte del modello con il primo candidato ammesso aggiunge 20,8 punti (13,8--28,9) e toglie 11,7 chiamate per record: la ricerca deterministica risolve tutti i 25 record che il backtracking guidato dal modello non risolve, con la sola chiamata di estrazione. Il risultato riguarda il problema, non è un difetto della struttura. Una volta che i dati sono letti, Trip è un problema combinatorio piccolo, che una ricerca esaustiva risolve; il modello, chiamato a scegliere una città alla volta, è un modo costoso di guidare quella ricerca. Va anche ricordato che i dati della ricerca deterministica sono letti quasi tutti dal lettore di formato: il 100\% non è un risultato del modello, ma della struttura e del lettore.
+
+\paragraph{La riparazione.} Sulla costruzione con backtracking la riparazione ha poco margine: dei 25 primi piani non validi, la riparazione globale ne salva 2 e quelle selettive nessuno. Sulla costruzione greedy, che lascia molti più piani da riparare, la riparazione globale aggiunge 25,8 punti (17,9--33,6) con 1,6 chiamate in più per record, mentre RBC aggiunge 0,8 punti, un intervallo che comprende lo zero, con 9,6 chiamate in più. Sugli stessi record la riparazione globale batte RBC 30 a 0. Anche sull'LLM da solo la riparazione globale aggiunge qualche piano, 6 su 120. È il risultato opposto a quello di TravelPlanner, dove la riparazione selettiva salva circa quattro piani da riparare su cinque e quella globale uno su dieci. Le ragioni sono analizzate nella Sezione~\ref{sec:trip-errori} e, confrontando i due benchmark, nel Capitolo~\ref{cap:capitoli/07-confronto}.
+
+\section{Lunghezza del viaggio}\label{sec:trip-dimensione}
+
+La Figura~\ref{fig:trip-dimensione} divide i 120 record per numero di città. L'LLM da solo risolve tutti i viaggi di tre città, ma la quota scende in fretta: oltre le sette città risolve 4 viaggi su 47. La costruzione con backtracking risolve 70 viaggi su 73 fino a sette città, e oltre scende fra il 40\% e il 65\%: 25 viaggi su 47. Il costo segue lo stesso andamento: il backtracking spende in media 2,2 chiamate per un viaggio di tre città, fra 9 e 10 per sei e sette città, 20 per otto città e circa 27 per nove o dieci. La ricerca deterministica risolve ogni lunghezza con una chiamata.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/trip_dimensione.pdf}
+  \caption[Validità e costo per numero di città]{Piani validi (a) e chiamate medie per record (b) in funzione del numero di città del viaggio, sui 120 record della run principale e della replica. Oltre le sette città il backtracking spende fino a 27 chiamate e la sua validità scende sotto il 70\%.}
+  \label{fig:trip-dimensione}
+\end{figure}
+
+I fallimenti del backtracking si concentrano nei viaggi lunghi, come mostra la Tabella~\ref{tab:trip-lunghezza}: nella replica fallisce 15 viaggi su 28 da otto o più città e nessuno più corto; nella run principale 7 su 19 contro 3 fra i viaggi più corti. Dei 25 primi piani non validi delle due run, 18 si fermano perché la costruzione ha esaurito le 40 chiamate a disposizione, e 7 perché la ricerca è tornata indietro fino alla prima decisione senza trovare altre alternative da provare. Lo spazio delle soluzioni è lo stesso che la ricerca deterministica esplora con successo: a non scalare è il modello usato come guida della ricerca, che consuma una chiamata per ogni scelta.
+
+\begin{table}[t]
+  \centering
+  \caption[Primi piani non validi per lunghezza del viaggio]{Primi piani non validi per lunghezza del viaggio, sul totale dei record di quella lunghezza, nella run principale e nella replica. I fallimenti della costruzione con backtracking sono quasi tutti nei viaggi da otto o più città.}
+  \label{tab:trip-lunghezza}
+  \input{tabelle/trip_lunghezza.tex}
+\end{table}
+
+\begin{casostudio}{dieci città in 24 giorni}
+\emph{La richiesta.} Dieci città in 24 giorni, con quattro appuntamenti a date fisse: un amico ad Atene nei giorni 1--2, un matrimonio a Nizza nei giorni 6--7, amici a Manchester nei giorni 7--10 e una mostra a Firenze nei giorni 22--24. Solo voli diretti.
+
+\emph{LLM da solo.} Una chiamata produce un piano con tutte e dieci le città, ma con l'ordine sbagliato: Nizza cade nei giorni 2--3 e Manchester prima del giorno 7, per cui due appuntamenti saltano, e manca un volo diretto. La riparazione globale non lo salva.
+
+\emph{Costruzione con backtracking.} Il modello sceglie una città per tappa fra i candidati ammessi e la costruzione torna indietro a ogni vicolo cieco. Dopo 40 chiamate ha fissato solo tre tappe e si ferma; nessuna riparazione lo salva.
+
+\emph{Ricerca deterministica.} Dalla stessa lettura della richiesta, la ricerca trova senza altre chiamate un piano valido e uguale alla soluzione di riferimento.
+
+\emph{Che cosa mostra.} Sui viaggi lunghi lo spazio da esplorare cresce più del budget di chiamate. Il modello serve a leggere la richiesta; a cercare l'ordine delle città è più adatto un algoritmo.
+\end{casostudio}
+
+\section{Costi}\label{sec:trip-costi}
+
+Le righe di Trip delle Tabelle~\ref{tab:costi} e~\ref{tab:costo-fase} riportano il costo delle configurazioni principali, compresa la chiamata di estrazione condivisa. L'LLM da solo spende 2 chiamate per record, 4 secondi e circa 150 token di output. La costruzione con backtracking spende 12,7 chiamate, circa 14 secondi e 8.600 token di input, ma quasi gli stessi token di output dell'LLM da solo, circa 160, perché ogni decisione è una sola città. Per piano valido il backtracking costa 16,1 chiamate contro 5,1: la struttura costa circa tre volte tanto per piano valido e ne produce il doppio. Il costo si concentra nella costruzione, che occupa l'88\% del tempo. La costruzione greedy con riparazione globale costa meno per record, 7,0 chiamate, ma ottiene la metà dei piani validi, e per piano valido costa quanto il backtracking. La ricerca deterministica costa una chiamata e meno di 2 secondi per record.
+
+Poiché il backtracking si ferma dopo 40 chiamate, ci si può chiedere quante ne servano davvero. Come spiegato nella Sezione~\ref{sec:metriche}, le richieste al modello non dipendono dalle chiamate rimaste, e la quota di piani validi con un limite più basso si ricostruisce dai dati salvati. La Tabella~\ref{tab:trip-limite} e la Figura~\ref{fig:trip-limite} riportano il risultato. Il piano valido più costoso ha usato 27 chiamate: troncando le tracce a 30 chiamate restano tutti i 95 piani validi, e le chiamate di costruzione scendono del 13\%, da 1.407 a 1.227. È una ricostruzione a posteriori dalle tracce salvate, con le ipotesi descritte nella Sezione~\ref{sec:metriche}. I viaggi fino a cinque città arrivano al 96\% già con 15 chiamate; quelli da otto a dieci città passano dal 26\% con 10 chiamate al 53\% con 30, e fra 30 e 40 chiamate non si aggiunge nessun piano valido. Sui viaggi lunghi, quindi, il limite di 40 chiamate non è il vincolo che decide: dove il backtracking guidato dal modello non arriva entro 30 chiamate, non arriva neanche entro 40. Sopra le 40 chiamate i dati non permettono di dire nulla.
+
+\begin{table}[t]
+  \centering
+  \caption[Piani validi con un limite di chiamate più basso]{Piani validi della costruzione con backtracking con un limite di chiamate inferiore alle 40 usate negli esperimenti, ricostruiti dai dati salvati (120 record), per numero di città, e chiamate di costruzione per record e per piano valido.}
+  \label{tab:trip-limite}
+  \input{tabelle/trip_limite_chiamate.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/trip_limite_chiamate.pdf}
+  \caption[Piani validi al variare del limite di chiamate]{Quota di piani validi della costruzione con backtracking in funzione del limite di chiamate, ricostruita dai dati salvati, per numero di città. Oltre le 27 chiamate nessun record diventa valido.}
+  \label{fig:trip-limite}
+\end{figure}
+
+\section{Dove si sbaglia}\label{sec:trip-errori}
+
+La Tabella~\ref{tab:trip-vincoli} riporta, per le tre costruzioni guidate dal modello, quanti primi piani violano ciascuna famiglia di vincoli e quanti la violano ancora dopo la riparazione globale. Le tre costruzioni sbagliano in modi diversi.
+
+\begin{table}[t]
+  \centering
+  \caption[Vincoli violati su Trip]{Primi piani validi e primi piani che violano ciascuna famiglia di vincoli, prima e dopo la riparazione globale. Lista: città non richiesta; Volo: tappe consecutive senza volo diretto; Evento: evento fuori dal soggiorno nella sua città; Altri: città ripetute e durata totale. Un piano può violare più famiglie.}
+  \label{tab:trip-vincoli}
+  \input{tabelle/trip_vincoli_violati.tex}
+\end{table}
+
+L'LLM da solo, che deve scegliere in una sola risposta l'ordine di tutte le città, sbaglia soprattutto gli eventi e i voli: nella run principale 28 piani hanno un evento fuori dal soggiorno e 23 un volo mancante, mentre le città fuori lista sono 3. Il modello conosce le città, ma non riesce a disporle in modo che le date e i collegamenti tornino tutti insieme. La costruzione greedy aggiunge un errore diverso: con i candidati solo consigliati, il modello sceglie spesso città fuori lista o non collegate alla precedente, 42 e 50 piani su 60 nella run principale. La costruzione con backtracking non può fare né l'uno né l'altro errore, perché i candidati vincolanti li escludono. I suoi fallimenti compaiono nella tabella come città fuori lista e voli mancanti, ma sono piani incompleti: quando la costruzione si ferma prima di aver riempito tutte le tappe, il nucleo segnala le tappe vuote con quei due vincoli. È il fallimento per budget o per mancanza di alternative descritto nella Sezione~\ref{sec:trip-dimensione}.
+
+\paragraph{Perché la riparazione selettiva non salva.} Sulla costruzione greedy le riparazioni selettive salvano al più il 7,5\% dei piani da riparare, in ogni run e con ogni grafo, e spendono circa sei volte le chiamate della riparazione globale. Nelle tracce della riparazione si vede che cosa accade tentativo per tentativo: più della metà dei tentativi selettivi, fra il 55\% e il 60\%, lascia invariato il numero di errori, e fra il 7\% e l'8\% lo aumenta. Una spiegazione compatibile con questi dati, che il caso seguente illustra, è che il modello proponga un'altra città per la tappa indicata, mentre con le tappe precedenti fisse nessuna città in quella tappa può soddisfare il vincolo. Le due mosse aggiunte nella replica dovevano allargare la parte del piano su cui la riparazione può agire. Lo scambio di due tappe non si è quasi mai attivato: il modello poteva scegliere una città già usata, e la richiesta lo diceva in tutte le 2.960 richieste di riparazione selettiva, ma lo ha fatto in 21 casi. La riapertura del suffisso, sulla costruzione greedy con GV, si è attivata per 40 dei 48 piani da riparare con RB e per 46 con RBC, ed è stata accettata in 10 casi su 43 con RB e in 23 su 56 con RBC: riduce gli errori, ma di rado li azzera entro le 12 chiamate.
+
+Il caso seguente mostra il meccanismo su un record della replica. L'analisi sistematica di dove cambia il piano quando la riparazione riesce, e il confronto con TravelPlanner, sono nel Capitolo~\ref{cap:capitoli/07-confronto}.
+
+\begin{casostudio}{un matrimonio a Stoccarda}
+\emph{La richiesta.} Cinque città in 13 giorni: Venezia per 2 giorni, Stoccarda 2, Vilnius 7, Londra 4 e Spalato 2, con un matrimonio a Stoccarda nei giorni 12--13. Solo voli diretti.
+
+\emph{Costruzione greedy.} Il modello parte da Venezia, prosegue per Londra, Spalato e Stoccarda e non riesce a completare la quinta tappa. Il nucleo segnala la tappa vuota e il matrimonio fuori dal soggiorno a Stoccarda, che finisce al giorno 7.
+
+\emph{Riparazione selettiva.} RB e RBC lavorano soprattutto sulle tappe in cui compaiono gli errori, la quarta e la quinta, ma provano anche interventi che comprendono la prima tappa e, una volta ciascuna, l'intero viaggio. Riempiono la quinta tappa, ma il matrimonio resta fuori dal soggiorno: il numero di errori non cambia in 4 tentativi su 5 con RB e in 5 su 6 con RBC. Entrambe esauriscono le 12 chiamate.
+
+\emph{Riparazione globale.} Con una chiamata il modello riscrive il viaggio partendo da Vilnius, il soggiorno di 7 giorni: Vilnius, Spalato, Londra, Venezia, Stoccarda. Stoccarda cade nei giorni 12--13 e il piano coincide con la soluzione di riferimento.
+
+\emph{Che cosa mostra.} L'errore compare nella quarta tappa, ma la correzione riuscita cambia l'inizio del viaggio. Anche la riparazione selettiva ha provato a cambiare la prima tappa, senza trovare un piano valido; quella globale ha riscritto il viaggio in una volta. Sullo stesso record il backtracking, la ricerca deterministica e l'LLM da solo trovano un piano valido.
+\end{casostudio}
+
+\section{Discussione}\label{sec:trip-discussione}
+
+\paragraph{Che cosa si trasferisce.} Il risultato principale di TravelPlanner si ripete su Trip con un sistema diverso, in cui il dominio è descritto come dato. Costruire il piano come una serie di decisioni collegate, con i valori calcolati dal codice e le scelte ammesse filtrate dal codice, porta i piani validi dal 39\% al 79\% dell'LLM da solo, con un guadagno di 40 punti confermato da due run preregistrate. Va nella stessa direzione il risultato sulla forma del grafo: GV e GC danno gli stessi piani con il backtracking e con la ricerca, anche se su Trip il confronto dice meno che su TravelPlanner, perché ogni decisione riceve comunque tutte le decisioni già prese. Il nucleo di verifica si è dimostrato affidabile: nessun piano corrisponde alla soluzione ufficiale senza essere valido per il nucleo, e i pochi piani validi diversi dalla soluzione ufficiale sono alternative corrette. Sono le risposte di Trip alla domanda sulla struttura (RQ1) e a quella sul verificatore (RQ2).
+
+\paragraph{Che cosa non si trasferisce.} La riparazione si inverte: su Trip vince la riparazione globale, che salva quasi un terzo dei piani da riparare della costruzione greedy, mentre quella selettiva ne salva quasi nessuno, anche dopo le due mosse aggiunte nella replica. Le ipotesi su questo punto sono state smentite come erano state scritte. Il Capitolo~\ref{cap:capitoli/07-confronto} propone una spiegazione che collega l'inversione a una proprietà della specifica, leggibile prima di eseguire il sistema (RQ3). Cambia anche il collo di bottiglia: su TravelPlanner è la lettura della richiesta, su Trip il numero di chiamate necessario sui viaggi lunghi (RQ5). Il costo della struttura è fatto di chiamate più che di token di output, perché ogni decisione è breve (RQ4).
+
+\paragraph{Che cosa dice la ricerca deterministica.} Su Trip una ricerca senza il modello risolve tutto, con una chiamata. È un risultato da riportare per esteso, perché delimita il contributo del modello: quando i dati del problema sono leggibili e il problema è solo combinatorio, conviene usare il modello per leggere la richiesta e lasciare la ricerca al codice. La struttura del sistema rende possibile questa separazione, perché la stessa specifica alimenta sia la costruzione guidata dal modello sia la ricerca. La conclusione vale per problemi come Trip. Su TravelPlanner una ricerca di questo tipo non è stata provata; i lavori che traducono la richiesta per un risolutore formale indicano che anche lì potrebbe funzionare, una volta letta correttamente la richiesta~\cite{hao2024formal}.
+
+\paragraph{Limiti.} Gli esperimenti di Trip usano un solo modello, perché la run con GLM è stata interrotta per la lentezza del servizio. I record sono 120 nelle due run principali, più 30 nella run pilota, e i successi della riparazione selettiva sono così pochi che il loro esame è descrittivo. La specifica e il lettore di formato sono stati scritti a mano e qualificati su record di sviluppo: il nucleo ricava tutto il resto dalla specifica, ma la specifica stessa resta un lavoro manuale. La riparazione selettiva è cambiata fra la run principale e la replica, con l'aggiunta delle due mosse, per cui i suoi risultati nelle due run non sono confrontabili come ripetizioni della stessa configurazione. Infine, la configurazione dell'LLM da solo di Trip non è il \emph{prompt} con esempi distribuito con il benchmark, ma la richiesta del nucleo che chiede tutte le decisioni insieme (Sezione~\ref{sec:costruzione}); i suoi risultati non sono confrontabili alla pari con quelli pubblicati dagli autori del benchmark.

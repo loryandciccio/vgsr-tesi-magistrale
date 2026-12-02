@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomous-llm-planning"
+version = "0.1.0"
+description = "Research scaffold for autonomous LLM planning and selective repair"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+alp-smoke = "autonomous_llm_planning.smoke:main"
+alp-b0 = "autonomous_llm_planning.b0:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+autonomous_llm_planning = ["prompts/official/*", "prompts/variants/*", "prompts/rq0_v4/*"]

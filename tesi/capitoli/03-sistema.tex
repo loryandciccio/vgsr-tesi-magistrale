@@ -1,0 +1,196 @@
+% Capitolo 3. Il sistema VGSR nelle due realizzazioni (codice in src/ e in trip/generalization/).
+
+Questo capitolo descrive il sistema proposto, VGSR, nei suoi componenti: la lettura della richiesta, il grafo delle decisioni, la costruzione del piano, la verifica e la riparazione. Il sistema esiste in due realizzazioni. La prima è stata sviluppata per TravelPlanner~\cite{xie2024travelplanner} e contiene la conoscenza del dominio sotto forma di codice. La seconda è un nucleo generico, applicato al compito Trip di NATURAL PLAN~\cite{zheng2024naturalplan}, in cui la conoscenza del dominio è una specifica dichiarativa letta come dato. Le due realizzazioni condividono il ciclo di funzionamento e i tipi di riparazione; differiscono nel modo in cui rappresentano il problema e nel verificatore. Ogni sezione descrive prima il principio comune, poi come lo realizza ciascun sistema; la Sezione~\ref{sec:realizzazioni} riassume le differenze.
+
+Il capitolo descrive il sistema così come è stato eseguito negli esperimenti dei Capitoli~\ref{cap:capitoli/05-travelplanner} e~\ref{cap:capitoli/06-trip}. Dove una proprietà è garantita dal modo in cui il codice è scritto, il testo lo dice; dove invece è stata osservata negli esperimenti, rimanda alla misura corrispondente.
+
+\section{Panoramica}\label{sec:panoramica}
+
+Il principio del sistema è una divisione del lavoro fra il modello linguistico e il codice. Il modello prende le decisioni che richiedono una scelta: quale volo, quale ristorante, quale città visitare dopo. Il codice calcola tutto ciò che dalle scelte segue in modo deterministico (date, costi, durate, il testo del piano nel formato richiesto), controlla il piano contro i vincoli e, se il piano non è valido, indica quali decisioni hanno prodotto l'errore. Il modello non giudica mai la validità del proprio piano. Il codice non sceglie al posto del modello, con due eccezioni: quando le alternative ammesse si riducono a una sola e, nella riparazione selettiva di TravelPlanner, per l'alloggio (Sezione~\ref{sec:riparazione}).
+
+La Figura~\ref{fig:architettura} mostra il ciclo. La richiesta in linguaggio naturale viene letta e trasformata in una descrizione strutturata del problema. Il problema viene scomposto in un grafo di decisioni collegate. Il piano si costruisce un nodo alla volta: per ogni decisione il modello riceve i dati del problema, le decisioni già prese da cui quella dipende e, dove il dominio lo consente, l'elenco delle alternative ammesse. Il piano completo passa al verificatore deterministico. Se il verificatore lo accetta, il piano viene consegnato; altrimenti la riparazione rigenera una parte del piano, o tutto il piano, entro un numero massimo di chiamate al modello, e il nuovo piano torna al verificatore.
+
+\begin{figure}[t]
+  \centering
+  \input{figure/schemi/architettura.tex}
+  \caption[Il ciclo del sistema VGSR]{Il ciclo del sistema VGSR. In azzurro i passi svolti dal modello, in grigio quelli svolti dal codice. Il valutatore ufficiale del benchmark interviene solo alla fine, sui piani già consegnati, e non fornisce mai informazioni al ciclo.}
+  \label{fig:architettura}
+\end{figure}
+
+Il valutatore ufficiale del benchmark resta fuori dal ciclo. Nessun componente lo importa o ne legge l'esito durante la costruzione o la riparazione; viene eseguito solo dopo la fine di un esperimento, sui piani consegnati, per misurare il risultato. Questa separazione è una scelta di metodo: un sistema che ripara usando il giudizio del valutatore ufficiale userebbe un'informazione che in un'applicazione reale non esiste. Di conseguenza tutta la riparazione dipende dal verificatore interno, e la sua affidabilità diventa una condizione del metodo, misurata nei capitoli sperimentali.
+
+Nel seguito si usano i termini e la notazione definiti nella Sezione~\ref{sec:definizioni}: decisione e nodo deterministico, celle e piano, controllo con i suoi tre esiti PASS, FAIL e UNKNOWN, sintomi, intervento e chiusura.
+
+\section{Lettura della richiesta}\label{sec:lettura}
+
+Il primo passo trasforma la richiesta dell'utente in una descrizione strutturata: città di partenza e di arrivo, date, numero di persone, budget, preferenze sull'alloggio e sui mezzi di trasporto. La regola comune ai due sistemi è che ogni valore estratto deve essere ancorato al testo, e che un valore non ancorato non viene indovinato.
+
+\paragraph{TravelPlanner.} Il modello legge la richiesta con una sola chiamata e restituisce un oggetto JSON in cui ogni valore è accompagnato da un'\emph{evidenza}, cioè una porzione del testo copiata alla lettera dalla richiesta. Il codice, senza altre chiamate al modello, controlla che l'evidenza compaia esattamente nella richiesta e che il valore sia coerente con essa: un nome di città deve comparire nella porzione citata, un numero deve essere uguale a quello scritto, una data deve avere giorno e mese scritti nel testo, un vincolo sull'alloggio deve avere la parola che lo esprime (per esempio \emph{pet} per gli animali). Dai valori controllati il codice costruisce la specifica del problema. Se un controllo fallisce, il campo diventa UNKNOWN e la richiesta non viene pianificata: costruire il piano su un'interpretazione non verificata significherebbe indovinare.
+
+La lettura con il modello ha sostituito, durante lo sviluppo, un interprete a regole scritto osservando le richieste del training set. Sulle 60 richieste di tre giorni della validation quell'interprete completava la lettura solo in 3 casi, perché incontrava formulazioni, forme di data e modi di indicare il numero di persone che non aveva previsto. La lettura affidata al modello e controllata dal codice è stata adottata per superare questo limite senza rinunciare al controllo sui valori; la sua accuratezza sul test è riportata nel Capitolo~\ref{cap:capitoli/05-travelplanner}.
+
+Una conseguenza di questa scelta riguarda le convenzioni implicite del benchmark. In TravelPlanner un viaggio torna sempre alla città di partenza, anche quando la richiesta dice che il viaggio «finisce» nella destinazione. Il sistema legge la richiesta in modo letterale: se il testo indica una destinazione finale diversa dall'origine, il codice rileva il conflitto con la convenzione del benchmark e non pianifica la richiesta. Gli effetti di questa scelta sui risultati sono analizzati nella Sezione~\ref{sec:tp-errori}.
+
+\paragraph{Trip.} Nel compito Trip le informazioni del problema sono scritte nel testo della richiesta: l'elenco delle città con la durata di ciascun soggiorno, gli eventi a date fisse e l'elenco dei voli diretti. Queste informazioni non vengono lette dal modello ma da un lettore di formato deterministico, che ricava i nomi delle città dall'elenco dei voli e attribuisce durate ed eventi alla città nominata nella stessa frase; le frasi che non riesce ad attribuire vengono segnalate, non interpretate. Il modello estrae soltanto i due requisiti numerici della richiesta, il numero di città e la durata totale del viaggio, con la stessa regola dell'evidenza letterale. Il nucleo di verifica registra il modo in cui ogni requisito è stato ancorato al testo: un valore estratto dal modello e controllato solo sulla sua citazione diventa un'\emph{assunzione} dichiarata del verdetto finale (Sezione~\ref{sec:verifica}).
+
+\section{Decomposizione e grafo delle decisioni}\label{sec:grafo}
+
+Il problema viene rappresentato con il grafo delle decisioni $G=(V,E)$ della Definizione~\ref{def:grafo}, i cui nodi sono le decisioni e i nodi deterministici. Il grafo determina due cose: l'ordine in cui si costruisce il piano e quali decisioni vede il modello quando prende la decisione $v$, cioè il contesto di $v$. Lo stesso grafo serve alla riparazione per stabilire quali nodi devono essere ricalcolati quando una decisione cambia.
+
+\paragraph{TravelPlanner.} La costruzione avviene in due fasi. Nella prima il sistema fissa la struttura del viaggio: dalla specifica ricava i vincoli e la destinazione, e il modello propone il percorso giorno per giorno, cioè in quale città si trova il viaggiatore in ogni giorno e in quali giorni si sposta. Il codice controlla che il percorso sia coerente con la specifica. Nella seconda fase, per un viaggio di tre giorni, il grafo contiene sei decisioni: la tratta di andata, la tratta di ritorno, l'alloggio e, per ciascuno dei tre giorni, un \emph{pacchetto giornaliero} che contiene i pasti e le attività di quel giorno. Intorno alle decisioni il codice aggiunge nodi deterministici: le finestre temporali dei giorni, le proiezioni che estraggono dal pacchetto i pasti e le attività di ogni giorno, il calendario giornaliero che riunisce trasporto, alloggio, pasti e attività, e infine il piano assemblato.
+
+Le decisioni sono collegate in tre modi diversi, mostrati nella Figura~\ref{fig:grafi-tp}:
+\begin{itemize}
+  \item nel grafo a \emph{giorni indipendenti} (GI) il pacchetto di ogni giorno legge la tratta e l'alloggio di quel giorno, l'alloggio legge la tratta di andata e la tratta di ritorno legge quella di andata, ma i pacchetti di giorni diversi non sono collegati fra loro;
+  \item nel grafo a \emph{catena} (GC) si aggiunge l'arco dal pacchetto del giorno $d-1$ a quello del giorno $d$; poiché ogni pacchetto vede anche i predecessori dei propri predecessori, il pacchetto di un giorno conosce tutte le scelte dei giorni precedenti;
+  \item nel grafo \emph{scelto dal modello} (GM) è il modello a proporre i nodi e gli archi, con un'ulteriore chiamata. Il codice accetta la proposta solo se rispetta un insieme di regole: i tipi di nodo ammessi sono tratta, alloggio, pacchetto giornaliero ed eventualmente un nodo che ripartisce il budget fra trasporto, alloggio e pasti; ogni tipo può leggere solo tipi stabiliti; tratte, soggiorni e giorni devono essere coperti tutti; il grafo non deve avere cicli. Una proposta che viola una regola viene rifiutata.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \input{figure/schemi/grafi_travelplanner.tex}
+  \caption[I tre grafi delle decisioni su TravelPlanner]{I tre grafi delle decisioni di un viaggio di tre giorni su TravelPlanner. In GI i giorni non si vedono fra loro; in GC ogni giorno vede le scelte dei giorni precedenti; in GM il grafo è proposto dal modello e accettato dal codice solo se rispetta le regole strutturali.}
+  \label{fig:grafi-tp}
+\end{figure}
+
+La differenza fra GI e GC riguarda i vincoli che legano giorni diversi: il budget complessivo, che somma le spese di tutti i giorni, e il divieto di ripetere lo stesso ristorante o la stessa attrazione nel corso del viaggio. In GI il pacchetto del terzo giorno non sa quanto è stato speso né quali ristoranti sono stati scelti nei primi due giorni; in GC lo sa. Il confronto fra le due topologie, e fra queste e GM, è uno degli esperimenti del Capitolo~\ref{cap:capitoli/05-travelplanner}.
+
+\paragraph{Trip.} Nel nucleo generico il grafo non è scritto a mano: è ricavato dalla specifica del benchmark. La specifica dichiara i requisiti (numero di città e giorni), i cataloghi (le città con durata ed eventuale evento, i voli diretti), le celle del piano e i vincoli. Per Trip c'è una sola decisione per tappa, la città $c_k$ della tappa $k$; la durata del soggiorno, il giorno di inizio e di fine della tappa, il volo che la collega alla tappa precedente e la riga di testo del piano sono celle derivate, calcolate dal codice. Come nella convenzione del benchmark, il giorno del volo conta sia per la città di partenza sia per quella di arrivo: il giorno di inizio della tappa $k$ coincide con il giorno di fine della tappa $k-1$. I vincoli richiedono che ogni città sia fra quelle elencate e compaia una sola volta, che fra tappe consecutive esista un volo diretto, che la somma dei soggiorni corrisponda alla durata del viaggio e che il soggiorno in una città contenga per intero la finestra del suo evento.
+
+Gli archi si ricavano dai vincoli in due modi. Gli \emph{archi di guardia} sono obbligatori: se una cella condiziona, filtra o determina il valore di un'altra, va decisa prima. Gli \emph{archi di accoppiamento} collegano le celle controllate insieme da un vincolo, come una somma o un vincolo di distinzione, e le dispongono in un ordine fisso, in modo che le decisioni successive vedano le precedenti. Il grafo che usa solo gli archi di guardia è indicato come GV; quello che aggiunge gli archi di accoppiamento è il grafo a catena GC del nucleo generico. La Figura~\ref{fig:trip-catena} mostra la struttura che ne risulta: la scelta della prima città fissa le date della prima tappa, che fissano l'inizio della seconda, e così via. Una decisione presa all'inizio del viaggio vincola quindi tutte le tappe successive, una proprietà che avrà un ruolo centrale nel confronto fra le riparazioni (Capitolo~\ref{cap:capitoli/07-confronto}).
+
+\begin{figure}[t]
+  \centering
+  \input{figure/schemi/trip_catena.tex}
+  \caption[La catena delle tappe su Trip]{Il grafo di Trip. Il modello sceglie una città per tappa; durata, inizio e fine di ogni tappa sono calcolati dal codice. La fine della tappa $k-1$ determina l'inizio della tappa $k$: cambiare una città all'inizio del viaggio sposta le date di tutte le tappe successive.}
+  \label{fig:trip-catena}
+\end{figure}
+
+\section{Contesto e candidati}\label{sec:contesto}
+
+Quando prende una decisione, il modello riceve una richiesta che contiene la descrizione del nodo, lo schema della risposta attesa, i dati pubblici del problema e i valori già fissati dei nodi da cui la decisione dipende. Questi valori sono il \emph{contesto} della decisione. Su TravelPlanner il contesto è definito dal grafo: un nodo vede i valori dei suoi predecessori e non quelli dei nodi da cui non dipende, e un pacchetto giornaliero vede anche i pacchetti dei giorni da cui dipende indirettamente, come si è visto per GC. Nel nucleo generico, usato per Trip, il contesto è invece l'intero piano parziale: ogni decisione riceve tutte le decisioni già prese, e il grafo stabilisce l'ordine delle decisioni e quali diventano obsolete quando una cambia. Per misurare l'effetto del contesto separatamente da quello della topologia, gli esperimenti su TravelPlanner includono due condizioni \emph{senza contesto}, in cui GI e GC mantengono lo stesso ordine di costruzione ma i nodi non ricevono i valori dei predecessori.
+
+\paragraph{TravelPlanner.} Oltre ai valori dei predecessori, la richiesta di ogni decisione contiene alcune informazioni calcolate dal codice a partire dai dati pubblici e dalle regole pubbliche del benchmark. La richiesta di una tratta contiene la regola secondo cui l'auto propria non si combina con l'aereo o con il taxi e, per ogni tratta, il costo minimo di ciascun mezzo per l'intero gruppo. Se la richiesta fissa un budget, la tratta e l'alloggio ricevono un tetto implicito, pari al budget meno il costo delle scelte già visibili e meno il costo minimo di ciò che resta da decidere. Il pacchetto giornaliero riceve il budget residuo per i pasti, il numero di pasti obbligatori ancora da assegnare e il limite di spesa per pasto e per persona che ne risulta, con i ristoranti ordinati dal più economico. Questi valori sono indicazioni contenute nella richiesta, non vincoli applicati: il modello può ignorarle, e la violazione eventuale viene rilevata dal verificatore.
+
+\paragraph{Trip.} Nel nucleo generico il codice calcola per ogni decisione l'elenco dei \emph{candidati}, cioè i valori del catalogo che non violano un vincolo già controllabile. Per ogni valore possibile il codice ricalcola le celle derivate che ne dipendono e controlla i vincoli che le leggono; un valore viene escluso solo se un vincolo obbligatorio fallisce e tutte le celle lette da quel controllo sono già fissate, perché in tal caso nessun completamento del piano può rendere il vincolo soddisfatto. Su Trip questo significa, per esempio, che dopo una città si possono proporre solo le città raggiungibili con un volo diretto e non ancora visitate. I candidati possono essere usati in due modi. Nella modalità \emph{consultiva} l'elenco è un suggerimento e una risposta esterna all'elenco viene mantenuta. Nella modalità \emph{vincolante} una risposta esterna all'elenco provoca una seconda richiesta che nomina i valori rifiutati, e se anche la seconda risposta è fuori dall'elenco la decisione è respinta. Quando l'elenco si riduce a un solo valore, la decisione è dedotta dal codice senza chiamare il modello.
+
+\section{Costruzione del piano}\label{sec:costruzione}
+
+\paragraph{TravelPlanner.} Il piano si costruisce visitando i nodi in ordine topologico. Per ogni decisione il sistema invia una sola richiesta al modello, senza ripetizioni; la risposta viene validata rispetto allo schema del nodo e ai dati pubblici; per esempio, un volo deve comparire nelle tabelle di riferimento con la stessa tratta, la stessa data e gli stessi orari. Una risposta non valida interrompe la costruzione e la richiesta non viene consegnata per quella configurazione. I nodi deterministici sono calcolati dal codice. Al termine il piano viene verificato ed esportato nel formato atteso dal valutatore ufficiale.
+
+\paragraph{Trip.} Il nucleo generico offre tre modalità di costruzione, che negli esperimenti del Capitolo~\ref{cap:capitoli/06-trip} sono confrontate fra loro:
+\begin{itemize}
+  \item la \emph{costruzione greedy} visita le decisioni una volta in ordine topologico, con candidati consultivi, e non torna mai indietro;
+  \item la \emph{costruzione con backtracking}, descritta dall'Algoritmo~\ref{alg:backtracking}, usa i candidati vincolanti e torna indietro quando incontra un vicolo cieco o un piano completo non valido;
+  \item la \emph{ricerca deterministica} esegue la stessa esplorazione della costruzione con backtracking, ma a ogni decisione sceglie il primo candidato invece di chiamare il modello. Il modello interviene solo nella lettura della richiesta. Questa modalità non è proposta come sistema: serve a misurare fin dove arriva la struttura da sola, senza le scelte del modello.
+\end{itemize}
+
+\begin{algorithm}[t]
+  \caption{Costruzione con backtracking (nucleo generico)}\label{alg:backtracking}
+  \KwIn{grafo $G$ con le decisioni in ordine topologico $v_1,\dots,v_n$; budget di chiamate $B$}
+  \KwOut{il miglior piano completo raggiunto}
+  $i \leftarrow 1$\; $P^\ast \leftarrow$ nessuno\;
+  \While{$i \le n$ e le chiamate usate sono meno di $B$}{
+    $K \leftarrow$ candidati di $v_i$ dato il piano parziale, esclusi i valori già provati con le stesse decisioni precedenti\;
+    \uIf{$K = \emptyset$}{
+      torna alla decisione precedente ed escludi il suo valore\tcp*{vicolo cieco}
+    }
+    \Else{
+      \lIf{$|K| = 1$}{assegna a $v_i$ l'unico candidato, senza chiamata}
+      \lElse{chiedi al modello un valore in $K$ per $v_i$}
+      ricalcola le celle derivate da $v_i$\; $i \leftarrow i+1$\;
+      \If{$i > n$}{
+        verifica il piano completo $P$ e aggiorna $P^\ast$ se $P$ è migliore\;
+        \lIf{$P$ è valido}{\Return $P$}
+        torna all'ultima decisione letta dai controlli in FAIL\;
+      }
+    }
+  }
+  \Return $P^\ast$, oppure il piano parziale se nessun piano è stato completato\;
+\end{algorithm}
+
+Un piano completo è migliore di un altro se ha meno controlli obbligatori in FAIL e, a parità, meno controlli in UNKNOWN; il criterio è più semplice del punteggio $\sigma$ usato nella riparazione (Definizione~\ref{def:punteggio}), che considera anche l'entità della violazione. Il budget della costruzione con backtracking negli esperimenti è di 40 chiamate per richiesta; quando il budget si esaurisce, il sistema consegna il miglior piano completo raggiunto.
+
+\paragraph{LLM da solo.} In entrambi i benchmark la configurazione di riferimento è il modello che scrive l'intero piano in una sola risposta. Su TravelPlanner la richiesta usa il \emph{prompt} ufficiale di pianificazione diretta distribuito con il benchmark, senza modifiche. Su Trip il nucleo chiede al modello tutte le decisioni in una chiamata e ricalcola poi le celle derivate. Il piano dell'LLM da solo passa per lo stesso verificatore e può essere riparato con la riparazione globale, che riscrive anch'essa l'intero piano.
+
+\section{Verifica}\label{sec:verifica}
+
+Il verificatore riceve un piano completo e restituisce l'esito di ogni controllo. Oltre allo stato, ogni esito porta tre informazioni che servono alla riparazione: l'\emph{ambito} del controllo, cioè le celle del piano che ha letto; i nodi che hanno prodotto quelle celle; l'evidenza, cioè i valori che hanno determinato l'esito (per il budget, l'elenco delle voci di costo e il totale). Il verificatore è deterministico e non contiene chiamate al modello.
+
+Un piano è \emph{valido} quando il suo insieme di sintomi $S(P)$ è vuoto (Definizione~\ref{def:sintomi}): nessun controllo obbligatorio è in FAIL e nessuno è in UNKNOWN, salvo i controlli dichiarati indecidibili prima degli esperimenti perché i dati disponibili non permettono mai di deciderli.
+
+\paragraph{TravelPlanner.} Il verificatore operativo è scritto a mano e applica le regole pubbliche del benchmark alla descrizione strutturata della richiesta e alle tabelle di riferimento. Per un piano di tre giorni esegue circa quaranta controlli. Le famiglie di controlli riguardano la struttura del piano e la copertura della richiesta, la destinazione e la convenzione di ritorno all'origine, il trasporto di ogni giorno e la compatibilità dei mezzi, i tre pasti e le attività di ogni giorno, l'identità dell'alloggio, il soggiorno minimo e la capienza, i requisiti espressi nella richiesta (tipo di stanza, regole della casa, cucine), il budget, la diversità di ristoranti e attrazioni e la presenza delle informazioni richieste in ogni giorno. Le tabelle pubbliche non contengono orari di apertura né durate delle visite, e non permettono di calcolare tutti i costi del viaggio, ma solo un limite inferiore. Per questo i controlli sugli orari e la copertura dei costi restano in UNKNOWN, e lo stesso può accadere al controllo del budget quando il limite inferiore non supera il tetto. Questi esiti sono dichiarati UNKNOWN per costruzione e non impediscono la validità del piano; un budget violato, invece, è un FAIL come gli altri. Il verificatore non riproduce il valutatore ufficiale e non ne importa il codice: la sua concordanza con il valutatore ufficiale è una misura empirica, riportata nei capitoli sperimentali. L'indipendenza è quindi di codice, non di comportamento: durante lo sviluppo il verificatore è stato confrontato con il valutatore ufficiale sulle richieste di sviluppo, dove i due giudizi coincidono su 110 piani su 110.
+
+\paragraph{Trip.} Nel nucleo generico la verifica è affidata a un componente separato, il \emph{nucleo di verifica}, che interpreta i vincoli della specifica sul piano. Il nucleo valuta il linguaggio dei vincoli con una logica a tre valori: una cella non ancora nota, un campo mancante del catalogo o un requisito la cui estrazione è fallita producono UNKNOWN, mai un valore di comodo come zero o la stringa vuota. Il valore nullo, che indica l'assenza di un'informazione (per esempio una città senza evento), è distinto dal valore sconosciuto, e un campo può valere zero solo se la specifica lo dichiara. Il nucleo ricalcola sempre le celle derivate dalla loro definizione invece di leggere il valore memorizzato, registra ogni cella letta da ogni controllo e non condivide codice con i componenti che verifica.
+
+L'esito del nucleo è un verdetto su tre livelli: \emph{respinto} se un vincolo obbligatorio è violato, \emph{non concluso} se un vincolo obbligatorio è in UNKNOWN o manca un'informazione necessaria, \emph{superato} altrimenti. Un piano superato diventa \emph{certificato sotto assunzioni} se, in più, la specifica è stata qualificata prima dell'esperimento e le risposte del modello hanno rispettato il contratto previsto. La qualificazione della specifica avviene una volta, su esempi di sviluppo separati dal test: le soluzioni ufficiali devono superare tutti i controlli, ogni vincolo deve essere attivo su almeno un esempio e valori inventati inseriti nelle soluzioni devono essere rilevati. Il certificato elenca le assunzioni da cui dipende, in particolare i requisiti estratti dal modello e controllati solo sulla loro citazione: il certificato afferma che il piano è valido se quelle assunzioni sono vere, non che lo sia in assoluto. Infine, prima della consegna il piano esportato nel formato del benchmark viene riletto come lo rileggerebbe il valutatore ufficiale, e la consegna avviene solo se la rilettura restituisce lo stesso piano. Negli esperimenti di questa tesi il successo è definito dal piano superato e da questa rilettura, non dal certificato (Sezione~\ref{sec:metriche}).
+
+Le proprietà del nucleo di verifica, fra cui la distinzione fra valori nulli e sconosciuti, l'assenza di effetti collaterali della verifica e il fatto che un vincolo obbligatorio non sia mai soddisfatto in modo vuoto, sono state controllate con test automatici, alcuni dei quali generano casi in modo casuale. Sono quindi proprietà verificate sui casi provati, non dimostrate formalmente.
+
+\section{Riparazione}\label{sec:riparazione}
+
+Se il piano costruito non è valido, la riparazione cerca di renderlo valido con un numero limitato di chiamate al modello. Ogni tipo di riparazione, detto \emph{braccio} nel seguito, parte da una copia isolata dello stesso piano iniziale $P_0$, prodotto dalla costruzione: in questo modo tutti i bracci si confrontano sugli stessi errori. Il budget è fissato in anticipo. I bracci selettivi hanno dodici chiamate; la riparazione globale ha dodici tentativi su Trip e sei su TravelPlanner, dove riceve lo stesso totale di \emph{token} di risposta dei bracci selettivi. I bracci si dividono in due famiglie: la riparazione \emph{selettiva} rigenera solo alcune decisioni, la riparazione \emph{globale} riscrive l'intero piano. La Figura~\ref{fig:riparazione} mostra la differenza sullo stesso tipo di errore.
+
+\begin{figure}[t]
+  \centering
+  \input{figure/schemi/riparazione_schema.tex}
+  \caption[Riparazione selettiva e globale]{Riparazione selettiva e globale sullo stesso errore. La riparazione selettiva rigenera le decisioni lette dal vincolo violato e i nodi che ne dipendono, lasciando invariato il resto; la riparazione globale riscrive tutto il piano in una risposta.}
+  \label{fig:riparazione}
+\end{figure}
+
+\subsection{Riparazione selettiva}
+
+La riparazione selettiva lavora su \emph{interventi}, cioè insiemi $I$ di decisioni da rigenerare, con la chiusura $\mathrm{Inv}(I)$, il costo $C(I)$ dell'Equazione~\eqref{eq:costo} e l'utilità $U(I)$ dell'Equazione~\eqref{eq:utilita} (Definizione~\ref{def:intervento}). Cambiare una decisione rende obsoleti tutti i nodi che ne dipendono, che devono essere ricalcolati o rigenerati. Su TravelPlanner la chiusura segue sia gli archi dichiarati sia quelli osservati durante la costruzione, e include i nodi prodotti dalla stessa chiamata di un nodo invalidato.
+
+I bracci selettivi differiscono nel modo in cui generano e ordinano gli interventi:
+\begin{itemize}
+  \item la \emph{riparazione sui sintomi} (RS) considera un solo intervento, l'unione dei nodi che hanno prodotto i sintomi;
+  \item la \emph{riparazione per beneficio} (RB) considera come interventi i singoli nodi e le coppie di nodi presi dal \emph{supporto} di ogni sintomo, cioè dai nodi che lo hanno prodotto e da tutte le decisioni da cui dipendono le celle che il controllo ha letto; gli interventi sono ordinati per utilità decrescente;
+  \item la \emph{riparazione per beneficio e costo} (RBC) considera gli stessi interventi di RB e li ordina per $U(I)/(C(I)+\varepsilon)$ decrescente, con $\varepsilon=0{,}5$, in modo da preferire, a parità di sintomi raggiunti, l'intervento che costa meno chiamate;
+  \item la \emph{riparazione sul vicinato} (RV) è uguale a RB, ma il supporto di un sintomo è limitato ai nodi che lo hanno prodotto, ai loro predecessori diretti e ai loro successori diretti.
+\end{itemize}
+A parità di ordinamento si preferisce l'intervento più piccolo e, poi, quello che viene prima nell'ordine topologico.
+
+Prima dell'ordinamento, RB, RBC e RV applicano un \emph{filtro} che esclude gli interventi che non possono risolvere un sintomo. Su TravelPlanner il filtro riguarda il budget e la diversità: un intervento non è utile per un budget violato se, scegliendo per le decisioni rigenerate le opzioni più economiche ammesse, il costo totale resterebbe comunque sopra il tetto; non è utile per una ripetizione di ristoranti o attrazioni se non libera abbastanza giorni da eliminarla. Nel nucleo generico il filtro è generale: tutte le celle della chiusura vengono poste a UNKNOWN e, se il vincolo resta in FAIL anche così, nessun valore di quelle celle può soddisfarlo. La prova viene ricontrollata dal nucleo di verifica e non si applica ai vincoli che usano operatori per cui questo ragionamento non vale.
+
+L'Algoritmo~\ref{alg:selettiva} riassume il ciclo comune ai bracci selettivi. A ogni passo il sistema sceglie il primo intervento della graduatoria che rientra nelle chiamate rimaste e che non è già stato provato due volte dall'ultimo miglioramento; rigenera le decisioni della chiusura in ordine topologico e ricalcola i nodi deterministici; verifica il nuovo piano. Ogni decisione rigenerata riceve un \emph{feedback} costruito dal verificatore: il proprio valore precedente e i controlli in errore che la indicano fra i nodi che li hanno prodotti, con la loro evidenza copiata dal rapporto. Su TravelPlanner, quando il budget è violato, il feedback riporta anche il totale, il tetto e il risparmio necessario, e ricorda che la regola pubblica permette di omettere i pasti nei giorni di viaggio. Un pacchetto giornaliero rigenerato vede inoltre i pasti e le attività degli altri giorni, per non ripeterli.
+
+\begin{algorithm}[t]
+  \caption{Riparazione selettiva (RB, RBC, RV)}\label{alg:selettiva}
+  \KwIn{piano iniziale $P_0$ non valido; budget di chiamate $B$; politica di ordinamento}
+  \KwOut{il miglior piano trovato}
+  $P^\ast \leftarrow P_0$\; $c \leftarrow 0$\;
+  \While{$S(P^\ast) \neq \emptyset$}{
+    $\mathcal{I} \leftarrow$ interventi dal supporto dei sintomi di $P^\ast$, filtrati e ordinati secondo la politica\;
+    $I \leftarrow$ primo intervento di $\mathcal{I}$ con $C(I) \le B-c$ e provato meno di due volte dall'ultimo miglioramento\;
+    \lIf{nessun intervento è ammissibile}{\textbf{interrompi}}
+    rigenera le decisioni di $\mathrm{Inv}(I)$ in ordine topologico, con feedback, e ricalcola i nodi deterministici\;
+    $c \leftarrow c + C(I)$\;
+    $P' \leftarrow$ piano ottenuto\;
+    \lIf{$\sigma(P') < \sigma(P^\ast)$}{$P^\ast \leftarrow P'$}
+    \lElseIf{$P'$ coincide con $P^\ast$ sulle celle di $\mathrm{Inv}(I)$}{metti da parte gli interventi con la stessa chiusura}
+  }
+  \Return $P^\ast$\;
+\end{algorithm}
+
+Il nuovo piano $P'$ viene accettato solo se migliora strettamente il piano migliore $P^\ast$ secondo il punteggio $\sigma$ della Definizione~\ref{def:punteggio}, confrontato in ordine lessicografico: prima il numero di controlli obbligatori in FAIL, poi il numero di controlli obbligatori in UNKNOWN non dichiarati, infine l'entità della violazione dei vincoli numerici. Su TravelPlanner quest'ultima componente è lo sforamento del budget in dollari; nel nucleo generico è la somma degli scarti dei confronti numerici violati. La terza componente permette di accettare un piano che resta fuori budget ma si avvicina al tetto: senza di essa, un piano che sfora di 46 dollari e uno che sfora di 300 avrebbero lo stesso punteggio. Se un tentativo non è accettato, la riparazione riparte dal piano migliore, e il tentativo successivo riceve nel feedback il motivo del rifiuto. Se una chiusura rigenerata produce esattamente le stesse celle di prima, quella chiusura e gli interventi equivalenti vengono messi da parte fino al prossimo miglioramento. La riparazione si ferma quando il piano è valido, quando non resta alcun intervento ammissibile o quando il budget è esaurito.
+
+\paragraph{L'alloggio su TravelPlanner.} Su TravelPlanner la riparazione selettiva fa un'eccezione alla divisione del lavoro della Sezione~\ref{sec:panoramica}. Quando la chiusura di un intervento contiene il nodo dell'alloggio, quel nodo non viene inviato al modello: il codice sceglie, per tutte le notti del nodo, la stanza ammessa con il costo di soggiorno più basso, e se nessuna stanza è ammessa lascia l'alloggio com'era. La scelta non costa chiamate e non entra nel costo $C(I)$; il nodo resta fra quelli che un intervento può rigenerare, e il piano che ne risulta passa dal verificatore come ogni altro. La regola è stata introdotta sulle richieste di sviluppo: in una prova di riparazione il modello aveva rigenerato 72 alloggi, e in 27 casi aveva lasciato vuoto l'alloggio pur avendo stanze ammesse, in 13 aveva scelto una stanza più cara della più economica. Nella costruzione l'alloggio resta una scelta del modello, e la riparazione globale non ha questo aiuto. Il confronto fra le due famiglie su TravelPlanner ne tiene conto (Sezione~\ref{sec:tp-blocchi}).
+
+\paragraph{Estensioni del nucleo generico.} Su Trip la riparazione selettiva usa gli stessi bracci RB e RBC, con due aggiunte. La prima è il \emph{salto indietro}: se il filtro dimostra che nessun intervento ordinario può risolvere un vincolo violato, il sistema cerca il più piccolo insieme di decisioni a monte la cui rigenerazione renda il vincolo non più violato in principio. La seconda riguarda solo la replica di Trip descritta nel Capitolo~\ref{cap:capitoli/06-trip} e comprende due mosse introdotte dopo la run principale. Lo \emph{scambio} permette a una tappa rigenerata di scegliere una città già usata altrove, scambiando le due città; senza di esso, il vincolo che vieta di visitare due volte la stessa città lasciava spesso come unica scelta la città già presente. L'\emph{estensione al suffisso}, dopo alcuni tentativi consecutivi non accettati, riapre tutte le decisioni dalla prima decisione a monte di un vincolo violato fino alla fine del viaggio. Nessuna di queste estensioni decide la validità del piano: ogni piano accettato passa comunque dal nucleo di verifica.
+
+\subsection{Riparazione globale}
+
+La riparazione globale (RG) chiede al modello di riscrivere l'intero piano. La richiesta contiene la descrizione del compito, il piano corrente e i controlli in errore con la loro evidenza; su TravelPlanner la descrizione del compito è il prompt ufficiale della pianificazione diretta e, se il tentativo precedente è stato rifiutato, la richiesta ne indica il motivo. Il nuovo piano viene verificato e accettato solo se migliora strettamente il piano corrente. Su TravelPlanner il criterio è lo stesso della riparazione selettiva. Su Trip la riparazione globale confronta solo il numero di controlli in FAIL e in UNKNOWN, mentre quella selettiva accetta anche un tentativo che lascia invariati questi numeri e riduce l'entità della violazione: il criterio della selettiva è quindi più permissivo. Su TravelPlanner la riparazione globale dispone di al massimo sei tentativi, ciascuno con un limite di 4.096 \emph{token} di risposta: il totale riservato alla risposta, 24.576 \emph{token}, è lo stesso stabilito per ciascun braccio selettivo. Su Trip dispone di al massimo dodici tentativi, ciascuno con un limite di risposta più ampio di quello di una singola decisione, perché riscrive l'intero piano (Tabella~\ref{tab:impostazioni}).
+
+Le due famiglie di riparazione rappresentano due ipotesi diverse sulla natura dell'errore. La riparazione selettiva presuppone che la causa di un vincolo violato si trovi fra le decisioni da cui dipendono le celle lette dal vincolo, e che basti rigenerarne poche, insieme ai nodi che ne dipendono, conservando il resto del piano. La riparazione globale non fa questa ipotesi: può cambiare qualunque decisione, ma rimette in gioco anche quelle che erano già corrette. Il Capitolo~\ref{cap:capitoli/07-confronto} confronta le due famiglie sui due benchmark ed esamina da quali proprietà del problema dipende la scelta fra le due ipotesi.
+
+\section{Due realizzazioni del sistema}\label{sec:realizzazioni}
+
+Le due realizzazioni condividono il ciclo della Figura~\ref{fig:architettura} e il principio per cui il modello sceglie mentre il codice calcola e controlla. In entrambe il valutatore ufficiale resta fuori dal ciclo, i bracci di riparazione selettiva dispongono di dodici chiamate e gli esperimenti seguono il protocollo descritto nel Capitolo~\ref{cap:capitoli/04-metodologia}. Differiscono per il luogo in cui si trova la conoscenza del dominio.
+
+Nel sistema per TravelPlanner la conoscenza del dominio è codice scritto a mano: il controllo della lettura della richiesta, il catalogo dei tipi di nodo e degli archi ammessi, le informazioni sui costi passate nei prompt, il verificatore, i filtri della riparazione e l'esportazione nel formato del benchmark. Questo codice ha consentito di sfruttare conoscenze specifiche del dominio, come i costi in aritmetica decimale esatta o la tabella dei costi minimi per mezzo di trasporto, ma per applicare il sistema a un altro benchmark andrebbe riscritto.
+
+Nel nucleo generico la conoscenza del dominio è un insieme di dati: la specifica dichiarativa del problema (requisiti, cataloghi, celle e vincoli), un lettore del formato dei dati e un modello di esportazione. Il grafo, i candidati, il verificatore, la localizzazione degli errori e la riparazione sono ricavati dalla specifica dal codice del nucleo, che non contiene termini del dominio. Per Trip la specifica e il lettore di formato sono stati scritti a mano. Il nucleo comprende anche una procedura in cui il modello propone la specifica di un benchmark nuovo e una serie di controlli automatici la accetta o la respinge; questa procedura è stata provata solo in prove preliminari e non è usata negli esperimenti di questa tesi.
+
+Due differenze vanno tenute presenti nel confrontare i risultati dei due benchmark. Su TravelPlanner il modello sceglie fra le opzioni delle tabelle di riferimento e il codice ne controlla la validità solo dopo la risposta, mentre su Trip il modello sceglie in un elenco di candidati già filtrato dal codice. Inoltre il nucleo generico distingue fra un piano superato e un piano certificato sotto assunzioni, mentre il verificatore di TravelPlanner produce solo l'esito dei controlli. Per collegare le due realizzazioni, le regole pubbliche di TravelPlanner sono state riscritte nel linguaggio del nucleo generico e confrontate offline con il verificatore di TravelPlanner su piani reali (Capitolo~\ref{cap:capitoli/06-trip}). I risultati di TravelPlanner sono stati ottenuti con il sistema scritto per quel benchmark, non con il nucleo generico.

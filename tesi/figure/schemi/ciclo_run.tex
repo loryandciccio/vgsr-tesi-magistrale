@@ -1,0 +1,17 @@
+% Schema 5: il ciclo di vita di una run sperimentale.
+\begin{tikzpicture}[schema]
+  \node[codice, text width=2.5cm] (p) at (1.4,0) {Protocollo congelato\\[1pt]\textit{codice e configurazione non più modificabili}};
+  \node[dato, text width=2.4cm] (a) at (4.65,0) {Autorizzazione esplicita per quella run};
+  \node[codice, text width=2.4cm] (l) at (7.85,0) {Registro scritto prima di ogni richiesta};
+  \node[modello, text width=2.4cm] (c) at (11.05,0) {Chiamata al modello, risposta salvata};
+  \node[esterno, text width=3.3cm, draw=violazione] (n) at (11.05,-2.6) {Richiesta senza risposta certa: mai ripetuta; serve un protocollo nuovo};
+  \node[codice, text width=2.6cm] (r) at (6.6,-2.6) {Replica dai dati salvati\\[1pt]\textit{identica, nessuna chiamata}};
+  \node[esterno, text width=2.6cm] (v) at (2.6,-2.6) {Valutazione ufficiale, offline};
+  \draw[freccia] (p) -- (a);
+  \draw[freccia] (a) -- (l);
+  \draw[freccia] (l) -- (c);
+  \draw[freccia] (c.north) to[out=110, in=70] node[above, piccola] {richiesta successiva} (l.north);
+  \draw[ritorno] (c) -- node[right, piccola, text=violazione] {nessuna risposta certa} (n);
+  \draw[freccia] (c.south west) -- node[above left, piccola] {fine della run} (r.north east);
+  \draw[freccia] (r) -- (v);
+\end{tikzpicture}

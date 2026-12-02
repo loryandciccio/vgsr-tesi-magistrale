@@ -1,0 +1,538 @@
+% Bibliografia della tesi. Solo voci verificate sulla fonte primaria.
+% In testa a ogni voce: fonte consultata e data della verifica.
+
+% Verificata il 29/11/2026: arXiv 2402.01622 (titolo, autori, abstract) e indice PMLR vol. 235
+% (sede, volume, pagine 54590-54613). L'abstract descrive il benchmark, la sandbox e i 1.225 intenti.
+@inproceedings{xie2024travelplanner,
+  author    = {Jian Xie and Kai Zhang and Jiangjie Chen and Tinghui Zhu and Renze Lou and Yuandong Tian and Yanghua Xiao and Yu Su},
+  title     = {{TravelPlanner}: A Benchmark for Real-World Planning with Language Agents},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {54590--54613},
+  publisher = {PMLR},
+  year      = {2024}
+}
+
+% Verificata il 29/11/2026: arXiv 2406.04520 v1 (titolo, autori, abstract). Nessuna sede di pubblicazione
+% indicata su arXiv: si cita come preprint. L'abstract riporta i tre compiti (Trip, Meeting, Calendar),
+% le informazioni complete fornite nel contesto e il calo delle prestazioni con il numero di città.
+% Ricontrollata il 30/11/2026 sull'abstract: 31,1% e 34,8% (GPT-4, Gemini 1.5 Pro); tutti sotto il 5% con 10 città;
+% ablazioni su autocorrezione, esempi nel prompt e contesti lunghi.
+@misc{zheng2024naturalplan,
+  author       = {Huaixiu Steven Zheng and Swaroop Mishra and Hugh Zhang and Xinyun Chen and Minmin Chen and Azade Nova and Le Hou and Heng-Tze Cheng and Quoc V. Le and Ed H. Chi and Denny Zhou},
+  title        = {{NATURAL PLAN}: Benchmarking {LLMs} on Natural Language Planning},
+  howpublished = {arXiv preprint arXiv:2406.04520},
+  year         = {2024}
+}
+
+% Verificata il 29/11/2026: pagina JSTOR 4615733 (autore, rivista, volume, numero, pagine, abstract).
+% L'abstract descrive la procedura sequenziale di rifiuto con controllo dell'errore di primo tipo.
+@article{holm1979simple,
+  author  = {Sture Holm},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+% Verificata il 29/11/2026: Crossref, DOI 10.1080/01621459.1927.10502953 (autore, titolo, rivista, volume, numero, pagine).
+@article{wilson1927probable,
+  author  = {Edwin B. Wilson},
+  title   = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal = {Journal of the American Statistical Association},
+  volume  = {22},
+  number  = {158},
+  pages   = {209--212},
+  year    = {1927},
+  doi     = {10.1080/01621459.1927.10502953}
+}
+
+% Verificata il 29/11/2026: Crossref, DOI 10.1007/BF02295996 (autore, titolo, rivista, volume, numero, pagine).
+@article{mcnemar1947note,
+  author  = {Quinn McNemar},
+  title   = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  volume  = {12},
+  number  = {2},
+  pages   = {153--157},
+  year    = {1947},
+  doi     = {10.1007/BF02295996}
+}
+
+% Verificata il 29/11/2026: PubMed 9839354 (titolo, autore, rivista, abstract) e Crossref (volume, numero, pagine).
+% L'abstract presenta il metodo 10, basato sull'intervallo score della singola proporzione, usato nella tesi.
+@article{newcombe1998improved,
+  author  = {Robert G. Newcombe},
+  title   = {Improved Confidence Intervals for the Difference between Binomial Proportions Based on Paired Data},
+  journal = {Statistics in Medicine},
+  volume  = {17},
+  number  = {22},
+  pages   = {2635--2650},
+  year    = {1998},
+  doi     = {10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C}
+}
+
+% Verificata il 29/11/2026: arXiv 2404.11891 v3 del 29/01/2025 (titolo, autori, abstract) e Tabella 1 della versione HTML.
+% Tabella 1: Final Pass 93,9 sul test (Claude-3), 90,2 (GPT-4); Direct con o1-preview 10,0 sulla validation.
+% Sede: il controllo automatico su dblp del 29/11 ha trovato la versione pubblicata a NAACL 2025 (pagine 3434-3483, DOI);
+% la voce cita quella. Le cifre riportate nella tesi vengono dalla versione arXiv v3.
+% Ricontrollata il 30/11/2026 sull'abstract v3: per le richieste insoddisfacibili individua il nucleo insoddisfacibile
+% e propone modifiche personalizzate.
+@inproceedings{hao2024formal,
+  author    = {Yilun Hao and Yongchao Chen and Yang Zhang and Chuchu Fan},
+  title     = {Large Language Models Can Solve Real-World Planning Rigorously with Formal Verification Tools},
+  booktitle = {Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {3434--3483},
+  publisher = {Association for Computational Linguistics},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.naacl-long.176}
+}
+
+% Verificata il 29/11/2026: arXiv 2405.20625 v1 (titolo, autori, abstract, Tabella 1 della versione HTML).
+% L'abstract la definisce un workshop paper senza indicare la sede: si cita come preprint. Tabella 1, validation:
+% LLM-Modulo con GPT-4-Turbo, Final Pass 20,6 contro 4,4 di Direct; ciclo fermato a 10 iterazioni.
+% Ricontrollata il 30/11/2026 sulla versione HTML: Tabella 1 (validation) con Direct GPT-4-Turbo 4,4 e LLM-Modulo [All]
+% GPT-4-Turbo 20,6; CoT, ReAct e Reflexion con GPT-3.5-Turbo 0, 0,6 e 0, ripresi da Xie et al. (didascalia).
+@misc{gundawar2024robust,
+  author       = {Atharva Gundawar and Mudit Verma and Lin Guan and Karthik Valmeekam and Siddhant Bhambri and Subbarao Kambhampati},
+  title        = {Robust Planning with {LLM-Modulo} Framework: Case Study in Travel Planning},
+  howpublished = {arXiv preprint arXiv:2405.20625},
+  year         = {2024}
+}
+
+% Verificata il 29/11/2026: arXiv 2501.09891 v1 (titolo, autori, abstract, Tabella 2 e testo della versione HTML).
+% Tabella 2: TravelPlanner test 952/1000 con Gemini 1.5 Flash, 167 chiamate in media; Trip test 1204/1280, 196
+% chiamate. Il testo dice che la funzione di valutazione di TravelPlanner deriva dal codice di valutazione ufficiale.
+@misc{lee2025evolving,
+  author       = {Kuang-Huei Lee and Ian Fischer and Yueh-Hua Wu and Dave Marwood and Shumeet Baluja and Dale Schuurmans and Xinyun Chen},
+  title        = {Evolving Deeper {LLM} Thinking},
+  howpublished = {arXiv preprint arXiv:2501.09891},
+  year         = {2025}
+}
+
+% ===================================================================================================
+% Voci del capitolo 1, verificate il 29/11/2026. Metadati da arXiv (API, abstract completi) e dblp;
+% per le voci classiche abstract da OpenAlex. Nel commento: dove si è controllato e che cosa.
+% ===================================================================================================
+
+% dblp books/daglib/0014222 (autori, titolo, editore, anno, ISBN). Citato come riferimento generale sulla pianificazione automatica.
+@book{ghallab2004automated,
+  author    = {Malik Ghallab and Dana S. Nau and Paolo Traverso},
+  title     = {Automated Planning: Theory and Practice},
+  publisher = {Elsevier},
+  year      = {2004},
+  isbn      = {978-1-55860-856-6}
+}
+
+% dblp reference/fai/2 (curatori, titolo, collana, volume, editore, anno). Citato come riferimento generale sui CSP.
+@book{rossi2006handbook,
+  editor    = {Francesca Rossi and Peter van Beek and Toby Walsh},
+  title     = {Handbook of Constraint Programming},
+  series    = {Foundations of Artificial Intelligence},
+  volume    = {2},
+  publisher = {Elsevier},
+  year      = {2006},
+  isbn      = {978-0-444-52726-4}
+}
+
+% arXiv 2201.11903 (abstract) e dblp conf/nips/Wei0SBIXCLZ22 (NeurIPS 2022). Catena di passaggi intermedi negli esempi.
+@inproceedings{wei2022chain,
+  author    = {Jason Wei and Xuezhi Wang and Dale Schuurmans and Maarten Bosma and Brian Ichter and Fei Xia and Ed H. Chi and Quoc V. Le and Denny Zhou},
+  title     = {Chain-of-Thought Prompting Elicits Reasoning in Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  year      = {2022}
+}
+
+% arXiv 2210.03629 v3 (versione camera ready ICLR) e dblp (ICLR 2023). Ragionamento e azioni alternati, con strumenti esterni.
+@inproceedings{yao2023react,
+  author    = {Shunyu Yao and Jeffrey Zhao and Dian Yu and Nan Du and Izhak Shafran and Karthik Narasimhan and Yuan Cao},
+  title     = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR 2023)},
+  year      = {2023}
+}
+
+% arXiv 2206.10498 v4 (commento: NeurIPS 2023 Datasets and Benchmarks) e dblp. Domini della IPC; generazione di piani carente.
+@inproceedings{valmeekam2023planbench,
+  author    = {Karthik Valmeekam and Matthew Marquez and Alberto Olmo and Sarath Sreedharan and Subbarao Kambhampati},
+  title     = {{PlanBench}: An Extensible Benchmark for Evaluating Large Language Models on Planning and Reasoning about Change},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track},
+  year      = {2023}
+}
+
+% arXiv 2305.15771 v2 (commento: NeurIPS 2023 Spotlight) e dblp. GPT-4 circa 12% di piani eseguibili in autonomia;
+% nel modo LLM-Modulo i verificatori esterni danno feedback utile.
+@inproceedings{valmeekam2023planning,
+  author    = {Karthik Valmeekam and Matthew Marquez and Sarath Sreedharan and Subbarao Kambhampati},
+  title     = {On the Planning Abilities of Large Language Models: A Critical Investigation},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023}
+}
+
+% arXiv 2402.01817 v3 (journal_ref: ICML 2024, PMLR 235) e dblp (pagine 22895-22907, titolo con «Position:»).
+% Gli LLM da soli non pianificano né si verificano; proposta dei framework LLM-Modulo con verificatori esterni.
+@inproceedings{kambhampati2024position,
+  author    = {Subbarao Kambhampati and Karthik Valmeekam and Lin Guan and Mudit Verma and Kaya Stechly and Siddhant Bhambri and Lucas Saldyt and Anil Murthy},
+  title     = {Position: {LLMs} Can't Plan, But Can Help Planning in {LLM-Modulo} Frameworks},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {22895--22907},
+  publisher = {PMLR},
+  year      = {2024}
+}
+
+% arXiv 2205.10625 v3 (commento: ICLR 2023) e dblp. Problema scomposto in sotto-problemi risolti in sequenza,
+% ciascuno con le risposte dei precedenti.
+@inproceedings{zhou2023leasttomost,
+  author    = {Denny Zhou and Nathanael Sch{\"a}rli and Le Hou and Jason Wei and Nathan Scales and Xuezhi Wang and Dale Schuurmans and Claire Cui and Olivier Bousquet and Quoc V. Le and Ed H. Chi},
+  title     = {Least-to-Most Prompting Enables Complex Reasoning in Large Language Models},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR 2023)},
+  year      = {2023}
+}
+
+% arXiv 2305.04091 v3 (commento: ACL 2023) e dblp (pagine 2609-2634, DOI). Piano in sotto-compiti, poi esecuzione.
+@inproceedings{wang2023planandsolve,
+  author    = {Lei Wang and Wanyu Xu and Yihuai Lan and Zhiqiang Hu and Yunshi Lan and Roy Ka-Wei Lee and Ee-Peng Lim},
+  title     = {Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {2609--2634},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.acl-long.147}
+}
+
+% arXiv 2305.10601 v2 (camera ready NeurIPS 2023) e dblp. Ricerca su «pensieri» con autovalutazione, lookahead e backtracking.
+@inproceedings{yao2023tree,
+  author    = {Shunyu Yao and Dian Yu and Jeffrey Zhao and Izhak Shafran and Thomas L. Griffiths and Yuan Cao and Karthik Narasimhan},
+  title     = {{Tree of Thoughts}: Deliberate Problem Solving with Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023}
+}
+
+% arXiv 2308.09687 v4 (abstract) e dblp conf/aaai/BestaBKGPGGLNNH24 (AAAI 2024, pagine 17682-17690, DOI).
+% Pensieri come nodi di un grafo arbitrario, archi come dipendenze.
+@inproceedings{besta2024graph,
+  author    = {Maciej Besta and Nils Blach and Ales Kubicek and Robert Gerstenberger and Michal Podstawski and Lukas Gianinazzi and Joanna Gajda and Tomasz Lehmann and Hubert Niewiadomski and Piotr Nyczyk and Torsten Hoefler},
+  title     = {{Graph of Thoughts}: Solving Elaborate Problems with Large Language Models},
+  booktitle = {Proceedings of the Thirty-Eighth AAAI Conference on Artificial Intelligence},
+  pages     = {17682--17690},
+  publisher = {AAAI Press},
+  year      = {2024},
+  doi       = {10.1609/aaai.v38i16.29720}
+}
+
+% arXiv 2312.04511 v3 (commento: ICML 2024) e dblp (PMLR 235, pagine 24370-24391). Piano di chiamate a funzioni
+% eseguite in parallelo; fino a 3,7 volte meno latenza e 6,7 volte meno costo rispetto a ReAct.
+@inproceedings{kim2024llmcompiler,
+  author    = {Sehoon Kim and Suhong Moon and Ryan Tabrizi and Nicholas Lee and Michael W. Mahoney and Kurt Keutzer and Amir Gholami},
+  title     = {An {LLM} Compiler for Parallel Function Calling},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {24370--24391},
+  publisher = {PMLR},
+  year      = {2024}
+}
+
+% arXiv 2303.17580 v4 (abstract) e dblp (NeurIPS 2023). Pianificazione dei compiti e scelta dei modelli da un catalogo.
+@inproceedings{shen2023hugginggpt,
+  author    = {Yongliang Shen and Kaitao Song and Xu Tan and Dongsheng Li and Weiming Lu and Yueting Zhuang},
+  title     = {{HuggingGPT}: Solving {AI} Tasks with {ChatGPT} and its Friends in {Hugging Face}},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023}
+}
+
+% arXiv 2405.16510 v4 (abstract) e dblp (COLING 2025, pagine 10054-10082). Gerarchia di sotto-compiti; 42,68% medio su TravelPlanner.
+@inproceedings{zhang2025pmc,
+  author    = {Cong Zhang and Derrick Goh Xin Deik and Dexun Li and Hao Zhang and Yong Liu},
+  title     = {Planning with Multi-Constraints via Collaborative Language Agents},
+  booktitle = {Proceedings of the 31st International Conference on Computational Linguistics (COLING 2025)},
+  pages     = {10054--10082},
+  year      = {2025}
+}
+
+% arXiv 2509.25586 v1 (abstract) e dblp (ICLR 2026). Gestione dei vincoli, critica del piano e ricerca alternata;
+% Final Pass da 23,3% a 44,4% su TravelPlanner rispetto alla migliore alternativa.
+@inproceedings{choi2026atlas,
+  author    = {Jihye Choi and Jinsung Yoon and Jiefeng Chen and Somesh Jha and Tomas Pfister},
+  title     = {{ATLAS}: Constraints-Aware Multi-Agent Collaboration for Real-World Travel Planning},
+  booktitle = {The Fourteenth International Conference on Learning Representations (ICLR 2026)},
+  year      = {2026}
+}
+
+% arXiv 2603.04750 v1 (abstract); su dblp solo come preprint. Coordinatore ed esecutori dei giorni in parallelo, monitor
+% di budget e unicità, politica addestrata con GRPO; Qwen3-8B, 52,78% validation e 52,65% test.
+@misc{bui2026himap,
+  author       = {The Viet Bui and Wenjun Li and Yong Liu},
+  title        = {{HiMAP-Travel}: Hierarchical Multi-Agent Planning for Long-Horizon Constrained Travel},
+  howpublished = {arXiv preprint arXiv:2603.04750},
+  year         = {2026}
+}
+
+% arXiv 2505.02322 v2 (abstract) e dblp (ICML 2025, PMLR 267). Schemi di piano a ipertreccia; miglior risultato su
+% TravelPlanner con Gemini-1.5-Pro, 3,6 volte o1-preview.
+@inproceedings{gui2025hypertree,
+  author    = {Runquan Gui and Zhihai Wang and Jie Wang and Chi Ma and Huiling Zhen and Mingxuan Yuan and Jianye Hao and Defu Lian and Enhong Chen and Feng Wu},
+  title     = {{HyperTree} Planning: Enhancing {LLM} Reasoning via Hierarchical Thinking},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  publisher = {PMLR},
+  year      = {2025}
+}
+
+% arXiv 2512.11271 v1 (abstract, 4 pagine); su dblp solo come preprint. Recupero, pianificazione e governo;
+% collaborazione regole-LLM e raffinamento limitato; 91,1% di Final Pass su TravelPlanner.
+@misc{chen2025triflow,
+  author       = {Yuxing Chen and Basem Suleiman and Qifan Chen},
+  title        = {{TriFlow}: A Progressive Multi-Agent Framework for Intelligent Trip Planning},
+  howpublished = {arXiv preprint arXiv:2512.11271},
+  year         = {2025}
+}
+
+% arXiv 2410.10762 v4 (abstract) e dblp (ICLR 2025). Workflow come codice, esplorati con Monte Carlo Tree Search.
+@inproceedings{zhang2025aflow,
+  author    = {Jiayi Zhang and Jinyu Xiang and Zhaoyang Yu and Fengwei Teng and Xionghui Chen and Jiaqi Chen and Mingchen Zhuge and Xin Cheng and Sirui Hong and Jinlin Wang and Bingnan Zheng and Bang Liu and Yuyu Luo and Chenglin Wu},
+  title     = {{AFlow}: Automating Agentic Workflow Generation},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR 2025)},
+  year      = {2025}
+}
+
+% arXiv 2408.08435 v2 (abstract) e dblp (ICLR 2025). Un meta-agente programma nuovi agenti in codice.
+@inproceedings{hu2025adas,
+  author    = {Shengran Hu and Cong Lu and Jeff Clune},
+  title     = {Automated Design of Agentic Systems},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR 2025)},
+  year      = {2025}
+}
+
+% arXiv 2601.11147 v1 (abstract) e dblp (Findings of ACL 2026, pagine 5149-5165, DOI). Pochi workflow a livello di
+% compito coprono quanto o più di quelli generati per singola richiesta.
+% Ricontrollata il 30/11/2026 sull'abstract arXiv 2601.11147: propongono SCALE, generazione a livello di compito a basso costo.
+@inproceedings{wang2026querylevel,
+  author    = {Zixu Wang and Bingbing Xu and Yige Yuan and Huawei Shen and Xueqi Cheng},
+  title     = {Do We Always Need Query-Level Workflows? {R}ethinking Agentic Workflow Generation for Multi-Agent Systems},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  pages     = {5149--5165},
+  year      = {2026},
+  doi       = {10.18653/v1/2026.findings-acl.254}
+}
+
+% arXiv 2303.17651 v2 (abstract) e dblp (NeurIPS 2023). Lo stesso LLM genera, critica e raffina; circa 20 punti medi in più su 7 compiti.
+@inproceedings{madaan2023selfrefine,
+  author    = {Aman Madaan and Niket Tandon and Prakhar Gupta and Skyler Hallinan and Luyu Gao and Sarah Wiegreffe and Uri Alon and Nouha Dziri and Shrimai Prabhumoye and Yiming Yang and Shashank Gupta and Bodhisattwa Prasad Majumder and Katherine Hermann and Sean Welleck and Amir Yazdanbakhsh and Peter Clark},
+  title     = {Self-Refine: Iterative Refinement with Self-Feedback},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023}
+}
+
+% arXiv 2303.11366 v4 (abstract) e dblp (NeurIPS 2023). Riflessione verbale su segnali di feedback esterni o interni.
+@inproceedings{shinn2023reflexion,
+  author    = {Noah Shinn and Federico Cassano and Ashwin Gopinath and Karthik Narasimhan and Shunyu Yao},
+  title     = {Reflexion: Language Agents with Verbal Reinforcement Learning},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023}
+}
+
+% arXiv 2310.01798 v2 (commento: ICLR 2024) e dblp. Senza feedback esterno gli LLM faticano ad autocorreggersi e a volte peggiorano.
+@inproceedings{huang2024cannot,
+  author    = {Jie Huang and Xinyun Chen and Swaroop Mishra and Huaixiu Steven Zheng and Adams Wei Yu and Xinying Song and Denny Zhou},
+  title     = {Large Language Models Cannot Self-Correct Reasoning Yet},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR 2024)},
+  year      = {2024}
+}
+
+% arXiv 2310.08118 v1 (abstract); su dblp solo come preprint. Con GPT-4 l'autocritica peggiora la generazione dei piani
+% rispetto a un verificatore esterno corretto; il verificatore LLM dà molti falsi positivi.
+@misc{valmeekam2023selfcritique,
+  author       = {Karthik Valmeekam and Matthew Marquez and Subbarao Kambhampati},
+  title        = {Can Large Language Models Really Improve by Self-critiquing Their Own Plans?},
+  howpublished = {arXiv preprint arXiv:2310.08118},
+  year         = {2023}
+}
+
+% arXiv 2402.08115 v2 (abstract) e dblp (ICLR 2025). Crollo con l'autocritica, guadagni con un verificatore esterno corretto;
+% basta richiedere di nuovo con il verificatore per conservare quasi tutto il beneficio.
+% Ricontrollata il 30/11/2026 sull'abstract: GPT-4 su tre domini (Game of 24, Graph Coloring, STRIPS planning).
+@inproceedings{stechly2025selfverification,
+  author    = {Kaya Stechly and Karthik Valmeekam and Subbarao Kambhampati},
+  title     = {On the Self-Verification Limitations of Large Language Models on Reasoning and Planning Tasks},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR 2025)},
+  year      = {2025}
+}
+
+% arXiv 2406.01297 v3 (journal_ref: TACL 12, 1417-1440) e dblp. L'autocorrezione funziona con feedback esterno affidabile.
+@article{kamoi2024selfcorrection,
+  author  = {Ryo Kamoi and Yusen Zhang and Nan Zhang and Jiawei Han and Rui Zhang},
+  title   = {When Can {LLMs} Actually Correct Their Own Mistakes? {A} Critical Survey of Self-Correction of {LLMs}},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {12},
+  pages   = {1417--1440},
+  year    = {2024}
+}
+
+% arXiv 2304.11477 v3 (abstract); su dblp solo come preprint. Traduzione in PDDL e pianificatore classico.
+@misc{liu2023llmp,
+  author       = {Bo Liu and Yuqian Jiang and Xiaohan Zhang and Qiang Liu and Shiqi Zhang and Joydeep Biswas and Peter Stone},
+  title        = {{LLM+P}: Empowering Large Language Models with Optimal Planning Proficiency},
+  howpublished = {arXiv preprint arXiv:2304.11477},
+  year         = {2023}
+}
+
+% dblp (Artificial Intelligence 58, 161-205, DOI) e abstract della ristampa MIT Press su OpenAlex. Si parte da un
+% assegnamento incoerente e si cercano riparazioni che riducono le violazioni (euristica min-conflicts).
+% Ricontrollata il 30/11/2026 sull'abstract della ristampa MIT Press (OpenAlex): sulle n regine prestazioni di ordini di
+% grandezza migliori del backtracking tradizionale.
+@article{minton1992minimizing,
+  author  = {Steven Minton and Mark D. Johnston and Andrew B. Philips and Philip Laird},
+  title   = {Minimizing Conflicts: A Heuristic Repair Method for Constraint Satisfaction and Scheduling Problems},
+  journal = {Artificial Intelligence},
+  volume  = {58},
+  number  = {1--3},
+  pages   = {161--205},
+  year    = {1992},
+  doi     = {10.1016/0004-3702(92)90007-K}
+}
+
+% dblp (IEEE Trans. SMC 23(6), 1588-1596, DOI) e abstract su OpenAlex. Riparazione iterativa di un calendario completo ma
+% difettoso; troppa conoscenza nelle euristiche di riparazione peggiora le prestazioni.
+% Ricontrollata il 30/11/2026 sull'abstract (OpenAlex): GERRY per le operazioni a terra dello Space Shuttle.
+@article{zweben1993scheduling,
+  author  = {Monte Zweben and Eugene Davis and Brian Daun and Michael Deale},
+  title   = {Scheduling and Rescheduling with Iterative Repair},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics},
+  volume  = {23},
+  number  = {6},
+  pages   = {1588--1596},
+  year    = {1993},
+  doi     = {10.1109/21.257756}
+}
+
+% dblp (ICAPS 2006, pagine 212-221) e abstract su OpenAlex (copia Strathprints). Stabilità del piano; riparazione con LPG
+% più stabile ed efficiente della ripianificazione da zero.
+@inproceedings{fox2006plan,
+  author    = {Maria Fox and Alfonso Gerevini and Derek Long and Ivan Serina},
+  title     = {Plan Stability: Replanning versus Plan Repair},
+  booktitle = {Proceedings of the Sixteenth International Conference on Automated Planning and Scheduling (ICAPS 2006)},
+  pages     = {212--221},
+  publisher = {AAAI Press},
+  year      = {2006}
+}
+
+% dblp (ICAPS 2005, pagine 161-170) e abstract su OpenAlex (copia TU Delft). Riparazione = rimuovere azioni
+% (unrefinement) e aggiungerne; meglio della ripianificazione da zero.
+@inproceedings{vanderkrogt2005plan,
+  author    = {Roman van der Krogt and Mathijs de Weerdt},
+  title     = {Plan Repair as an Extension of Planning},
+  booktitle = {Proceedings of the Fifteenth International Conference on Automated Planning and Scheduling (ICAPS 2005)},
+  pages     = {161--170},
+  publisher = {AAAI Press},
+  year      = {2005}
+}
+
+% arXiv 2607.01942 v1 (abstract); su dblp solo come preprint. Grafo esplicito delle dipendenze; in caso di errore localizza
+% la sorgente con la storia del grafo e ripara solo la regione colpita.
+@misc{zhang2026atg,
+  author       = {Yue Zhang and Sihan Chen and Ziwen Huang and Hanyun Cui and Kangye Ji and Zhi Wang},
+  title        = {{Atomic Task Graph}: A Unified Framework for Agentic Planning and Execution},
+  howpublished = {arXiv preprint arXiv:2607.01942},
+  year         = {2026}
+}
+
+% arXiv 2604.17870 v1 (abstract); su dblp solo come preprint. DAG di abilità con archi precondizione-effetto,
+% verifica per nodo e riparazione limitata alla località con cinque operatori.
+@misc{xia2026grasp,
+  author       = {Tianle Xia and Lingxiang Hu and Yiding Sun and Ming Xu and Lan Xu and Siying Wang and Wei Xu and Jie Jiang},
+  title        = {{GraSP}: Graph-Structured Skill Compositions for {LLM} Agents},
+  howpublished = {arXiv preprint arXiv:2604.17870},
+  year         = {2026}
+}
+
+% arXiv 2605.25338 v1 (abstract); su dblp solo come preprint. Interventi controfattuali per passo per trovare il passo che
+% causa il fallimento e ripararlo con una modifica minima.
+@misc{bonagiri2026causalflow,
+  author       = {Akash Bonagiri and Devang Borkar and Gerard Janno Anderias and Setareh Rafatirad and Houman Homayoun},
+  title        = {{CausalFlow}: Causal Attribution and Counterfactual Repair for {LLM} Agent Failures},
+  howpublished = {arXiv preprint arXiv:2605.25338},
+  year         = {2026}
+}
+
+% arXiv 2609.19654 v1 (abstract); nessuna sede indicata. Ripianificazione completa (LLM-Z3), riparazione gerarchica
+% (IPyHOPPER) e revisione locale (iTIMO) su itinerari con imprevisti: la ripianificazione vince sugli imprevisti composti,
+% la riparazione gerarchica quasi la eguaglia su quelli singoli e conserva più impegni.
+% Ricontrollata il 30/11/2026 sull'abstract: IPyHOPPER senza inferenza LLM, LLM-Z3 con una sola chiamata compatta,
+% l'adattatore iTIMO con molti più token.
+@misc{yuan2026replan,
+  author       = {Xiaofei Yuan and Yan Zhang and Shaobo Qiao and Huangleshuai He and Leyan Ni and Mingchen Ju and Lujia Yang and Sijia Xu and Yifu Tang and Zhengyi Yang},
+  title        = {Replan, Repair, or Edit? {A} Unified Empirical Evaluation of Travel Agents for Itinerary Revision under Resource Disruptions},
+  howpublished = {arXiv preprint arXiv:2609.19654},
+  year         = {2026}
+}
+
+% ---- Voci aggiunte il 29/11/2026 perché ogni modello, metodo e linguaggio nominato nel capitolo 1 abbia una citazione.
+
+% arXiv 2303.08774 v6 (titolo, autore collettivo OpenAI, data). Rapporto tecnico di GPT-4.
+@misc{openai2023gpt4,
+  author       = {{OpenAI}},
+  title        = {{GPT-4} Technical Report},
+  howpublished = {arXiv preprint arXiv:2303.08774},
+  year         = {2023}
+}
+
+% arXiv 2403.05530 v5 (titolo, autore collettivo Gemini Team, abstract: famiglia Gemini 1.5 con Pro e Flash).
+@misc{gemini2024gemini15,
+  author       = {{Gemini Team}},
+  title        = {Gemini 1.5: Unlocking Multimodal Understanding across Millions of Tokens of Context},
+  howpublished = {arXiv preprint arXiv:2403.05530},
+  year         = {2024}
+}
+
+% arXiv 2412.16720 v2 (titolo, autore collettivo OpenAI, abstract: serie o1 addestrata a ragionare con catene di pensiero).
+@misc{openai2024o1,
+  author       = {{OpenAI}},
+  title        = {{OpenAI} o1 System Card},
+  howpublished = {arXiv preprint arXiv:2412.16720},
+  year         = {2024}
+}
+
+% arXiv 2505.09388 v1 (titolo, primi autori, abstract: famiglia Qwen3, modelli densi e MoE da 0,6 a 235 miliardi di parametri).
+@misc{yang2025qwen3,
+  author       = {An Yang and Anfeng Li and Baosong Yang and Beichen Zhang and others},
+  title        = {{Qwen3} Technical Report},
+  howpublished = {arXiv preprint arXiv:2505.09388},
+  year         = {2025}
+}
+
+% arXiv 2402.03300 v3 (titolo, primi autori, abstract: introduce GRPO, Group Relative Policy Optimization, variante di PPO).
+@misc{shao2024deepseekmath,
+  author       = {Zhihong Shao and Peiyi Wang and Qihao Zhu and Runxin Xu and others},
+  title        = {{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models},
+  howpublished = {arXiv preprint arXiv:2402.03300},
+  year         = {2024}
+}
+
+% dblp journals/jair/FoxL03 (JAIR 20, 61-124, DOI) e abstract della copia arXiv 1106.4561: estensione di PDDL, il linguaggio
+% delle International Planning Competition.
+@article{fox2003pddl21,
+  author  = {Maria Fox and Derek Long},
+  title   = {{PDDL2.1}: An Extension to {PDDL} for Expressing Temporal Planning Domains},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {20},
+  pages   = {61--124},
+  year    = {2003},
+  doi     = {10.1613/jair.1129}
+}
+
+% dblp journals/tciaig/BrownePWLCRTPSC12 (IEEE TCIAIG 4(1), 1-43, DOI) e abstract su OpenAlex: rassegna su Monte Carlo Tree Search.
+@article{browne2012survey,
+  author  = {Cameron Browne and Edward Jack Powley and Daniel Whitehouse and Simon M. Lucas and Peter I. Cowling and Philipp Rohlfshagen and Stephen Tavener and Diego Perez Liebana and Spyridon Samothrakis and Simon Colton},
+  title   = {A Survey of {Monte Carlo} Tree Search Methods},
+  journal = {IEEE Transactions on Computational Intelligence and AI in Games},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--43},
+  year    = {2012},
+  doi     = {10.1109/TCIAIG.2012.2186810}
+}

@@ -1,0 +1,957 @@
+{
+  "report": "docs/reports/glm_scoped_block6_20261121.md",
+  "aggregate": {
+    "scope": "descriptive post-test development; operational verifier only; no new model calls or rescoring",
+    "blocks": {
+      "1": {
+        "queries": 52,
+        "recovered": {
+          "B0": 0,
+          "D-fixed": 0,
+          "D-chain": 40,
+          "D-auto": 40,
+          "D-fixed-nc": 0,
+          "D-chain-nc": 6
+        },
+        "delivered": {
+          "B0": 50,
+          "D-fixed": 30,
+          "D-chain": 44,
+          "D-auto": 44,
+          "D-fixed-nc": 27,
+          "D-chain-nc": 36
+        },
+        "pairs": {
+          "D-auto_vs_D-chain": {
+            "wins": 5,
+            "losses": 5,
+            "ties": 42
+          },
+          "D-chain_vs_D-chain-nc": {
+            "wins": 34,
+            "losses": 0,
+            "ties": 18
+          },
+          "D-chain_vs_D-fixed": {
+            "wins": 40,
+            "losses": 0,
+            "ties": 12
+          },
+          "D-chain-nc_vs_D-fixed-nc": {
+            "wins": 6,
+            "losses": 0,
+            "ties": 46
+          },
+          "D-fixed_vs_D-fixed-nc": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 52
+          }
+        },
+        "repair": {
+          "D-auto": {
+            "eligible": 4,
+            "R1": 2,
+            "R2": 4,
+            "R4": 2,
+            "R5": 1,
+            "global": 0
+          },
+          "D-chain": {
+            "eligible": 4,
+            "R1": 3,
+            "R2": 4,
+            "R4": 3,
+            "R5": 4,
+            "global": 0
+          }
+        },
+        "prefix_errors": {
+          "interpretation_incomplete": 3,
+          "explicit_terminal_conflicts_with_benchmark_closed_loop": 3
+        },
+        "manifest_sha256": "4811ea151af632347eae930046723bed03c393f72eae2de91c62001f9c5e4c58",
+        "logical_calls": 1822,
+        "http_seconds": 19838.82021128505,
+        "retries": 0,
+        "uncertain": 0
+      },
+      "2": {
+        "queries": 52,
+        "recovered": {
+          "B0": 0,
+          "D-fixed": 0,
+          "D-chain": 37,
+          "D-auto": 35,
+          "D-fixed-nc": 0,
+          "D-chain-nc": 6
+        },
+        "delivered": {
+          "B0": 49,
+          "D-fixed": 27,
+          "D-chain": 41,
+          "D-auto": 37,
+          "D-fixed-nc": 26,
+          "D-chain-nc": 31
+        },
+        "pairs": {
+          "D-auto_vs_D-chain": {
+            "wins": 4,
+            "losses": 6,
+            "ties": 42
+          },
+          "D-chain_vs_D-chain-nc": {
+            "wins": 31,
+            "losses": 0,
+            "ties": 21
+          },
+          "D-chain_vs_D-fixed": {
+            "wins": 37,
+            "losses": 0,
+            "ties": 15
+          },
+          "D-chain-nc_vs_D-fixed-nc": {
+            "wins": 6,
+            "losses": 0,
+            "ties": 46
+          },
+          "D-fixed_vs_D-fixed-nc": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 52
+          }
+        },
+        "repair": {
+          "D-auto": {
+            "eligible": 2,
+            "R1": 1,
+            "R2": 1,
+            "R4": 1,
+            "R5": 1,
+            "global": 0
+          },
+          "D-chain": {
+            "eligible": 4,
+            "R1": 2,
+            "R2": 3,
+            "R4": 3,
+            "R5": 3,
+            "global": 0
+          }
+        },
+        "prefix_errors": {
+          "explicit_terminal_conflicts_with_benchmark_closed_loop": 7,
+          "interpretation_incomplete": 2
+        },
+        "manifest_sha256": "03e823addc8a5214d9cea08c70c30043f8963a64f61bdfc613cbe7783885efc5",
+        "logical_calls": 1599,
+        "http_seconds": 16912.97093062802,
+        "retries": 0,
+        "uncertain": 0
+      },
+      "3": {
+        "queries": 51,
+        "recovered": {
+          "B0": 0,
+          "D-fixed": 0,
+          "D-chain": 35,
+          "D-auto": 36,
+          "D-fixed-nc": 0,
+          "D-chain-nc": 7
+        },
+        "delivered": {
+          "B0": 51,
+          "D-fixed": 31,
+          "D-chain": 42,
+          "D-auto": 40,
+          "D-fixed-nc": 24,
+          "D-chain-nc": 26
+        },
+        "pairs": {
+          "D-auto_vs_D-chain": {
+            "wins": 6,
+            "losses": 5,
+            "ties": 40
+          },
+          "D-chain_vs_D-chain-nc": {
+            "wins": 28,
+            "losses": 0,
+            "ties": 23
+          },
+          "D-chain_vs_D-fixed": {
+            "wins": 35,
+            "losses": 0,
+            "ties": 16
+          },
+          "D-chain-nc_vs_D-fixed-nc": {
+            "wins": 7,
+            "losses": 0,
+            "ties": 44
+          },
+          "D-fixed_vs_D-fixed-nc": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 51
+          }
+        },
+        "repair": {
+          "D-auto": {
+            "eligible": 4,
+            "R1": 4,
+            "R2": 3,
+            "R4": 4,
+            "R5": 3,
+            "global": 0
+          },
+          "D-chain": {
+            "eligible": 7,
+            "R1": 5,
+            "R2": 6,
+            "R4": 6,
+            "R5": 6,
+            "global": 0
+          }
+        },
+        "prefix_errors": {
+          "explicit_terminal_conflicts_with_benchmark_closed_loop": 5,
+          "interpretation_incomplete": 2
+        },
+        "manifest_sha256": "30c7775cb32b8f5086f0752ae3a49d12efcde1b098c38d7060d724f3714d7b55",
+        "logical_calls": 1764,
+        "http_seconds": 19447.172800058674,
+        "retries": 0,
+        "uncertain": 0
+      },
+      "4": {
+        "queries": 51,
+        "recovered": {
+          "B0": 0,
+          "D-fixed": 0,
+          "D-chain": 28,
+          "D-auto": 27,
+          "D-fixed-nc": 0,
+          "D-chain-nc": 3
+        },
+        "delivered": {
+          "B0": 49,
+          "D-fixed": 23,
+          "D-chain": 40,
+          "D-auto": 35,
+          "D-fixed-nc": 19,
+          "D-chain-nc": 32
+        },
+        "pairs": {
+          "D-auto_vs_D-chain": {
+            "wins": 5,
+            "losses": 6,
+            "ties": 40
+          },
+          "D-chain_vs_D-chain-nc": {
+            "wins": 25,
+            "losses": 0,
+            "ties": 26
+          },
+          "D-chain_vs_D-fixed": {
+            "wins": 28,
+            "losses": 0,
+            "ties": 23
+          },
+          "D-chain-nc_vs_D-fixed-nc": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 48
+          },
+          "D-fixed_vs_D-fixed-nc": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 51
+          }
+        },
+        "repair": {
+          "D-auto": {
+            "eligible": 8,
+            "R1": 6,
+            "R2": 6,
+            "R4": 6,
+            "R5": 6,
+            "global": 0
+          },
+          "D-chain": {
+            "eligible": 12,
+            "R1": 7,
+            "R2": 9,
+            "R4": 8,
+            "R5": 8,
+            "global": 0
+          }
+        },
+        "prefix_errors": {
+          "explicit_terminal_conflicts_with_benchmark_closed_loop": 9
+        },
+        "manifest_sha256": "d4f4e6ee3a71d6cc25242306240dc0275d54258ee0d92ea99cae767fc468d774",
+        "logical_calls": 2045,
+        "http_seconds": 24459.696886907976,
+        "retries": 0,
+        "uncertain": 0
+      },
+      "5": {
+        "queries": 51,
+        "recovered": {
+          "B0": 0,
+          "D-fixed": 0,
+          "D-chain": 31,
+          "D-auto": 30,
+          "D-fixed-nc": 0,
+          "D-chain-nc": 7
+        },
+        "delivered": {
+          "B0": 50,
+          "D-fixed": 23,
+          "D-chain": 35,
+          "D-auto": 35,
+          "D-fixed-nc": 22,
+          "D-chain-nc": 29
+        },
+        "pairs": {
+          "D-auto_vs_D-chain": {
+            "wins": 2,
+            "losses": 3,
+            "ties": 46
+          },
+          "D-chain_vs_D-chain-nc": {
+            "wins": 25,
+            "losses": 1,
+            "ties": 25
+          },
+          "D-chain_vs_D-fixed": {
+            "wins": 31,
+            "losses": 0,
+            "ties": 20
+          },
+          "D-chain-nc_vs_D-fixed-nc": {
+            "wins": 7,
+            "losses": 0,
+            "ties": 44
+          },
+          "D-fixed_vs_D-fixed-nc": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 51
+          }
+        },
+        "repair": {
+          "D-auto": {
+            "eligible": 5,
+            "R1": 2,
+            "R2": 2,
+            "R4": 3,
+            "R5": 2,
+            "global": 0
+          },
+          "D-chain": {
+            "eligible": 4,
+            "R1": 1,
+            "R2": 3,
+            "R4": 3,
+            "R5": 3,
+            "global": 0
+          }
+        },
+        "prefix_errors": {
+          "explicit_terminal_conflicts_with_benchmark_closed_loop": 7,
+          "interpretation_incomplete": 6
+        },
+        "manifest_sha256": "16903551f2d8d72baa01baad04503ed55d5436caa7c56a512ff19383ace4fdcd",
+        "logical_calls": 1610,
+        "http_seconds": 18408.810269994992,
+        "retries": 0,
+        "uncertain": 0
+      },
+      "6": {
+        "queries": 51,
+        "recovered": {
+          "B0": 0,
+          "D-fixed": 0,
+          "D-chain": 39,
+          "D-auto": 36,
+          "D-fixed-nc": 0,
+          "D-chain-nc": 5
+        },
+        "delivered": {
+          "B0": 48,
+          "D-fixed": 31,
+          "D-chain": 42,
+          "D-auto": 42,
+          "D-fixed-nc": 22,
+          "D-chain-nc": 31
+        },
+        "pairs": {
+          "D-auto_vs_D-chain": {
+            "wins": 1,
+            "losses": 4,
+            "ties": 46
+          },
+          "D-chain_vs_D-chain-nc": {
+            "wins": 34,
+            "losses": 0,
+            "ties": 17
+          },
+          "D-chain_vs_D-fixed": {
+            "wins": 39,
+            "losses": 0,
+            "ties": 12
+          },
+          "D-chain-nc_vs_D-fixed-nc": {
+            "wins": 5,
+            "losses": 0,
+            "ties": 46
+          },
+          "D-fixed_vs_D-fixed-nc": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 51
+          }
+        },
+        "repair": {
+          "D-auto": {
+            "eligible": 6,
+            "R1": 5,
+            "R2": 6,
+            "R4": 6,
+            "R5": 5,
+            "global": 1
+          },
+          "D-chain": {
+            "eligible": 3,
+            "R1": 3,
+            "R2": 3,
+            "R4": 3,
+            "R5": 3,
+            "global": 0
+          }
+        },
+        "prefix_errors": {
+          "interpretation_incomplete": 2,
+          "explicit_terminal_conflicts_with_benchmark_closed_loop": 6
+        },
+        "manifest_sha256": [
+          "160ccb471272719af177e872d1d8f7ea744d85fb0e1ca740c9ffd9e04b209860",
+          "fa31f736063d3bc6c2b5d9631364735b7448e0caa1ee693d4832ea918ab8eb28"
+        ],
+        "composition": "rows 1-16 from 160ccb47, rows 17-51 from fa31f736",
+        "logical_calls": 1651,
+        "calls_spent": {
+          "discarded_f0f0": 134,
+          "relaunch_160ccb_total": 650,
+          "relaunch_160ccb_kept_rows": 617,
+          "relaunch_160ccb_row420_partial": 33,
+          "remaining_fa31": 1034
+        },
+        "retries": 0,
+        "uncertain": 1,
+        "part_stats": {
+          "first16": {
+            "queries": 16,
+            "recovered": {
+              "B0": 0,
+              "D-fixed": 0,
+              "D-chain": 13,
+              "D-auto": 12,
+              "D-fixed-nc": 0,
+              "D-chain-nc": 0
+            },
+            "delivered": {
+              "B0": 15,
+              "D-fixed": 10,
+              "D-chain": 15,
+              "D-auto": 15,
+              "D-fixed-nc": 8,
+              "D-chain-nc": 11
+            },
+            "pairs": {
+              "D-auto_vs_D-chain": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 15
+              },
+              "D-chain_vs_D-chain-nc": {
+                "wins": 13,
+                "losses": 0,
+                "ties": 3
+              },
+              "D-chain_vs_D-fixed": {
+                "wins": 13,
+                "losses": 0,
+                "ties": 3
+              },
+              "D-chain-nc_vs_D-fixed-nc": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 16
+              },
+              "D-fixed_vs_D-fixed-nc": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 16
+              }
+            },
+            "repair": {
+              "D-auto": {
+                "eligible": 3,
+                "R1": 2,
+                "R2": 3,
+                "R4": 3,
+                "R5": 2,
+                "global": 0
+              },
+              "D-chain": {
+                "eligible": 2,
+                "R1": 2,
+                "R2": 2,
+                "R4": 2,
+                "R5": 2,
+                "global": 0
+              }
+            },
+            "prefix_errors": {
+              "interpretation_incomplete": 1
+            }
+          },
+          "remaining35": {
+            "queries": 35,
+            "recovered": {
+              "B0": 0,
+              "D-fixed": 0,
+              "D-chain": 26,
+              "D-auto": 24,
+              "D-fixed-nc": 0,
+              "D-chain-nc": 5
+            },
+            "delivered": {
+              "B0": 33,
+              "D-fixed": 21,
+              "D-chain": 27,
+              "D-auto": 27,
+              "D-fixed-nc": 14,
+              "D-chain-nc": 20
+            },
+            "pairs": {
+              "D-auto_vs_D-chain": {
+                "wins": 1,
+                "losses": 3,
+                "ties": 31
+              },
+              "D-chain_vs_D-chain-nc": {
+                "wins": 21,
+                "losses": 0,
+                "ties": 14
+              },
+              "D-chain_vs_D-fixed": {
+                "wins": 26,
+                "losses": 0,
+                "ties": 9
+              },
+              "D-chain-nc_vs_D-fixed-nc": {
+                "wins": 5,
+                "losses": 0,
+                "ties": 30
+              },
+              "D-fixed_vs_D-fixed-nc": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 35
+              }
+            },
+            "repair": {
+              "D-auto": {
+                "eligible": 3,
+                "R1": 3,
+                "R2": 3,
+                "R4": 3,
+                "R5": 3,
+                "global": 1
+              },
+              "D-chain": {
+                "eligible": 1,
+                "R1": 1,
+                "R2": 1,
+                "R4": 1,
+                "R5": 1,
+                "global": 0
+              }
+            },
+            "prefix_errors": {
+              "explicit_terminal_conflicts_with_benchmark_closed_loop": 6,
+              "interpretation_incomplete": 1
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "4811ea151af632347eae930046723bed03c393f72eae2de91c62001f9c5e4c58": "a02127f8764bfc98519d33521353810d36ed1e092b62c0401ae747a3e3646fda",
+      "03e823addc8a5214d9cea08c70c30043f8963a64f61bdfc613cbe7783885efc5": "bd16e164e94b927829aba4ce2eb0b8314e8e19599918aadd23a178a30dd97957",
+      "30c7775cb32b8f5086f0752ae3a49d12efcde1b098c38d7060d724f3714d7b55": "fdb4b49fe8f8872960a0b5f09c18ccefd7514489a8c5b1e0b3666755e66f8bbb",
+      "d4f4e6ee3a71d6cc25242306240dc0275d54258ee0d92ea99cae767fc468d774": "2043524b47fb646c085fefa9403b004a2ab8fc2219e88a7bdf5914c485d4dc07",
+      "16903551f2d8d72baa01baad04503ed55d5436caa7c56a512ff19383ace4fdcd": "90ac132a90b76eac1752691045b1b8e88419123f1f394d39e042f06719a5ac58",
+      "f0f0d9da71788a92b1e32ca65d479d4780aabe08a5173e5a9d077cf7d6039ed1": "b2fb76cbc0cf0a0d8f4dfff60c224897877cb3477d0ba584248f262fdf5c5c39",
+      "160ccb471272719af177e872d1d8f7ea744d85fb0e1ca740c9ffd9e04b209860": "fc3ee55be9142e76a541f7a3d692943bb18b930ba426d2e5f362cef30d32017b",
+      "fa31f736063d3bc6c2b5d9631364735b7448e0caa1ee693d4832ea918ab8eb28": "2746e01ed4c1ecc21617f1b91b57be59eee792873dcd85ad1721ae2f27be45c1"
+    },
+    "blocks_1_5": {
+      "queries": 257,
+      "recovered": {
+        "B0": 0,
+        "D-fixed": 0,
+        "D-chain": 171,
+        "D-auto": 168,
+        "D-fixed-nc": 0,
+        "D-chain-nc": 29
+      },
+      "delivered": {
+        "B0": 249,
+        "D-fixed": 134,
+        "D-chain": 202,
+        "D-auto": 191,
+        "D-fixed-nc": 118,
+        "D-chain-nc": 154
+      },
+      "pairs": {
+        "D-auto_vs_D-chain": {
+          "wins": 22,
+          "losses": 25,
+          "ties": 210
+        },
+        "D-chain_vs_D-chain-nc": {
+          "wins": 143,
+          "losses": 1,
+          "ties": 113
+        },
+        "D-chain_vs_D-fixed": {
+          "wins": 171,
+          "losses": 0,
+          "ties": 86
+        },
+        "D-chain-nc_vs_D-fixed-nc": {
+          "wins": 29,
+          "losses": 0,
+          "ties": 228
+        },
+        "D-fixed_vs_D-fixed-nc": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 257
+        }
+      },
+      "repair": {
+        "D-auto": {
+          "eligible": 23,
+          "R1": 15,
+          "R2": 16,
+          "R4": 16,
+          "R5": 13,
+          "global": 0
+        },
+        "D-chain": {
+          "eligible": 31,
+          "R1": 18,
+          "R2": 25,
+          "R4": 23,
+          "R5": 24,
+          "global": 0
+        }
+      },
+      "prefix_errors": {
+        "interpretation_incomplete": 13,
+        "explicit_terminal_conflicts_with_benchmark_closed_loop": 31
+      },
+      "logical_calls": 8840
+    },
+    "blocks_1_6": {
+      "queries": 308,
+      "recovered": {
+        "B0": 0,
+        "D-fixed": 0,
+        "D-chain": 210,
+        "D-auto": 204,
+        "D-fixed-nc": 0,
+        "D-chain-nc": 34
+      },
+      "delivered": {
+        "B0": 297,
+        "D-fixed": 165,
+        "D-chain": 244,
+        "D-auto": 233,
+        "D-fixed-nc": 140,
+        "D-chain-nc": 185
+      },
+      "pairs": {
+        "D-auto_vs_D-chain": {
+          "wins": 23,
+          "losses": 29,
+          "ties": 256
+        },
+        "D-chain_vs_D-chain-nc": {
+          "wins": 177,
+          "losses": 1,
+          "ties": 130
+        },
+        "D-chain_vs_D-fixed": {
+          "wins": 210,
+          "losses": 0,
+          "ties": 98
+        },
+        "D-chain-nc_vs_D-fixed-nc": {
+          "wins": 34,
+          "losses": 0,
+          "ties": 274
+        },
+        "D-fixed_vs_D-fixed-nc": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 308
+        }
+      },
+      "repair": {
+        "D-auto": {
+          "eligible": 29,
+          "R1": 20,
+          "R2": 22,
+          "R4": 22,
+          "R5": 18,
+          "global": 1
+        },
+        "D-chain": {
+          "eligible": 34,
+          "R1": 21,
+          "R2": 28,
+          "R4": 26,
+          "R5": 27,
+          "global": 0
+        }
+      },
+      "prefix_errors": {
+        "interpretation_incomplete": 15,
+        "explicit_terminal_conflicts_with_benchmark_closed_loop": 37
+      },
+      "logical_calls": 10491
+    }
+  },
+  "aggregate_sha256": "900c2cf2a809b644b9e4bd50680452630a2fbd384ee4e3e8ff9755be1a927b60",
+  "aggregator": "scripts/glm_offline/block6_combined/aggregate_blocks_1_6.py",
+  "aggregator_sha256": "a3c604e766f8d72ce53217042f0d406e82633cf076b2dac04e4bf4bd7613a21c",
+  "remaining35": {
+    "manifest_sha256": "fa31f736063d3bc6c2b5d9631364735b7448e0caa1ee693d4832ea918ab8eb28",
+    "audit_and_metrics_sha256": "4054d4141da45d8cf1fb2d3d08c1b265f66344629999aa1e0188f139b2b86a16",
+    "raw_files": 18250,
+    "raw_inventory_sha256": "6db545bb002916d44447e40532f42738790dcda0e6aa2a87f2b6e8b97888993b",
+    "physical": {
+      "logical_dispatches": 1034,
+      "physical_attempts": 1034,
+      "retry_attempts": 0,
+      "successful_responses": 1034,
+      "failed_attempts": 0,
+      "attested_not_sent": 0,
+      "uncertain_failures": 0,
+      "attempts_without_terminal_artifact": 0,
+      "http_seconds_known_subtotal": 10575.318866969945,
+      "http_seconds_unknown_attempts": 0,
+      "scope": "physical HTTPS connection attempts; pre-send retries consume no extra generation wallet",
+      "output_reserved": 1677312,
+      "tokens": {
+        "input_tokens": {
+          "known": 1034,
+          "total": 6137515,
+          "known_subtotal": 6137515
+        },
+        "output_tokens": {
+          "known": 1034,
+          "total": 157402,
+          "known_subtotal": 157402
+        },
+        "reasoning_tokens": {
+          "known": 0,
+          "total": null,
+          "known_subtotal": 0
+        }
+      },
+      "finish_reasons": {
+        "stop": 1034
+      },
+      "visible_reasoning_responses": 886,
+      "max_http_seconds": 56.60129745899758,
+      "ledger_event_counts": {
+        "claimed": 1034,
+        "sending": 1034,
+        "completed": 1034
+      }
+    },
+    "coverage": {
+      "planned": 35,
+      "complete": 35,
+      "partial": 0,
+      "unstarted": 0,
+      "eligible_repair_states": 4,
+      "eligible_unique_queries": 3,
+      "usable_segments": 28,
+      "prefix_errors": {
+        "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 6,
+        "ineligible_single_destination:interpretation_incomplete": 1
+      }
+    },
+    "global_parser": {
+      "candidates": 19,
+      "valid": 7,
+      "decisions": {
+        "invalid": 12,
+        "accepted": 1,
+        "rejected": 6
+      },
+      "issues": {
+        "line 30: unsupported syntax": 12,
+        "line 31: unsupported syntax": 6,
+        "line 32: unsupported syntax": 6,
+        "line 33: unsupported syntax": 5,
+        "line 34: unsupported syntax": 5
+      }
+    },
+    "construction_failure_reasons_by_condition": {
+      "D-fixed": {
+        "bundle_day_partition": 4,
+        "ungrounded_entity": 3
+      },
+      "D-chain": {
+        "bundle_day_partition": 1
+      },
+      "D-auto": {
+        "ungrounded_entity": 1
+      },
+      "D-fixed-nc": {
+        "ungrounded_entity": 7,
+        "bundle_day_partition": 7
+      },
+      "D-chain-nc": {
+        "ungrounded_entity": 8
+      }
+    },
+    "identity_diagnostic": {
+      "B0": {
+        "fail_findings": 52,
+        "all_items_individually_grounded": 49
+      },
+      "D-auto": {
+        "fail_findings": 6,
+        "all_items_individually_grounded": 6
+      },
+      "D-chain": {
+        "fail_findings": 6,
+        "all_items_individually_grounded": 6
+      }
+    },
+    "exports": {
+      "D-fixed.jsonl": {
+        "sha256": "07c00ffc03db48926890c7b3ab52bf0a225be034b3fdefb56cdda7e778fbe52c",
+        "rows": 1000,
+        "delivered": 21
+      },
+      "D-chain.jsonl": {
+        "sha256": "432b597d4461942a387bfdf99dc72c3ce8e49f5dc060e6c02191861aa8b05e81",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-chain-R1.jsonl": {
+        "sha256": "5ba82867a0853c14c97e89959bd8a18b08a4f8ee44cd4ed68b7fee9627622ec5",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-chain-R4.jsonl": {
+        "sha256": "e81c07b8349f0b078d0d9faf1ba2ac130335af8db9bbbdb1eaae9be03f5ac801",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-chain-R5.jsonl": {
+        "sha256": "71129828ee99f9c626ec00444385af37c1d3db5fa3eb0fa79ec01ff5dbb3d86d",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-chain-global.jsonl": {
+        "sha256": "432b597d4461942a387bfdf99dc72c3ce8e49f5dc060e6c02191861aa8b05e81",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-chain-R2.jsonl": {
+        "sha256": "2e52036a9d70105c8b8634e8a19182d2f8256ff1fbce7ba3f67ccb62a60d0bbb",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-auto.jsonl": {
+        "sha256": "8ffebfe352625505fd84713d75b0011a06eeb893e0345c9aab9052c182d5e509",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-auto-R1.jsonl": {
+        "sha256": "4556c4328c54e8cf20be145d4466fbe24314e813a82610d165cf9049c1a32ece",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-auto-R4.jsonl": {
+        "sha256": "e0ec9580a53f670f14c12e69e7b085e0cb9b0f4945c8a53930cc383b8525fd47",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-auto-R5.jsonl": {
+        "sha256": "5cd5fdc73485635acdce6ff884305b8555b3ff28609a81a0d22226426d19d7ab",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-auto-global.jsonl": {
+        "sha256": "398f8f33695e08ec8415962e8d603a83c2a21c28f0d453ad3dc0850db3bb6e2c",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-auto-R2.jsonl": {
+        "sha256": "eaf6b0803e6257cca9ab3e1660821fbd849e88f1ae5081385aa7dd5097c3d2d0",
+        "rows": 1000,
+        "delivered": 27
+      },
+      "D-fixed-nc.jsonl": {
+        "sha256": "c8e2ae37abba0713045b95802e859cdf8f8f8cd4f334a97c8c7ef32028418876",
+        "rows": 1000,
+        "delivered": 14
+      },
+      "D-chain-nc.jsonl": {
+        "sha256": "258e955480fa82019116cb2693bd3de165c76127a8a7ccd96ec5e83dd0c5995e",
+        "rows": 1000,
+        "delivered": 20
+      },
+      "B0.jsonl": {
+        "sha256": "724c6f9c4f951ad017f47a64642986d7d00b1fdd3349889bb0c5ea7f0ceb23b8",
+        "rows": 1000,
+        "delivered": 33
+      }
+    },
+    "exports_validation": {
+      "files": 16,
+      "records": 16000,
+      "original_idx_and_query": true,
+      "fields_and_days_valid": true,
+      "missing_and_outside_block_empty": true,
+      "individual_hashes_match": true
+    }
+  },
+  "first16": {
+    "manifest_sha256": "160ccb471272719af177e872d1d8f7ea744d85fb0e1ca740c9ffd9e04b209860",
+    "raw_inventory_sha256": "23c904d3a71ddfbdc54e578c4aad9c539d431e949b317d11f66a5e84eddd2d87",
+    "note": "derived diagnostics and exports not generated for the stopped run; rows taken from saved episode summaries"
+  },
+  "global_recovered_state": {
+    "row": 398,
+    "condition": "D-auto",
+    "initial_fails": [
+      "transport:03",
+      "present_transport:3"
+    ],
+    "global_calls": 1
+  },
+  "scope": "descriptive post-test development; operational verifier only; no Official Evaluator, no new model calls or rescoring"
+}

@@ -1,0 +1,25 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.MINACCE
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Limite & Dove pesa & Come è trattato \\
+\midrule
+Una sola esecuzione per record; a temperatura 0 Qwen risponde in modo diverso a 68 coppie di richieste identiche su 822 & Tutti i confronti & Conteggi appaiati e $p$ esatti; nessuna stima della varianza fra ripetizioni \\
+Le 60 richieste della validation erano già state usate nella prima prova del progetto & Prove preregistrate su TravelPlanner & Nessuna scelta di sviluppo dei grafi le ha usate; sviluppo sul training set \\
+Metodo corretto dopo aver visto parte del test & TravelPlanner, 308 richieste & Le 308 sono descrittive; le prove preregistrate sono quelle sulla validation \\
+Solo viaggi di tre giorni; 692 richieste del test non eseguite & TravelPlanner & Metriche sulle 1.000 riportate a parte, con le non eseguite contate come fallite \\
+Prova sulla riparazione confusa da una regola persa; validation consumata & RQ3a & Riportata come preregistrata ma confusa; nessuna nuova prova sulla stessa validation \\
+Il verificatore legge male i piani scritti per intero: non accetta nessun piano valido dell'LLM da solo e respinge alcuni piani validi della riparazione globale & Selettiva contro globale su TravelPlanner & Si riporta anche il valutatore ufficiale: RG 1\% per il verificatore, 10\% ufficiale; i tentativi validi scartati non sono misurati \\
+Nella riparazione selettiva l'alloggio è scelto dal codice, senza chiamate & Selettiva contro globale su TravelPlanner & Dichiarato; il peso sul risultato non è misurato \\
+Riparazione globale con sei tentativi invece di dodici chiamate & Selettiva contro globale su TravelPlanner & Stesso totale di token di risposta; su Trip dodici e dodici \\
+Su Trip la globale accetta un tentativo solo se calano i controlli falliti o indeterminati, la selettiva anche se cala lo scarto & Selettiva contro globale su Trip & Il criterio favorisce la selettiva; vince comunque la globale \\
+Ragionamento diverso nei due modelli & Qwen contro GLM & Il confronto fra modelli include questa differenza \\
+150 record, descrizione del problema scritta a mano, pochi successi della selettiva & Trip & Ipotesi fissate prima del lancio; le conclusioni sulla selettiva restano descrittive \\
+Analisi fatte dopo aver visto i risultati & RQ3b, RQ4, RQ5 & Presentate come spiegazioni, non come conferme \\
+Test dei segni non corretti per molteplicità, fuori dai preregistrati & Ovunque & I valori di $p$ hanno solo valore descrittivo \\
+Criterio dalla descrizione costruito su due benchmark, dopo i risultati & RQ3b & Ipotesi da verificare su un terzo dominio \\
+Token di ragionamento di GLM non riportati dal servizio & Costi & Costi di GLM solo in chiamate e token restituiti \\
+\bottomrule
+\end{tabular}

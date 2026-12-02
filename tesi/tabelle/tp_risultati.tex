@@ -1,0 +1,28 @@
+% Generato da scripts/thesis_figures/tabelle_tesi.py: non modificare a mano.
+% Fonte: structure_full_20261127.metrics.json, tp.<modello>.exports
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Qwen} & \multicolumn{3}{c}{GLM} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Configurazione & Validi & \% & Chiamate & Validi & \% & Chiamate \\
+\midrule
+LLM da solo & 68 & 22 & 1,0 & 78 & 25 & 1,0 \\
+\multicolumn{7}{@{}l}{\emph{Solo costruzione}} \\
+GI senza contesto & 0 & 0 & 7,0 & 0 & 0 & 6,2 \\
+GI & 0 & 0 & 7,1 & 0 & 0 & 6,5 \\
+GC senza contesto & 2 & 1 & 7,0 & 34 & 11 & 6,3 \\
+GC & 196 & 64 & 7,1 & 209 & 68 & 6,7 \\
+GM & 193 & 63 & 8,6 & 203 & 66 & 7,8 \\
+\multicolumn{7}{@{}l}{\emph{Costruzione e riparazione}} \\
+GC + RS & 249 & 81 & 8,4 & 230 & 75 & 7,6 \\
+GC + RV & 248 & 81 & 8,9 & \textbf{237} & \textbf{77} & 7,5 \\
+GC + RB & 251 & 81 & 8,8 & 235 & 76 & 7,6 \\
+GC + RBC & \textbf{252} & \textbf{82} & 8,2 & 236 & 77 & 7,3 \\
+GC + RG & 203 & 66 & 8,5 & 211 & 69 & 7,4 \\
+GM + RS & 246 & 80 & 9,8 & 223 & 72 & 8,4 \\
+GM + RV & 246 & 80 & 10,3 & 225 & 73 & 8,6 \\
+GM + RB & 246 & 80 & 10,3 & 225 & 73 & 8,6 \\
+GM + RBC & 243 & 79 & 9,7 & 221 & 72 & 8,4 \\
+GM + RG & 199 & 65 & 9,9 & 205 & 67 & 8,4 \\
+\bottomrule
+\end{tabular}

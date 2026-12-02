@@ -1,0 +1,3629 @@
+{
+ "scope": "Qwen lab-qwen38, 308 three-day TravelPlanner test queries, seed 42, three disjoint blocks",
+ "score_type": "operational verifier; not official benchmark scores; Official Evaluator not used",
+ "population": {
+  "planned": 308,
+  "completed": 308,
+  "distinct_indices": 308
+ },
+ "blocks": {
+  "block1": {
+   "manifest_sha256": "6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db",
+   "manifest_path": "protocols/qwen308_v3_seed42/block_1_103.json",
+   "transport": "original v3 (120/480/600 s, at most 2 attempts)",
+   "transport_policy": {
+    "attempt_seconds": 600,
+    "connect_seconds": 120,
+    "max_attempts": 2,
+    "read_seconds": 480,
+    "retry_delay_seconds": 5,
+    "retry_only": "connect failure with http_request_attempted=false and no HTTP status",
+    "uncertain": "preserve and stop; never automatically repeat a possibly sent POST",
+    "version": "campaign-transport-v3"
+   },
+   "planned": 103,
+   "completed": 103,
+   "position_offset": 0,
+   "outcomes": {
+    "D-fixed": {
+     "n": 103,
+     "delivered": 91,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 91,
+      "none": 12
+     }
+    },
+    "D-chain": {
+     "n": 103,
+     "delivered": 91,
+     "recovered": 69,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "RECOVERED": 69,
+      "FAIL": 22,
+      "none": 12
+     },
+     "repair_eligible": 22,
+     "arms": {
+      "R1": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 17,
+       "end_to_end_recovered": 86,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 5.2272727272727275,
+         "median": 3.0,
+         "p90": 9.9
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 9681.454545454546,
+         "median": 6144.0,
+         "p90": 16384.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 45492.72727272727,
+         "median": 34715.5,
+         "p90": 79234.2
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 800.3636363636364,
+         "median": 519.0,
+         "p90": 1408.0
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 30.741291443318747,
+         "median": 18.859563624992006,
+         "p90": 63.87848907489315
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 30.952037390180934,
+         "median": 18.99590693799837,
+         "p90": 64.20921686600123
+        }
+       }
+      },
+      "R4": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 18,
+       "end_to_end_recovered": 87,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 7.181818181818182,
+         "median": 5.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 11729.454545454546,
+         "median": 8192.0,
+         "p90": 19456.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 59219.818181818184,
+         "median": 46137.5,
+         "p90": 92780.1
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 1024.2727272727273,
+         "median": 729.0,
+         "p90": 1701.7
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 36.73225372186277,
+         "median": 29.811806728495867,
+         "p90": 61.06136007538807
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 37.020441519134856,
+         "median": 29.989397541998187,
+         "p90": 61.457287096205256
+        }
+       }
+      },
+      "R5": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 18,
+       "end_to_end_recovered": 87,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 4.954545454545454,
+         "median": 3.0,
+         "p90": 10.9
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 9681.454545454546,
+         "median": 6144.0,
+         "p90": 19353.6
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 42788.09090909091,
+         "median": 29388.0,
+         "p90": 82778.9
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 770.9545454545455,
+         "median": 499.0,
+         "p90": 1536.0
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 31.127408070182355,
+         "median": 20.25922685349724,
+         "p90": 62.312237382905735
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 31.36067035227329,
+         "median": 20.424869791499077,
+         "p90": 62.76661773720334
+        }
+       }
+      },
+      "global": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 0,
+       "end_to_end_recovered": 69,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 6,
+         "median": 6.0,
+         "p90": 6.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 24576,
+         "median": 24576.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 30056.81818181818,
+         "median": 29391.5,
+         "p90": 36035.4
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 5095.590909090909,
+         "median": 1832.5,
+         "p90": 13031.5
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 84.09764734640802,
+         "median": 33.1823733339952,
+         "p90": 209.79850052570183
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        }
+       }
+      },
+      "R2": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 18,
+       "end_to_end_recovered": 87,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 7.181818181818182,
+         "median": 5.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 11729.454545454546,
+         "median": 8192.0,
+         "p90": 19456.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 59220.90909090909,
+         "median": 46137.5,
+         "p90": 92772.6
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 1025.2727272727273,
+         "median": 729.0,
+         "p90": 1702.6
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 46.89229093181877,
+         "median": 39.07677335450171,
+         "p90": 78.70568475868495
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 47.18673293749932,
+         "median": 39.2893009169984,
+         "p90": 79.26631586309668
+        }
+       }
+      }
+     }
+    },
+    "D-auto": {
+     "n": 103,
+     "delivered": 89,
+     "recovered": 70,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "RECOVERED": 70,
+      "FAIL": 19,
+      "none": 14
+     },
+     "repair_eligible": 19,
+     "arms": {
+      "R1": {
+       "observed": 19,
+       "complete": 19,
+       "recovered": 13,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 19,
+         "known": 19,
+         "mean": 5,
+         "median": 4.0,
+         "p90": 10.0
+        },
+        "output_reserved": {
+         "n": 19,
+         "known": 19,
+         "mean": 9377.684210526315,
+         "median": 8192.0,
+         "p90": 16793.6
+        },
+        "input_tokens": {
+         "n": 19,
+         "known": 18,
+         "mean": 48953.055555555555,
+         "median": 40791.5,
+         "p90": 85017.7
+        },
+        "output_tokens": {
+         "n": 19,
+         "known": 18,
+         "mean": 817.6111111111111,
+         "median": 676.5,
+         "p90": 1407.0
+        },
+        "reasoning_tokens": {
+         "n": 19,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 32.97491786405532,
+         "median": 29.121543290999398,
+         "p90": 62.02734036760812
+        },
+        "engine_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 33.1812497456851,
+         "median": 29.314437584002007,
+         "p90": 62.429787590997876
+        }
+       }
+      },
+      "R4": {
+       "observed": 19,
+       "complete": 19,
+       "recovered": 13,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 19,
+         "known": 19,
+         "mean": 7.947368421052632,
+         "median": 6.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 19,
+         "known": 19,
+         "mean": 11722.105263157895,
+         "median": 8704.0,
+         "p90": 17408.0
+        },
+        "input_tokens": {
+         "n": 19,
+         "known": 19,
+         "mean": 66784.26315789473,
+         "median": 50520.0,
+         "p90": 108346.4
+        },
+        "output_tokens": {
+         "n": 19,
+         "known": 19,
+         "mean": 1062.578947368421,
+         "median": 803.0,
+         "p90": 1586.6
+        },
+        "reasoning_tokens": {
+         "n": 19,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 42.70173141268165,
+         "median": 37.06072308401053,
+         "p90": 73.55465709339623
+        },
+        "engine_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 43.01664494510528,
+         "median": 37.31007691699779,
+         "p90": 74.00544121659769
+        }
+       }
+      },
+      "R5": {
+       "observed": 19,
+       "complete": 19,
+       "recovered": 13,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 19,
+         "known": 19,
+         "mean": 5,
+         "median": 3.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 19,
+         "known": 19,
+         "mean": 9485.473684210527,
+         "median": 5120.0,
+         "p90": 21708.8
+        },
+        "input_tokens": {
+         "n": 19,
+         "known": 18,
+         "mean": 51466.166666666664,
+         "median": 26798.0,
+         "p90": 123349.1
+        },
+        "output_tokens": {
+         "n": 19,
+         "known": 18,
+         "mean": 825.8333333333334,
+         "median": 450.5,
+         "p90": 1803.5
+        },
+        "reasoning_tokens": {
+         "n": 19,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 33.948136833894466,
+         "median": 16.999251667009958,
+         "p90": 81.36733407719294
+        },
+        "engine_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 34.21472430473755,
+         "median": 17.125434041001427,
+         "p90": 81.94632973340049
+        }
+       }
+      },
+      "global": {
+       "observed": 19,
+       "complete": 19,
+       "recovered": 0,
+       "end_to_end_recovered": 70,
+       "repair_cost": {
+        "calls": {
+         "n": 19,
+         "known": 19,
+         "mean": 6,
+         "median": 6.0,
+         "p90": 6.0
+        },
+        "output_reserved": {
+         "n": 19,
+         "known": 19,
+         "mean": 24576,
+         "median": 24576.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 19,
+         "known": 19,
+         "mean": 29914.157894736843,
+         "median": 29013.0,
+         "p90": 35372.6
+        },
+        "output_tokens": {
+         "n": 19,
+         "known": 19,
+         "mean": 4694.210526315789,
+         "median": 1733.0,
+         "p90": 11426.0
+        },
+        "reasoning_tokens": {
+         "n": 19,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 77.0212846995792,
+         "median": 31.655171207989042,
+         "p90": 180.00157748419733
+        },
+        "engine_seconds": {
+         "n": 19,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        }
+       }
+      },
+      "R2": {
+       "observed": 19,
+       "complete": 19,
+       "recovered": 14,
+       "end_to_end_recovered": 84,
+       "repair_cost": {
+        "calls": {
+         "n": 19,
+         "known": 19,
+         "mean": 7.631578947368421,
+         "median": 6.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 19,
+         "known": 19,
+         "mean": 11344.842105263158,
+         "median": 8704.0,
+         "p90": 17715.2
+        },
+        "input_tokens": {
+         "n": 19,
+         "known": 19,
+         "mean": 64408.89473684211,
+         "median": 49385.0,
+         "p90": 111310.6
+        },
+        "output_tokens": {
+         "n": 19,
+         "known": 19,
+         "mean": 1026.6842105263158,
+         "median": 803.0,
+         "p90": 1600.4
+        },
+        "reasoning_tokens": {
+         "n": 19,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 50.144905688735506,
+         "median": 45.76377066600253,
+         "p90": 74.75617829059338
+        },
+        "engine_seconds": {
+         "n": 19,
+         "known": 19,
+         "mean": 50.45021363610527,
+         "median": 45.99755366700265,
+         "p90": 75.33652524180361
+        }
+       }
+      }
+     }
+    },
+    "D-fixed-nc": {
+     "n": 103,
+     "delivered": 77,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 77,
+      "none": 26
+     }
+    },
+    "D-chain-nc": {
+     "n": 103,
+     "delivered": 77,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 77,
+      "none": 26
+     }
+    },
+    "B0": {
+     "n": 103,
+     "delivered": 101,
+     "recovered": 0,
+     "delivered_unassessed": 9,
+     "outcomes": {
+      "FAIL": 92,
+      "none": 11
+     }
+    }
+   },
+   "primary_D_auto_R5_vs_global": {
+    "n": 19,
+    "wins": 13,
+    "losses": 0,
+    "ties": 6,
+    "difference": 0.6842105263157895,
+    "exact_two_sided_p": 0.000244140625,
+    "bootstrap_95": [
+     0.47368421052631576,
+     0.8947368421052632
+    ],
+    "bonferroni_wilson_95": [
+     0.22054037116225372,
+     0.8617158382319006
+    ]
+   },
+   "physical": {
+    "logical_dispatches": 4425,
+    "physical_attempts": 4425,
+    "ledger_final_states": {
+     "completed": 4425
+    },
+    "successful_responses": 4425,
+    "failed_attempts": 0,
+    "retries": 0,
+    "uncertain": 0,
+    "finish_reason": {
+     "stop": 4411,
+     "length": 14
+    },
+    "http_seconds": 29135.243489947014,
+    "logical_output_reserved": 7748608,
+    "reported_usage": {
+     "input_tokens": {
+      "known_sum": 30830412,
+      "missing": 0
+     },
+     "output_tokens": {
+      "known_sum": 849760,
+      "missing": 0
+     },
+     "reasoning_tokens": {
+      "known_sum": 0,
+      "missing": 4425
+     }
+    }
+   }
+  },
+  "block2": {
+   "manifest_sha256": "7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b",
+   "manifest_path": "protocols/qwen_block2_resilient_v1/block_2_103.json",
+   "transport": "extended resilient (240/900/1200 s, at most 6 attempts); descriptive rerun",
+   "transport_policy": {
+    "attempt_seconds": 1200,
+    "connect_seconds": 240,
+    "max_attempts": 6,
+    "read_seconds": 900,
+    "retry_delay_seconds": 30,
+    "retry_only": "connect failure with http_request_attempted=false and no HTTP status",
+    "uncertain": "preserve and stop; never repeat a possibly sent POST",
+    "version": "qwen-block2-resilient-transport-v1"
+   },
+   "planned": 103,
+   "completed": 103,
+   "position_offset": 103,
+   "outcomes": {
+    "D-fixed": {
+     "n": 103,
+     "delivered": 91,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 91,
+      "none": 12
+     }
+    },
+    "D-chain": {
+     "n": 103,
+     "delivered": 91,
+     "recovered": 62,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "RECOVERED": 62,
+      "FAIL": 29,
+      "none": 12
+     },
+     "repair_eligible": 29,
+     "arms": {
+      "R1": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 19,
+       "end_to_end_recovered": 81,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 6.448275862068965,
+         "median": 8.0,
+         "p90": 10.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 11581.793103448275,
+         "median": 14336.0,
+         "p90": 16793.6
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 56461.06896551724,
+         "median": 64516.0,
+         "p90": 89370.0
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 966.7241379310345,
+         "median": 1176.0,
+         "p90": 1425.6
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 38.39317168831107,
+         "median": 40.78255183302099,
+         "p90": 64.89826441680052
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 38.64300959203413,
+         "median": 41.079538999998476,
+         "p90": 65.26707092500291
+        }
+       }
+      },
+      "R4": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 20,
+       "end_to_end_recovered": 82,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 8.379310344827585,
+         "median": 10.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 13735.724137931034,
+         "median": 16384.0,
+         "p90": 19456.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 70673.8275862069,
+         "median": 77346.0,
+         "p90": 105256.6
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 1195.2068965517242,
+         "median": 1408.0,
+         "p90": 1724.2
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 47.6108962599294,
+         "median": 56.067144791995815,
+         "p90": 73.42564064099425
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 47.947729528896346,
+         "median": 56.45469408400095,
+         "p90": 73.90273438340009
+        }
+       }
+      },
+      "R5": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 21,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 5.793103448275862,
+         "median": 4.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 11581.793103448275,
+         "median": 8192.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 51707.724137931036,
+         "median": 37240.0,
+         "p90": 105365.8
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 905.5172413793103,
+         "median": 640.0,
+         "p90": 1854.8
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 38.06898516806679,
+         "median": 24.07788620899737,
+         "p90": 77.08210898259276
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 38.35986695530953,
+         "median": 24.283900374997756,
+         "p90": 77.62896479119954
+        }
+       }
+      },
+      "global": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 0,
+       "end_to_end_recovered": 62,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 6,
+         "median": 6.0,
+         "p90": 6.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 24576,
+         "median": 24576.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 30161.068965517243,
+         "median": 29493.0,
+         "p90": 35252.4
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 4688.586206896552,
+         "median": 1824.0,
+         "p90": 9665.2
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 78.06997839762002,
+         "median": 38.15323866700419,
+         "p90": 156.40707636660153
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        }
+       }
+      },
+      "R2": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 18,
+       "end_to_end_recovered": 80,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 8.620689655172415,
+         "median": 10.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 14159.448275862069,
+         "median": 16384.0,
+         "p90": 19660.8
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 72822.03448275862,
+         "median": 83929.0,
+         "p90": 108302.2
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 1229.0689655172414,
+         "median": 1413.0,
+         "p90": 1732.8
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 53.86603302286174,
+         "median": 53.96268429099291,
+         "p90": 86.27311328379729
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 54.22183559203417,
+         "median": 54.38694358400244,
+         "p90": 86.78231705060098
+        }
+       }
+      }
+     }
+    },
+    "D-auto": {
+     "n": 103,
+     "delivered": 90,
+     "recovered": 61,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "RECOVERED": 61,
+      "FAIL": 29,
+      "none": 13
+     },
+     "repair_eligible": 29,
+     "arms": {
+      "R1": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 22,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 5.137931034482759,
+         "median": 5.0,
+         "p90": 10.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 8968.827586206897,
+         "median": 8192.0,
+         "p90": 16384.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 28,
+         "mean": 47081.142857142855,
+         "median": 40620.5,
+         "p90": 86641.5
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 28,
+         "mean": 797.2142857142857,
+         "median": 696.5,
+         "p90": 1403.2
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 33.49920847403531,
+         "median": 27.771142041998246,
+         "p90": 60.074287508204726
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 33.69919762500028,
+         "median": 27.898971667000296,
+         "p90": 60.46838950000529
+        }
+       }
+      },
+      "R4": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 22,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 7.724137931034483,
+         "median": 6.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 11334.620689655172,
+         "median": 8704.0,
+         "p90": 17408.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 63255.206896551725,
+         "median": 48299.0,
+         "p90": 101547.8
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 1037.8620689655172,
+         "median": 782.0,
+         "p90": 1572.2
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 43.84066651024189,
+         "median": 33.72079524999572,
+         "p90": 75.38962870900141
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 44.14886047269013,
+         "median": 33.97131904200069,
+         "p90": 75.89027077439532
+        }
+       }
+      },
+      "R5": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 20,
+       "end_to_end_recovered": 81,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 5.137931034482759,
+         "median": 3.0,
+         "p90": 11.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 9992.827586206897,
+         "median": 6144.0,
+         "p90": 20684.8
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 28,
+         "mean": 49902.46428571428,
+         "median": 28364.5,
+         "p90": 102545.2
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 28,
+         "mean": 869.7142857142857,
+         "median": 505.0,
+         "p90": 1898.4
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 34.52353659951775,
+         "median": 20.74084362499707,
+         "p90": 75.18620259119488
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 34.801374012965205,
+         "median": 20.931887999999162,
+         "p90": 75.75852033360134
+        }
+       }
+      },
+      "global": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 0,
+       "end_to_end_recovered": 61,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 6,
+         "median": 6.0,
+         "p90": 6.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 24576,
+         "median": 24576.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 30116.344827586207,
+         "median": 29283.0,
+         "p90": 35302.2
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 4602.137931034483,
+         "median": 1883.0,
+         "p90": 10302.8
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 76.08407321699896,
+         "median": 37.94436524799676,
+         "p90": 162.19315255039982
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        }
+       }
+      },
+      "R2": {
+       "observed": 29,
+       "complete": 29,
+       "recovered": 22,
+       "end_to_end_recovered": 83,
+       "repair_cost": {
+        "calls": {
+         "n": 29,
+         "known": 29,
+         "mean": 7.862068965517241,
+         "median": 6.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 29,
+         "known": 29,
+         "mean": 11528.827586206897,
+         "median": 8704.0,
+         "p90": 17408.0
+        },
+        "input_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 64352.75862068965,
+         "median": 50126.0,
+         "p90": 101639.8
+        },
+        "output_tokens": {
+         "n": 29,
+         "known": 29,
+         "mean": 1054.5172413793102,
+         "median": 785.0,
+         "p90": 1572.0
+        },
+        "reasoning_tokens": {
+         "n": 29,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 47.15708805875624,
+         "median": 44.46415645700472,
+         "p90": 74.11882893438742
+        },
+        "engine_seconds": {
+         "n": 29,
+         "known": 29,
+         "mean": 47.470761660931174,
+         "median": 44.69571541700134,
+         "p90": 74.61441662500329
+        }
+       }
+      }
+     }
+    },
+    "D-fixed-nc": {
+     "n": 103,
+     "delivered": 74,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 74,
+      "none": 29
+     }
+    },
+    "D-chain-nc": {
+     "n": 103,
+     "delivered": 78,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 78,
+      "none": 25
+     }
+    },
+    "B0": {
+     "n": 103,
+     "delivered": 103,
+     "recovered": 0,
+     "delivered_unassessed": 12,
+     "outcomes": {
+      "FAIL": 91,
+      "none": 12
+     }
+    }
+   },
+   "primary_D_auto_R5_vs_global": {
+    "n": 29,
+    "wins": 20,
+    "losses": 0,
+    "ties": 9,
+    "difference": 0.6896551724137931,
+    "exact_two_sided_p": 1.9073486328125e-06,
+    "bootstrap_95": [
+     0.5172413793103449,
+     0.8620689655172413
+    ],
+    "bonferroni_wilson_95": [
+     0.3340281803060427,
+     0.8416164765031251
+    ]
+   },
+   "physical": {
+    "logical_dispatches": 5093,
+    "physical_attempts": 5093,
+    "ledger_final_states": {
+     "completed": 5093
+    },
+    "successful_responses": 5093,
+    "failed_attempts": 0,
+    "retries": 0,
+    "uncertain": 0,
+    "finish_reason": {
+     "stop": 5086,
+     "length": 7
+    },
+    "http_seconds": 33757.64829152587,
+    "logical_output_reserved": 9119232,
+    "reported_usage": {
+     "input_tokens": {
+      "known_sum": 36001431,
+      "missing": 0
+     },
+     "output_tokens": {
+      "known_sum": 999236,
+      "missing": 0
+     },
+     "reasoning_tokens": {
+      "known_sum": 0,
+      "missing": 5093
+     }
+    }
+   }
+  },
+  "block3": {
+   "manifest_sha256": "d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e",
+   "manifest_path": "protocols/qwen_block3_resilient_v1/block_3_102.json",
+   "transport": "extended resilient (240/900/1200 s, at most 6 attempts); first run of block 3",
+   "transport_policy": {
+    "attempt_seconds": 1200,
+    "connect_seconds": 240,
+    "max_attempts": 6,
+    "read_seconds": 900,
+    "retry_delay_seconds": 30,
+    "retry_only": "connect failure with http_request_attempted=false and no HTTP status",
+    "uncertain": "preserve and stop; never repeat a possibly sent POST",
+    "version": "qwen-block2-resilient-transport-v1"
+   },
+   "planned": 102,
+   "completed": 102,
+   "position_offset": 206,
+   "outcomes": {
+    "D-fixed": {
+     "n": 102,
+     "delivered": 85,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 85,
+      "none": 17
+     }
+    },
+    "D-chain": {
+     "n": 102,
+     "delivered": 85,
+     "recovered": 65,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "RECOVERED": 65,
+      "none": 17,
+      "FAIL": 20
+     },
+     "repair_eligible": 20,
+     "arms": {
+      "R1": {
+       "observed": 20,
+       "complete": 20,
+       "recovered": 17,
+       "end_to_end_recovered": 82,
+       "repair_cost": {
+        "calls": {
+         "n": 20,
+         "known": 20,
+         "mean": 5.45,
+         "median": 5.0,
+         "p90": 10.0
+        },
+        "output_reserved": {
+         "n": 20,
+         "known": 20,
+         "mean": 9420.8,
+         "median": 8192.0,
+         "p90": 16384.0
+        },
+        "input_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 45718.2,
+         "median": 39057.0,
+         "p90": 81333.9
+        },
+        "output_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 800,
+         "median": 698.0,
+         "p90": 1425.1
+        },
+        "reasoning_tokens": {
+         "n": 20,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 30.951738679304253,
+         "median": 16.50442845901125,
+         "p90": 59.561376549804116
+        },
+        "engine_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 31.158381060399552,
+         "median": 16.627857020997908,
+         "p90": 59.93735164550162
+        }
+       }
+      },
+      "R4": {
+       "observed": 20,
+       "complete": 20,
+       "recovered": 17,
+       "end_to_end_recovered": 82,
+       "repair_cost": {
+        "calls": {
+         "n": 20,
+         "known": 20,
+         "mean": 6.55,
+         "median": 5.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 20,
+         "known": 20,
+         "mean": 10854.4,
+         "median": 8192.0,
+         "p90": 19558.4
+        },
+        "input_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 53638.85,
+         "median": 40270.5,
+         "p90": 93362.9
+        },
+        "output_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 940,
+         "median": 724.5,
+         "p90": 1707.2
+        },
+        "reasoning_tokens": {
+         "n": 20,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 33.012348123044646,
+         "median": 21.55854289648414,
+         "p90": 67.21061735840631
+        },
+        "engine_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 33.2722357873994,
+         "median": 21.748477291497693,
+         "p90": 67.71700472470403
+        }
+       }
+      },
+      "R5": {
+       "observed": 20,
+       "complete": 20,
+       "recovered": 17,
+       "end_to_end_recovered": 82,
+       "repair_cost": {
+        "calls": {
+         "n": 20,
+         "known": 20,
+         "mean": 3.7,
+         "median": 3.0,
+         "p90": 10.1
+        },
+        "output_reserved": {
+         "n": 20,
+         "known": 20,
+         "mean": 7372.8,
+         "median": 6144.0,
+         "p90": 19660.8
+        },
+        "input_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 31868.2,
+         "median": 22519.5,
+         "p90": 83884.2
+        },
+        "output_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 577.95,
+         "median": 481.0,
+         "p90": 1457.7
+        },
+        "reasoning_tokens": {
+         "n": 20,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 24.469614264702976,
+         "median": 16.27529960398533,
+         "p90": 63.17413505870063
+        },
+        "engine_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 24.645269970748632,
+         "median": 16.370652083503956,
+         "p90": 63.62827115059044
+        }
+       }
+      },
+      "global": {
+       "observed": 20,
+       "complete": 20,
+       "recovered": 1,
+       "end_to_end_recovered": 66,
+       "repair_cost": {
+        "calls": {
+         "n": 20,
+         "known": 20,
+         "mean": 5.8,
+         "median": 6.0,
+         "p90": 6.0
+        },
+        "output_reserved": {
+         "n": 20,
+         "known": 20,
+         "mean": 23756.8,
+         "median": 24576.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 28382.75,
+         "median": 27880.5,
+         "p90": 33215.7
+        },
+        "output_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 5512.3,
+         "median": 2126.5,
+         "p90": 11695.1
+        },
+        "reasoning_tokens": {
+         "n": 20,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 91.00156720239757,
+         "median": 38.297546812478686,
+         "p90": 190.69199628761126
+        },
+        "engine_seconds": {
+         "n": 20,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        }
+       }
+      },
+      "R2": {
+       "observed": 20,
+       "complete": 20,
+       "recovered": 16,
+       "end_to_end_recovered": 81,
+       "repair_cost": {
+        "calls": {
+         "n": 20,
+         "known": 20,
+         "mean": 6.65,
+         "median": 5.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 20,
+         "known": 20,
+         "mean": 10905.6,
+         "median": 8192.0,
+         "p90": 19456.0
+        },
+        "input_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 54297.5,
+         "median": 40323.5,
+         "p90": 98779.9
+        },
+        "output_tokens": {
+         "n": 20,
+         "known": 20,
+         "mean": 948.85,
+         "median": 727.0,
+         "p90": 1703.6
+        },
+        "reasoning_tokens": {
+         "n": 20,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 40.63636586875437,
+         "median": 36.893401354027446,
+         "p90": 69.22388390800188
+        },
+        "engine_seconds": {
+         "n": 20,
+         "known": 20,
+         "mean": 40.90001487919799,
+         "median": 37.0775339374959,
+         "p90": 69.76925505000108
+        }
+       }
+      }
+     }
+    },
+    "D-auto": {
+     "n": 102,
+     "delivered": 84,
+     "recovered": 62,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "RECOVERED": 62,
+      "none": 18,
+      "FAIL": 22
+     },
+     "repair_eligible": 22,
+     "arms": {
+      "R1": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 18,
+       "end_to_end_recovered": 80,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 5.7727272727272725,
+         "median": 5.0,
+         "p90": 10.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 9960.727272727272,
+         "median": 8192.0,
+         "p90": 16384.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 51177.045454545456,
+         "median": 40712.0,
+         "p90": 89936.5
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 865,
+         "median": 705.0,
+         "p90": 1451.8
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 38.225774098271025,
+         "median": 34.37103049900179,
+         "p90": 70.87554921315459
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 38.44345504922835,
+         "median": 34.55788066649984,
+         "p90": 71.20688731669506
+        }
+       }
+      },
+      "R4": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 18,
+       "end_to_end_recovered": 80,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 7.636363636363637,
+         "median": 6.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 11101.09090909091,
+         "median": 8704.0,
+         "p90": 17408.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 61760.5,
+         "median": 49761.5,
+         "p90": 94600.1
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 1019.0909090909091,
+         "median": 809.5,
+         "p90": 1579.6
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 43.17365571777389,
+         "median": 37.55485808450612,
+         "p90": 74.6237052542725
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 43.468093066269915,
+         "median": 37.79532604150154,
+         "p90": 75.11333191279991
+        }
+       }
+      },
+      "R5": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 17,
+       "end_to_end_recovered": 79,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 4.2727272727272725,
+         "median": 3.0,
+         "p90": 11.9
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 8192,
+         "median": 6144.0,
+         "p90": 21401.6
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 38330.5,
+         "median": 23859.0,
+         "p90": 101699.5
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 668.9090909090909,
+         "median": 468.0,
+         "p90": 1697.8
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 28.094529838817174,
+         "median": 16.38251418800064,
+         "p90": 72.20707379712549
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 28.318214456454868,
+         "median": 16.508740104000026,
+         "p90": 72.92747232530674
+        }
+       }
+      },
+      "global": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 0,
+       "end_to_end_recovered": 62,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 6,
+         "median": 6.0,
+         "p90": 6.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 24576,
+         "median": 24576.0,
+         "p90": 24576.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 29643.954545454544,
+         "median": 28957.5,
+         "p90": 32957.1
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 5872.681818181818,
+         "median": 5020.0,
+         "p90": 13092.3
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 96.36833353977272,
+         "median": 84.1638485834992,
+         "p90": 210.47120657548948
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        }
+       }
+      },
+      "R2": {
+       "observed": 22,
+       "complete": 22,
+       "recovered": 17,
+       "end_to_end_recovered": 79,
+       "repair_cost": {
+        "calls": {
+         "n": 22,
+         "known": 22,
+         "mean": 7.454545454545454,
+         "median": 6.0,
+         "p90": 12.0
+        },
+        "output_reserved": {
+         "n": 22,
+         "known": 22,
+         "mean": 10845.09090909091,
+         "median": 8704.0,
+         "p90": 17408.0
+        },
+        "input_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 60622.63636363636,
+         "median": 47309.0,
+         "p90": 102989.5
+        },
+        "output_tokens": {
+         "n": 22,
+         "known": 22,
+         "mean": 1004,
+         "median": 804.5,
+         "p90": 1605.4
+        },
+        "reasoning_tokens": {
+         "n": 22,
+         "known": 0,
+         "mean": null,
+         "median": null,
+         "p90": null
+        },
+        "http_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 46.33906560799964,
+         "median": 44.21025789599662,
+         "p90": 77.86668265611078
+        },
+        "engine_seconds": {
+         "n": 22,
+         "known": 22,
+         "mean": 46.63021516854364,
+         "median": 44.445290749492415,
+         "p90": 78.31324843369512
+        }
+       }
+      }
+     }
+    },
+    "D-fixed-nc": {
+     "n": 102,
+     "delivered": 69,
+     "recovered": 0,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 69,
+      "none": 33
+     }
+    },
+    "D-chain-nc": {
+     "n": 102,
+     "delivered": 72,
+     "recovered": 2,
+     "delivered_unassessed": 0,
+     "outcomes": {
+      "FAIL": 70,
+      "none": 30,
+      "RECOVERED": 2
+     }
+    },
+    "B0": {
+     "n": 102,
+     "delivered": 101,
+     "recovered": 0,
+     "delivered_unassessed": 15,
+     "outcomes": {
+      "FAIL": 86,
+      "none": 16
+     }
+    }
+   },
+   "primary_D_auto_R5_vs_global": {
+    "n": 22,
+    "wins": 17,
+    "losses": 0,
+    "ties": 5,
+    "difference": 0.7727272727272727,
+    "exact_two_sided_p": 1.52587890625e-05,
+    "bootstrap_95": [
+     0.5909090909090909,
+     0.9090909090909091
+    ],
+    "bonferroni_wilson_95": [
+     0.34845231448027264,
+     0.9096938960362488
+    ]
+   },
+   "physical": {
+    "logical_dispatches": 4241,
+    "physical_attempts": 4241,
+    "ledger_final_states": {
+     "completed": 4241
+    },
+    "successful_responses": 4241,
+    "failed_attempts": 0,
+    "retries": 0,
+    "uncertain": 0,
+    "finish_reason": {
+     "stop": 4219,
+     "length": 22
+    },
+    "http_seconds": 28005.789928495025,
+    "logical_output_reserved": 7438848,
+    "reported_usage": {
+     "input_tokens": {
+      "known_sum": 28491638,
+      "missing": 0
+     },
+     "output_tokens": {
+      "known_sum": 856474,
+      "missing": 0
+     },
+     "reasoning_tokens": {
+      "known_sum": 0,
+      "missing": 4241
+     }
+    }
+   }
+  }
+ },
+ "pooled": {
+  "D-fixed": {
+   "n": 308,
+   "delivered": 267,
+   "recovered": 0,
+   "delivered_unassessed": 0,
+   "outcomes": {
+    "FAIL": 267,
+    "none": 41
+   }
+  },
+  "D-chain": {
+   "n": 308,
+   "delivered": 267,
+   "recovered": 196,
+   "delivered_unassessed": 0,
+   "outcomes": {
+    "RECOVERED": 196,
+    "FAIL": 71,
+    "none": 41
+   },
+   "repair_eligible": 71,
+   "arms": {
+    "R1": {
+     "observed": 71,
+     "complete": 71,
+     "recovered": 53,
+     "end_to_end_recovered": 249,
+     "repair_cost": {
+      "calls": {
+       "n": 71,
+       "known": 71,
+       "mean": 5.788732394366197,
+       "median": 5.0,
+       "p90": 10.0
+      },
+      "output_reserved": {
+       "n": 71,
+       "known": 71,
+       "mean": 10384.225352112677,
+       "median": 8192.0,
+       "p90": 16384.0
+      },
+      "input_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 50036.2676056338,
+       "median": 39354.0,
+       "p90": 87894.0
+      },
+      "output_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 868.2112676056338,
+       "median": 701.0,
+       "p90": 1425.0
+      },
+      "reasoning_tokens": {
+       "n": 71,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 33.92598822957913,
+       "median": 25.001723999994283,
+       "p90": 64.7027098749968
+      },
+      "engine_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 34.15154537973185,
+       "median": 25.12865716699889,
+       "p90": 65.08272162500361
+      }
+     }
+    },
+    "R4": {
+     "observed": 71,
+     "complete": 71,
+     "recovered": 55,
+     "end_to_end_recovered": 251,
+     "repair_cost": {
+      "calls": {
+       "n": 71,
+       "known": 71,
+       "mean": 7.492957746478873,
+       "median": 5.0,
+       "p90": 12.0
+      },
+      "output_reserved": {
+       "n": 71,
+       "known": 71,
+       "mean": 12302.422535211268,
+       "median": 8192.0,
+       "p90": 19456.0
+      },
+      "input_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 62326.112676056335,
+       "median": 44469.0,
+       "p90": 103126.0
+      },
+      "output_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 1070.3521126760563,
+       "median": 733.0,
+       "p90": 1705.0
+      },
+      "reasoning_tokens": {
+       "n": 71,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 40.12778219549051,
+       "median": 35.1649411249964,
+       "p90": 70.96062921098928
+      },
+      "engine_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 40.427867401506326,
+       "median": 35.343315792000794,
+       "p90": 71.4364343749985
+      }
+     }
+    },
+    "R5": {
+     "observed": 71,
+     "complete": 71,
+     "recovered": 56,
+     "end_to_end_recovered": 252,
+     "repair_cost": {
+      "calls": {
+       "n": 71,
+       "known": 71,
+       "mean": 4.943661971830986,
+       "median": 3.0,
+       "p90": 11.0
+      },
+      "output_reserved": {
+       "n": 71,
+       "known": 71,
+       "mean": 9807.323943661971,
+       "median": 6144.0,
+       "p90": 22528.0
+      },
+      "input_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 43355.295774647886,
+       "median": 27609.0,
+       "p90": 96761.0
+      },
+      "output_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 771.5492957746479,
+       "median": 501.0,
+       "p90": 1742.0
+      },
+      "reasoning_tokens": {
+       "n": 71,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 32.087265249464906,
+       "median": 21.43010549900282,
+       "p90": 72.12176354198164
+      },
+      "engine_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 32.32783505449241,
+       "median": 21.604732915999193,
+       "p90": 72.68812445799995
+      }
+     }
+    },
+    "global": {
+     "observed": 71,
+     "complete": 71,
+     "recovered": 1,
+     "end_to_end_recovered": 197,
+     "repair_cost": {
+      "calls": {
+       "n": 71,
+       "known": 71,
+       "mean": 5.943661971830986,
+       "median": 6.0,
+       "p90": 6.0
+      },
+      "output_reserved": {
+       "n": 71,
+       "known": 71,
+       "mean": 24345.23943661972,
+       "median": 24576.0,
+       "p90": 24576.0
+      },
+      "input_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 29627.830985915494,
+       "median": 29398.0,
+       "p90": 35247.0
+      },
+      "output_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 5046.732394366197,
+       "median": 1858.0,
+       "p90": 11538.0
+      },
+      "reasoning_tokens": {
+       "n": 71,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 83.58040787605505,
+       "median": 34.93136558297556,
+       "p90": 188.78284712501045
+      },
+      "engine_seconds": {
+       "n": 71,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     }
+    },
+    "R2": {
+     "observed": 71,
+     "complete": 71,
+     "recovered": 52,
+     "end_to_end_recovered": 248,
+     "repair_cost": {
+      "calls": {
+       "n": 71,
+       "known": 71,
+       "mean": 7.619718309859155,
+       "median": 5.0,
+       "p90": 12.0
+      },
+      "output_reserved": {
+       "n": 71,
+       "known": 71,
+       "mean": 12489.915492957747,
+       "median": 8192.0,
+       "p90": 19456.0
+      },
+      "input_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 63389.42253521127,
+       "median": 44756.0,
+       "p90": 105259.0
+      },
+      "output_tokens": {
+       "n": 71,
+       "known": 71,
+       "mean": 1086.9859154929577,
+       "median": 735.0,
+       "p90": 1709.0
+      },
+      "reasoning_tokens": {
+       "n": 71,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 47.97848838786043,
+       "median": 39.78141533399321,
+       "p90": 82.3895289570064
+      },
+      "engine_seconds": {
+       "n": 71,
+       "known": 71,
+       "mean": 48.289319075745574,
+       "median": 39.971554208997986,
+       "p90": 82.88990870799898
+      }
+     }
+    }
+   }
+  },
+  "D-auto": {
+   "n": 308,
+   "delivered": 263,
+   "recovered": 193,
+   "delivered_unassessed": 0,
+   "outcomes": {
+    "RECOVERED": 193,
+    "FAIL": 70,
+    "none": 45
+   },
+   "repair_eligible": 70,
+   "arms": {
+    "R1": {
+     "observed": 70,
+     "complete": 70,
+     "recovered": 53,
+     "end_to_end_recovered": 246,
+     "repair_cost": {
+      "calls": {
+       "n": 70,
+       "known": 70,
+       "mean": 5.3,
+       "median": 5.0,
+       "p90": 10.0
+      },
+      "output_reserved": {
+       "n": 70,
+       "known": 70,
+       "mean": 9391.542857142857,
+       "median": 8192.0,
+       "p90": 16384.0
+      },
+      "input_tokens": {
+       "n": 70,
+       "known": 68,
+       "mean": 48901.794117647056,
+       "median": 40712.0,
+       "p90": 87310.7
+      },
+      "output_tokens": {
+       "n": 70,
+       "known": 68,
+       "mean": 824.5441176470588,
+       "median": 698.5,
+       "p90": 1411.5
+      },
+      "reasoning_tokens": {
+       "n": 70,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 34.84239307608625,
+       "median": 29.162164979003137,
+       "p90": 67.4402938019106
+      },
+      "engine_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 35.04966410537212,
+       "median": 29.352013125000667,
+       "p90": 67.78852344200568
+      }
+     }
+    },
+    "R4": {
+     "observed": 70,
+     "complete": 70,
+     "recovered": 53,
+     "end_to_end_recovered": 246,
+     "repair_cost": {
+      "calls": {
+       "n": 70,
+       "known": 70,
+       "mean": 7.757142857142857,
+       "median": 6.0,
+       "p90": 12.0
+      },
+      "output_reserved": {
+       "n": 70,
+       "known": 70,
+       "mean": 11366.4,
+       "median": 8704.0,
+       "p90": 17408.0
+      },
+      "input_tokens": {
+       "n": 70,
+       "known": 70,
+       "mean": 63743.328571428574,
+       "median": 49756.5,
+       "p90": 102057.7
+      },
+      "output_tokens": {
+       "n": 70,
+       "known": 70,
+       "mean": 1038.6714285714286,
+       "median": 798.0,
+       "p90": 1584.1
+      },
+      "reasoning_tokens": {
+       "n": 70,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 43.32189502041417,
+       "median": 34.58002975049931,
+       "p90": 74.78546443337036
+      },
+      "engine_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 43.62758935889932,
+       "median": 34.79263814549813,
+       "p90": 75.2795505668997
+      }
+     }
+    },
+    "R5": {
+     "observed": 70,
+     "complete": 70,
+     "recovered": 50,
+     "end_to_end_recovered": 243,
+     "repair_cost": {
+      "calls": {
+       "n": 70,
+       "known": 70,
+       "mean": 4.828571428571428,
+       "median": 3.0,
+       "p90": 12.0
+      },
+      "output_reserved": {
+       "n": 70,
+       "known": 70,
+       "mean": 9289.142857142857,
+       "median": 6144.0,
+       "p90": 21504.0
+      },
+      "input_tokens": {
+       "n": 70,
+       "known": 68,
+       "mean": 46572.51470588235,
+       "median": 27536.0,
+       "p90": 110760.6
+      },
+      "output_tokens": {
+       "n": 70,
+       "known": 68,
+       "mean": 793.1323529411765,
+       "median": 485.5,
+       "p90": 1887.6
+      },
+      "reasoning_tokens": {
+       "n": 70,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 32.34681168119982,
+       "median": 19.072458188000383,
+       "p90": 77.18709061581175
+      },
+      "engine_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 32.60457608868588,
+       "median": 19.197466958499717,
+       "p90": 77.78029070059492
+      }
+     }
+    },
+    "global": {
+     "observed": 70,
+     "complete": 70,
+     "recovered": 0,
+     "end_to_end_recovered": 193,
+     "repair_cost": {
+      "calls": {
+       "n": 70,
+       "known": 70,
+       "mean": 6,
+       "median": 6.0,
+       "p90": 6.0
+      },
+      "output_reserved": {
+       "n": 70,
+       "known": 70,
+       "mean": 24576,
+       "median": 24576.0,
+       "p90": 24576.0
+      },
+      "input_tokens": {
+       "n": 70,
+       "known": 70,
+       "mean": 29913,
+       "median": 29244.0,
+       "p90": 35112.6
+      },
+      "output_tokens": {
+       "n": 70,
+       "known": 70,
+       "mean": 5026.442857142857,
+       "median": 1865.0,
+       "p90": 12502.5
+      },
+      "reasoning_tokens": {
+       "n": 70,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 82.71351243514249,
+       "median": 37.61156354049672,
+       "p90": 197.10295057889817
+      },
+      "engine_seconds": {
+       "n": 70,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     }
+    },
+    "R2": {
+     "observed": 70,
+     "complete": 70,
+     "recovered": 53,
+     "end_to_end_recovered": 246,
+     "repair_cost": {
+      "calls": {
+       "n": 70,
+       "known": 70,
+       "mean": 7.671428571428572,
+       "median": 6.0,
+       "p90": 12.0
+      },
+      "output_reserved": {
+       "n": 70,
+       "known": 70,
+       "mean": 11264,
+       "median": 8704.0,
+       "p90": 17408.0
+      },
+      "input_tokens": {
+       "n": 70,
+       "known": 70,
+       "mean": 63195.671428571426,
+       "median": 48986.5,
+       "p90": 103400.5
+      },
+      "output_tokens": {
+       "n": 70,
+       "known": 70,
+       "mean": 1031.0857142857142,
+       "median": 798.0,
+       "p90": 1594.6
+      },
+      "reasoning_tokens": {
+       "n": 70,
+       "known": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "http_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 47.710974359512825,
+       "median": 44.447502270493715,
+       "p90": 76.02020251368012
+      },
+      "engine_seconds": {
+       "n": 70,
+       "known": 70,
+       "mean": 48.01529829944234,
+       "median": 44.678331541497755,
+       "p90": 76.523580399401
+      }
+     }
+    }
+   }
+  },
+  "D-fixed-nc": {
+   "n": 308,
+   "delivered": 220,
+   "recovered": 0,
+   "delivered_unassessed": 0,
+   "outcomes": {
+    "FAIL": 220,
+    "none": 88
+   }
+  },
+  "D-chain-nc": {
+   "n": 308,
+   "delivered": 227,
+   "recovered": 2,
+   "delivered_unassessed": 0,
+   "outcomes": {
+    "FAIL": 225,
+    "none": 81,
+    "RECOVERED": 2
+   }
+  },
+  "B0": {
+   "n": 308,
+   "delivered": 305,
+   "recovered": 0,
+   "delivered_unassessed": 36,
+   "outcomes": {
+    "FAIL": 269,
+    "none": 39
+   }
+  }
+ },
+ "pooled_repair_contrasts": {
+  "D-chain": {
+   "R5_vs_global": {
+    "eligible": 71,
+    "complete_pairs": 71,
+    "complete_case": {
+     "n": 71,
+     "wins": 55,
+     "losses": 0,
+     "ties": 16,
+     "difference": 0.7746478873239436,
+     "exact_two_sided_p": 5.551115123125783e-17,
+     "bootstrap_95": [
+      0.676056338028169,
+      0.8732394366197183
+     ],
+     "bonferroni_wilson_95": [
+      0.5814868344074249,
+      0.8654268333439383
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 71,
+      "known": 71,
+      "mean": -1,
+      "median": -3.0,
+      "p90": 5.0
+     },
+     "output_reserved": {
+      "n": 71,
+      "known": 71,
+      "mean": -14537.915492957747,
+      "median": -18432.0,
+      "p90": -2048.0
+     },
+     "input_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": 13727.464788732394,
+      "median": -2838.0,
+      "p90": 68398.0
+     },
+     "output_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -4275.183098591549,
+      "median": -1417.0,
+      "p90": -185.0
+     },
+     "reasoning_tokens": {
+      "n": 71,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -51.49314262659014,
+      "median": -16.235463249999157,
+      "p90": 29.47128162799345
+     },
+     "engine_seconds": {
+      "n": 71,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     }
+    }
+   },
+   "R5_vs_R4": {
+    "eligible": 71,
+    "complete_pairs": 71,
+    "complete_case": {
+     "n": 71,
+     "wins": 5,
+     "losses": 4,
+     "ties": 62,
+     "difference": 0.014084507042253521,
+     "exact_two_sided_p": 1.0,
+     "bootstrap_95": [
+      -0.07042253521126761,
+      0.09859154929577464
+     ],
+     "bonferroni_wilson_95": [
+      -0.12461057442532344,
+      0.15091809565716643
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 71,
+      "known": 71,
+      "mean": -2.5492957746478875,
+      "median": -2.0,
+      "p90": 1.0
+     },
+     "output_reserved": {
+      "n": 71,
+      "known": 71,
+      "mean": -2495.0985915492956,
+      "median": -2048.0,
+      "p90": 6144.0
+     },
+     "input_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -18970.816901408452,
+      "median": -14134.0,
+      "p90": 14346.0
+     },
+     "output_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -298.80281690140845,
+      "median": -230.0,
+      "p90": 363.0
+     },
+     "reasoning_tokens": {
+      "n": 71,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -8.040516946025607,
+      "median": -5.432076414996118,
+      "p90": 11.616020416000538
+     },
+     "engine_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -8.100032347013913,
+      "median": -5.474895208000817,
+      "p90": 11.569719916002214
+     }
+    }
+   },
+   "R4_vs_R1": {
+    "eligible": 71,
+    "complete_pairs": 71,
+    "complete_case": {
+     "n": 71,
+     "wins": 5,
+     "losses": 3,
+     "ties": 63,
+     "difference": 0.028169014084507043,
+     "exact_two_sided_p": 0.7265625,
+     "bootstrap_95": [
+      -0.056338028169014086,
+      0.09859154929577464
+     ],
+     "bonferroni_wilson_95": [
+      -0.10524010693532776,
+      0.15785514939901374
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 71,
+      "known": 71,
+      "mean": 1.704225352112676,
+      "median": 2.0,
+      "p90": 3.0
+     },
+     "output_reserved": {
+      "n": 71,
+      "known": 71,
+      "mean": 1918.1971830985915,
+      "median": 2048.0,
+      "p90": 4096.0
+     },
+     "input_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": 12289.845070422536,
+      "median": 13416.0,
+      "p90": 18330.0
+     },
+     "output_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": 202.14084507042253,
+      "median": 224.0,
+      "p90": 330.0
+     },
+     "reasoning_tokens": {
+      "n": 71,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": 6.201793965911376,
+      "median": 4.889348873999552,
+      "p90": 24.47672778999913
+     },
+     "engine_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": 6.276322021774472,
+      "median": 4.953406459000689,
+      "p90": 24.533268831997702
+     }
+    }
+   },
+   "R4_vs_R2": {
+    "eligible": 71,
+    "complete_pairs": 71,
+    "complete_case": {
+     "n": 71,
+     "wins": 3,
+     "losses": 0,
+     "ties": 68,
+     "difference": 0.04225352112676056,
+     "exact_two_sided_p": 0.25,
+     "bootstrap_95": [
+      0,
+      0.09859154929577464
+     ],
+     "bonferroni_wilson_95": [
+      -0.05349077461320387,
+      0.13241333830873278
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 71,
+      "known": 71,
+      "mean": -0.1267605633802817,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "output_reserved": {
+      "n": 71,
+      "known": 71,
+      "mean": -187.49295774647888,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "input_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -1063.3098591549297,
+      "median": 0.0,
+      "p90": 10.0
+     },
+     "output_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -16.633802816901408,
+      "median": 0.0,
+      "p90": 9.0
+     },
+     "reasoning_tokens": {
+      "n": 71,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -7.850706192369921,
+      "median": -12.857712207020086,
+      "p90": 15.52552612699219
+     },
+     "engine_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -7.861451674239247,
+      "median": -12.864952165997238,
+      "p90": 15.513293041996803
+     }
+    }
+   },
+   "R5_vs_R1": {
+    "eligible": 71,
+    "complete_pairs": 71,
+    "complete_case": {
+     "n": 71,
+     "wins": 6,
+     "losses": 3,
+     "ties": 62,
+     "difference": 0.04225352112676056,
+     "exact_two_sided_p": 0.5078125,
+     "bootstrap_95": [
+      -0.04225352112676056,
+      0.1267605633802817
+     ],
+     "bonferroni_wilson_95": [
+      -0.09704195704626586,
+      0.17596452074179478
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 71,
+      "known": 71,
+      "mean": -0.8450704225352113,
+      "median": 0.0,
+      "p90": 3.0
+     },
+     "output_reserved": {
+      "n": 71,
+      "known": 71,
+      "mean": -576.9014084507043,
+      "median": 0.0,
+      "p90": 8192.0
+     },
+     "input_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -6680.971830985915,
+      "median": 0.0,
+      "p90": 30582.0
+     },
+     "output_tokens": {
+      "n": 71,
+      "known": 71,
+      "mean": -96.66197183098592,
+      "median": 0.0,
+      "p90": 566.0
+     },
+     "reasoning_tokens": {
+      "n": 71,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -1.8387229801142304,
+      "median": 0.00989958400168689,
+      "p90": 26.78834374901635
+     },
+     "engine_seconds": {
+      "n": 71,
+      "known": 71,
+      "mean": -1.8237103252394404,
+      "median": 0.005363667001802241,
+      "p90": 27.080285666001146
+     }
+    }
+   }
+  },
+  "D-auto": {
+   "R5_vs_global": {
+    "eligible": 70,
+    "complete_pairs": 70,
+    "complete_case": {
+     "n": 70,
+     "wins": 50,
+     "losses": 0,
+     "ties": 20,
+     "difference": 0.7142857142857143,
+     "exact_two_sided_p": 1.7763568394002505e-15,
+     "bootstrap_95": [
+      0.6142857142857143,
+      0.8142857142857143
+     ],
+     "bonferroni_wilson_95": [
+      0.5151930838496409,
+      0.8177157413520599
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 70,
+      "known": 70,
+      "mean": -1.1714285714285715,
+      "median": -3.0,
+      "p90": 6.0
+     },
+     "output_reserved": {
+      "n": 70,
+      "known": 70,
+      "mean": -15286.857142857143,
+      "median": -18432.0,
+      "p90": -3072.0
+     },
+     "input_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": 16610.764705882353,
+      "median": -3284.5,
+      "p90": 79656.4
+     },
+     "output_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": -4235.411764705882,
+      "median": -1642.0,
+      "p90": -69.1
+     },
+     "reasoning_tokens": {
+      "n": 70,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -50.36670075394268,
+      "median": -24.451585125487327,
+      "p90": 35.81269879721076
+     },
+     "engine_seconds": {
+      "n": 70,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     }
+    }
+   },
+   "R5_vs_R4": {
+    "eligible": 70,
+    "complete_pairs": 70,
+    "complete_case": {
+     "n": 70,
+     "wins": 3,
+     "losses": 6,
+     "ties": 61,
+     "difference": -0.04285714285714286,
+     "exact_two_sided_p": 0.5078125,
+     "bootstrap_95": [
+      -0.12857142857142856,
+      0.04285714285714286
+     ],
+     "bonferroni_wilson_95": [
+      -0.1782549923536001,
+      0.09828046284149805
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 70,
+      "known": 70,
+      "mean": -2.9285714285714284,
+      "median": -3.0,
+      "p90": 0.0
+     },
+     "output_reserved": {
+      "n": 70,
+      "known": 70,
+      "mean": -2077.2571428571428,
+      "median": -2560.0,
+      "p90": 6246.4
+     },
+     "input_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": -17990.632352941175,
+      "median": -24346.5,
+      "p90": 14149.1
+     },
+     "output_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": -255.10294117647058,
+      "median": -306.0,
+      "p90": 361.3
+     },
+     "reasoning_tokens": {
+      "n": 70,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -10.97508333921435,
+      "median": -8.31650383250053,
+      "p90": 10.43357986139672
+     },
+     "engine_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -11.02301327021344,
+      "median": -8.440350749999197,
+      "p90": 10.501425545498204
+     }
+    }
+   },
+   "R4_vs_R1": {
+    "eligible": 70,
+    "complete_pairs": 70,
+    "complete_case": {
+     "n": 70,
+     "wins": 2,
+     "losses": 2,
+     "ties": 66,
+     "difference": 0.0,
+     "exact_two_sided_p": 1.0,
+     "bootstrap_95": [
+      -0.05714285714285714,
+      0.05714285714285714
+     ],
+     "bonferroni_wilson_95": [
+      -0.10686754344967714,
+      0.10686754344967714
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 70,
+      "known": 70,
+      "mean": 2.4571428571428573,
+      "median": 2.0,
+      "p90": 6.0
+     },
+     "output_reserved": {
+      "n": 70,
+      "known": 70,
+      "mean": 1974.857142857143,
+      "median": 2048.0,
+      "p90": 6348.8
+     },
+     "input_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": 15661.35294117647,
+      "median": 14160.0,
+      "p90": 38584.3
+     },
+     "output_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": 223.69117647058823,
+      "median": 230.0,
+      "p90": 562.0
+     },
+     "reasoning_tokens": {
+      "n": 70,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": 8.479501944327914,
+      "median": 7.393705542002863,
+      "p90": 30.09964506741526
+     },
+     "engine_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": 8.577925253527194,
+      "median": 7.484207770503417,
+      "p90": 30.291643933296292
+     }
+    }
+   },
+   "R4_vs_R2": {
+    "eligible": 70,
+    "complete_pairs": 70,
+    "complete_case": {
+     "n": 70,
+     "wins": 2,
+     "losses": 2,
+     "ties": 66,
+     "difference": 0.0,
+     "exact_two_sided_p": 1.0,
+     "bootstrap_95": [
+      -0.05714285714285714,
+      0.05714285714285714
+     ],
+     "bonferroni_wilson_95": [
+      -0.10686754344967714,
+      0.10686754344967714
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 70,
+      "known": 70,
+      "mean": 0.08571428571428572,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "output_reserved": {
+      "n": 70,
+      "known": 70,
+      "mean": 102.4,
+      "median": 0.0,
+      "p90": 0.0
+     },
+     "input_tokens": {
+      "n": 70,
+      "known": 70,
+      "mean": 547.6571428571428,
+      "median": 0.0,
+      "p90": 96.2
+     },
+     "output_tokens": {
+      "n": 70,
+      "known": 70,
+      "mean": 7.585714285714285,
+      "median": 0.0,
+      "p90": 8.1
+     },
+     "reasoning_tokens": {
+      "n": 70,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -4.389079339098654,
+      "median": -7.75594624950827,
+      "p90": 18.35916353713692
+     },
+     "engine_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -4.3877089405430265,
+      "median": -7.744297896009812,
+      "p90": 18.36459627890872
+     }
+    }
+   },
+   "R5_vs_R1": {
+    "eligible": 70,
+    "complete_pairs": 70,
+    "complete_case": {
+     "n": 70,
+     "wins": 3,
+     "losses": 6,
+     "ties": 61,
+     "difference": -0.04285714285714286,
+     "exact_two_sided_p": 0.5078125,
+     "bootstrap_95": [
+      -0.12857142857142856,
+      0.04285714285714286
+     ],
+     "bonferroni_wilson_95": [
+      -0.1782549923536001,
+      0.09828046284149805
+     ]
+    },
+    "paired_cost_left_minus_right": {
+     "calls": {
+      "n": 70,
+      "known": 70,
+      "mean": -0.4714285714285714,
+      "median": 0.0,
+      "p90": 6.0
+     },
+     "output_reserved": {
+      "n": 70,
+      "known": 70,
+      "mean": -102.4,
+      "median": 0.0,
+      "p90": 9318.4
+     },
+     "input_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": -2329.279411764706,
+      "median": 0.0,
+      "p90": 50423.0
+     },
+     "output_tokens": {
+      "n": 70,
+      "known": 68,
+      "mean": -31.41176470588235,
+      "median": 0.0,
+      "p90": 858.2
+     },
+     "reasoning_tokens": {
+      "n": 70,
+      "known": 0,
+      "mean": null,
+      "median": null,
+      "p90": null
+     },
+     "http_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -2.495581394886436,
+      "median": 0.38527643750057905,
+      "p90": 31.64621911408358
+     },
+     "engine_seconds": {
+      "n": 70,
+      "known": 70,
+      "mean": -2.445088016686246,
+      "median": 0.40791550000358257,
+      "p90": 32.03967813340423
+     }
+    }
+   }
+  }
+ },
+ "pooled_construction_contrasts": {
+  "D-chain_vs_D-fixed": {
+   "n": 308,
+   "wins": 196,
+   "losses": 0,
+   "ties": 112,
+   "difference": 0.6363636363636364,
+   "exact_two_sided_p": 1.9913648889155653e-59,
+   "bootstrap_95": [
+    0.5811688311688312,
+    0.6883116883116883
+   ],
+   "bonferroni_wilson_95": [
+    0.5571441385807823,
+    0.6951564598643646
+   ]
+  },
+  "D-chain-nc_vs_D-fixed-nc": {
+   "n": 308,
+   "wins": 2,
+   "losses": 0,
+   "ties": 306,
+   "difference": 0.006493506493506494,
+   "exact_two_sided_p": 0.5,
+   "bootstrap_95": [
+    0,
+    0.016233766233766232
+   ],
+   "bonferroni_wilson_95": [
+    -0.014530283414510506,
+    0.027308860949665066
+   ]
+  },
+  "D-chain_vs_D-chain-nc": {
+   "n": 308,
+   "wins": 194,
+   "losses": 0,
+   "ties": 114,
+   "difference": 0.6298701298701299,
+   "exact_two_sided_p": 7.965459555662261e-59,
+   "bootstrap_95": [
+    0.5746753246753247,
+    0.685064935064935
+   ],
+   "bonferroni_wilson_95": [
+    0.550531412497569,
+    0.6889906084124235
+   ]
+  },
+  "D-fixed_vs_D-fixed-nc": {
+   "n": 308,
+   "wins": 0,
+   "losses": 0,
+   "ties": 308,
+   "difference": 0.0,
+   "exact_two_sided_p": 1.0,
+   "bootstrap_95": [
+    0,
+    0
+   ],
+   "bonferroni_wilson_95": [
+    -0.016049529793098847,
+    0.016049529793098847
+   ]
+  },
+  "D-auto_vs_D-chain": {
+   "n": 308,
+   "wins": 18,
+   "losses": 21,
+   "ties": 269,
+   "difference": -0.00974025974025974,
+   "exact_two_sided_p": 0.7492586247608415,
+   "bootstrap_95": [
+    -0.05194805194805195,
+    0.032467532467532464
+   ],
+   "bonferroni_wilson_95": [
+    -0.07281077086191844,
+    0.05364290455918659
+   ]
+  },
+  "D-auto_vs_B0": {
+   "n": 308,
+   "wins": 193,
+   "losses": 0,
+   "ties": 115,
+   "difference": 0.6266233766233766,
+   "exact_two_sided_p": 1.5930919111324523e-58,
+   "bootstrap_95": [
+    0.5714285714285714,
+    0.6818181818181818
+   ],
+   "bonferroni_wilson_95": [
+    0.5472294273130445,
+    0.6859033048293707
+   ]
+  },
+  "D-chain_vs_B0": {
+   "n": 308,
+   "wins": 196,
+   "losses": 0,
+   "ties": 112,
+   "difference": 0.6363636363636364,
+   "exact_two_sided_p": 1.9913648889155653e-59,
+   "bootstrap_95": [
+    0.5811688311688312,
+    0.6883116883116883
+   ],
+   "bonferroni_wilson_95": [
+    0.5571441385807823,
+    0.6951564598643646
+   ]
+  }
+ },
+ "physical_totals": {
+  "logical_dispatches": 13759,
+  "physical_attempts": 13759,
+  "successful_responses": 13759,
+  "failed_attempts": 0,
+  "retries": 0,
+  "uncertain": 0,
+  "http_seconds": 90898.6817099679,
+  "logical_output_reserved": 24306688,
+  "reported_usage": {
+   "input_tokens": {
+    "known_sum": 95323481,
+    "missing": 0
+   },
+   "output_tokens": {
+    "known_sum": 2705470,
+    "missing": 0
+   },
+   "reasoning_tokens": {
+    "known_sum": 0,
+    "missing": 13759
+   }
+  }
+ },
+ "caveats": [
+  "Pooling is descriptive: block 1 used the original v3 transport, blocks 2-3 the extended one; no transport failures occurred in any block.",
+  "Block 2 is a full descriptive rerun after a preserved partial run; the partial run is not pooled.",
+  "Test rows were observed after method development; no renewed independence.",
+  "The two repair substrates of the same query are not independent units.",
+  "Missing telemetry stays null; reasoning tokens are not reported, not zero."
+ ]
+}

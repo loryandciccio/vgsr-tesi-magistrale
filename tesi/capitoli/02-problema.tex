@@ -1,0 +1,100 @@
+% Capitolo 2. Problema, approccio e domande di ricerca.
+
+Questo capitolo definisce il problema affrontato dalla tesi e la notazione usata nei capitoli successivi (Sezione~\ref{sec:definizioni}), presenta in sintesi l'approccio proposto (Sezione~\ref{sec:approccio}), formula le domande di ricerca (Sezione~\ref{sec:rq}) e indica con quale statuto ciascuna evidenza le sostiene (Sezione~\ref{sec:statuto}).
+
+\section{Definizioni}\label{sec:definizioni}
+
+Il problema è la pianificazione a partire da una richiesta in linguaggio naturale. Una richiesta descrive che cosa l'utente vuole ottenere, per esempio un viaggio con una destinazione, un budget e alcune preferenze, ed è accompagnata da dati pubblici: le tabelle dei voli, dei ristoranti e degli alloggi, o l'elenco delle città e dei collegamenti. Una soluzione è un piano che rispetta tutti i vincoli espressi nella richiesta e tutte le regole del dominio. Il problema chiede quindi due cose diverse: leggere la richiesta e trovare una combinazione di scelte che soddisfi i vincoli tutti insieme. Le definizioni seguenti fissano gli oggetti con cui il sistema lavora; la loro realizzazione nei due benchmark è descritta nel Capitolo~\ref{cap:capitoli/03-sistema}.
+
+\begin{definizione}[Specifica]\label{def:specifica}
+La \emph{specifica} di una richiesta è la sua descrizione strutturata: i \emph{requisiti} estratti dal testo della richiesta (per esempio le città, le date, il budget), i \emph{cataloghi} ricavati dai dati pubblici (le opzioni fra cui scegliere, con i loro attributi) e i \emph{vincoli} che un piano deve rispettare.
+\end{definizione}
+
+\begin{definizione}[Grafo delle decisioni e piano]\label{def:grafo}
+Il \emph{grafo delle decisioni} è un grafo aciclico orientato (DAG, \emph{directed acyclic graph}) $G=(V,E)$ con $V = V_{\mathrm{gen}} \cup V_{\mathrm{det}}$. I nodi di $V_{\mathrm{gen}}$ sono le \emph{decisioni}: il loro valore è scelto dal modello linguistico con una chiamata. I nodi di $V_{\mathrm{det}}$ sono i \emph{nodi deterministici}: il loro valore è calcolato dal codice a partire da altri nodi. Un arco $(u,v)\in E$ indica che il valore di $v$ dipende da quello di $u$, e quindi che $u$ va deciso prima di $v$. Ogni nodo produce una o più \emph{celle}, cioè i campi elementari del piano. Un \emph{piano} $P$ assegna un valore alle celle di tutti i nodi; un piano in cui alcune celle non hanno ancora un valore è \emph{parziale}. Il \emph{contesto} di una decisione $v$ è l'insieme dei valori già fissati che la richiesta al modello le mostra: sempre quelli dei suoi predecessori in $G$ e, se la realizzazione lo prevede, quelli di antenati più lontani o di tutte le decisioni già prese. La richiesta al modello può contenere, oltre al contesto, informazioni calcolate dal codice a partire da questi valori e dai dati pubblici.
+\end{definizione}
+
+\begin{definizione}[Controllo]\label{def:controllo}
+Un \emph{controllo} $c$ verifica un vincolo della specifica su una parte del piano. Il suo \emph{ambito}, $\mathrm{ambito}(c)$, è l'insieme delle celle che legge. Il suo esito è uno di tre stati: PASS se il vincolo è soddisfatto, FAIL se è violato, UNKNOWN se le informazioni disponibili non permettono di stabilirlo. Un controllo è \emph{obbligatorio} se il vincolo deve essere soddisfatto perché il piano sia accettabile. Alcuni controlli obbligatori possono essere dichiarati, prima di ogni esperimento, \emph{indecidibili per costruzione}, perché i dati pubblici non contengono mai le informazioni necessarie.
+\end{definizione}
+
+\begin{definizione}[Sintomi e validità]\label{def:sintomi}
+L'insieme dei \emph{sintomi} di un piano $P$, indicato con $S(P)$, è l'insieme dei controlli obbligatori in FAIL e dei controlli obbligatori in UNKNOWN non dichiarati indecidibili. Il piano $P$ è \emph{valido} per il verificatore se e solo se $S(P)=\emptyset$.
+\end{definizione}
+
+La validità della Definizione~\ref{def:sintomi} è quella del verificatore interno. Negli esperimenti il successo è misurato anche con il valutatore ufficiale di ciascun benchmark, che il sistema non usa mai durante la costruzione o la riparazione; la concordanza fra le due misure è uno dei risultati della tesi.
+
+\begin{definizione}[Piano iniziale, budget e braccio di riparazione]\label{def:braccio}
+Il \emph{piano iniziale} $P_0$ è il piano prodotto dalla costruzione, prima di ogni riparazione. Il \emph{budget} $B$ è il numero massimo di chiamate al modello consentite a una fase. Un \emph{braccio di riparazione} è una procedura che, dati un piano iniziale non valido e un budget, produce il miglior piano $P^\ast$ che riesce a ottenere senza superare il budget. Un braccio è \emph{selettivo} se rigenera solo alcune decisioni del piano e conserva le altre, \emph{globale} se chiede al modello di riscrivere l'intero piano.
+\end{definizione}
+
+\begin{definizione}[Intervento, chiusura, costo e utilità]\label{def:intervento}
+Un \emph{intervento} è un insieme $I\subseteq V_{\mathrm{gen}}$ di decisioni da rigenerare. La sua \emph{chiusura} $\mathrm{Inv}(I)$ è l'insieme formato da $I$ e da tutti i suoi discendenti in $G$: sono i nodi il cui valore diventa obsoleto quando cambiano le decisioni di $I$. Il \emph{costo} dell'intervento è il numero di chiamate che richiede,
+\begin{equation}
+  C(I) = \left|\,\mathrm{Inv}(I)\cap V_{\mathrm{gen}}\,\right|,
+  \label{eq:costo}
+\end{equation}
+e la sua \emph{utilità} è il numero di sintomi che può raggiungere,
+\begin{equation}
+  U(I) = \left|\,\{\, s \in S(P) : \mathrm{ambito}(s)\cap \mathrm{Inv}(I) \neq \emptyset \ \text{e $s$ non è escluso dal filtro} \,\}\,\right|,
+  \label{eq:utilita}
+\end{equation}
+dove l'intersezione è fra le celle lette dal controllo $s$ e le celle prodotte dai nodi di $\mathrm{Inv}(I)$, e il \emph{filtro} esclude gli interventi che non possono risolvere il sintomo nemmeno nel caso più favorevole (Sezione~\ref{sec:riparazione}).
+\end{definizione}
+
+\begin{definizione}[Punteggio e miglioramento]\label{def:punteggio}
+Il \emph{punteggio} di un piano completo $P$ è la terna $\sigma(P)=(f, u, d)$, dove $f$ è il numero di controlli obbligatori in FAIL, $u$ il numero di controlli obbligatori in UNKNOWN non dichiarati indecidibili e $d$ l'entità della violazione dei vincoli numerici, misurata nell'unità del vincolo: su TravelPlanner lo sforamento del budget in dollari, nel nucleo generico la somma degli scarti dei confronti numerici violati. I punteggi si confrontano in ordine lessicografico. Un piano $P'$ \emph{migliora} un piano $P$ se $\sigma(P') < \sigma(P)$.
+\end{definizione}
+
+Due proprietà seguono dalle definizioni. Un piano valido ha punteggio $(0,0,0)$, perché nessun vincolo obbligatorio è violato; e, poiché un braccio di riparazione accetta un nuovo piano solo se migliora il migliore trovato fino a quel momento, il piano restituito non è mai peggiore del piano iniziale secondo $\sigma$. La seconda proprietà vale per costruzione; non dice nulla, invece, sulla validità secondo il valutatore ufficiale, che va misurata.
+
+\section{Approccio proposto}\label{sec:approccio}
+
+L'approccio proposto in questa tesi, VGSR, si basa su una divisione del lavoro fra il modello linguistico e il codice. Il modello legge la richiesta e prende le decisioni che richiedono una scelta: quale volo, quale ristorante, quale città visitare dopo. Il codice calcola tutto ciò che segue in modo deterministico dalle scelte, come date, costi e durate, controlla il piano contro i vincoli e, se il piano non è valido, indica quali decisioni hanno prodotto l'errore. Il modello non giudica mai la validità del proprio piano.
+
+L'approccio ha tre componenti, che danno il nome al sistema. La \emph{ricerca} costruisce il piano come un grafo di decisioni collegate: ogni decisione riceve il proprio contesto e, dove il dominio lo consente, l'elenco delle alternative ammesse, e la costruzione può tornare indietro quando incontra un vicolo cieco. Il \emph{verificatore} è deterministico, scritto a partire dalle regole pubbliche del benchmark e indipendente dal valutatore ufficiale: decide quando un piano è valido e, per ogni controllo fallito, quali celle ha letto e quali nodi le hanno prodotte. La \emph{riparazione} usa queste informazioni per rigenerare solo le decisioni coinvolte negli errori, oppure, in alternativa, per far riscrivere al modello l'intero piano. La Figura~\ref{fig:architettura} mostra il ciclo.
+
+L'ipotesi di fondo è che un modello linguistico di dimensione media sappia prendere bene una decisione alla volta, se riceve le informazioni giuste, e sbagli invece quando deve tenere insieme in una sola risposta tutti i vincoli di un piano. La struttura sposta nel codice proprio questa seconda parte: il calcolo dei valori che dipendono da più decisioni, il controllo dei vincoli e la scelta di dove intervenire. Il contributo della tesi sta nel progettare questa divisione, nel realizzarla per due benchmark con caratteristiche diverse, uno con un sistema scritto per il dominio e l'altro con un nucleo generico guidato da una specifica dichiarativa, e nel misurare quanto e perché funziona.
+
+\section{Domande di ricerca}\label{sec:rq}
+
+Le domande di ricerca sono cinque. La prima riguarda la costruzione, cioè la ricerca guidata; la seconda il verificatore che guida costruzione e riparazione; la terza la riparazione; le ultime due il costo e i limiti dell'approccio.
+
+\paragraph{RQ1. La struttura.} \emph{Costruire il piano come un grafo di decisioni collegate, prese dal modello una alla volta con il contesto calcolato dal codice, produce più piani validi del modello che scrive tutto il piano in una sola risposta? Da quale componente viene il guadagno?} La domanda ha due parti:
+\begin{itemize}
+  \item \emph{RQ1a}: servono gli archi fra le decisioni, il contesto passato lungo gli archi, o tutti e due?
+  \item \emph{RQ1b}: conviene lasciare al modello la scelta del grafo, o basta un grafo fisso o ricavato dai vincoli?
+\end{itemize}
+Il confronto di riferimento è sempre lo stesso modello che scrive il piano da solo, così che la differenza misuri la struttura e non il modello.
+
+\paragraph{RQ2. Il verificatore.} \emph{Un verificatore deterministico, scritto a partire dalle regole pubbliche del benchmark, è abbastanza affidabile da guidare la costruzione e la riparazione senza mai usare il valutatore ufficiale?} La domanda nasce da una scelta di metodo: in un'applicazione reale il valutatore ufficiale non esiste, e un sistema che lo usa per riparare userebbe un'informazione che non avrebbe. L'affidabilità si misura confrontando il verificatore con il valutatore ufficiale a esperimenti conclusi.
+
+\paragraph{RQ3. La riparazione.} \emph{Quando il primo piano non è valido, conviene far rigenerare al modello solo le decisioni indicate dal verificatore (riparazione selettiva) o tutto il piano (riparazione globale)? Da quale proprietà del problema dipende la scelta?} La domanda ha due parti:
+\begin{itemize}
+  \item \emph{RQ3a}: a parità di candidati e di chiamate, ordinare le riparazioni per beneficio e costo (RBC) invece che per solo beneficio (RB) salva più piani o li salva prima?
+  \item \emph{RQ3b}: perché la stessa riparazione vince in un benchmark e perde nell'altro?
+\end{itemize}
+
+\paragraph{RQ4. Il costo.} \emph{Quanto costa la struttura in chiamate, token e tempo rispetto al modello da solo, e la riparazione selettiva cambia il costo per piano valido?} Una struttura che moltiplica i piani validi moltiplicando i costi nella stessa misura sarebbe di scarso interesse pratico; per questo il costo si misura anche per piano valido e per fase.
+
+\paragraph{RQ5. I limiti.} \emph{Dove la struttura non basta, o non serve, e che cosa resta da fare al modello?} La domanda dà un posto preciso ai risultati negativi: le richieste che il sistema perde, i problemi su cui il costo cresce più del guadagno e i casi in cui il modello non serve alla pianificazione.
+
+Le domande sono affrontate nei Capitoli~\ref{cap:capitoli/05-travelplanner} e~\ref{cap:capitoli/06-trip} per ciascun benchmark, e nel Capitolo~\ref{cap:capitoli/07-confronto} per gli aspetti che richiedono il confronto fra i due, in particolare RQ3b. Le risposte sono riassunte nel Capitolo~\ref{cap:capitoli/08-conclusioni}.
+
+\section{Statuto delle evidenze}\label{sec:statuto}
+
+Non tutti i risultati della tesi hanno lo stesso peso. Alcuni vengono da prove preregistrate su dati esclusi dallo sviluppo, altri da campagne eseguite con un metodo corretto dopo aver osservato una parte dei dati, altri ancora da analisi costruite a posteriori per spiegare quanto osservato. Nel seguito ogni evidenza è indicata con uno di tre statuti:
+\begin{itemize}
+  \item \emph{preregistrato}: ipotesi, dati, configurazioni e test fissati in un protocollo congelato prima dell'esecuzione, su dati non usati durante lo sviluppo (Sezione~\ref{sec:protocollo}); sono le evidenze confermative;
+  \item \emph{descrittivo}: risultati misurati su dati non usati per scegliere le ipotesi, ma con un metodo sviluppato o corretto dopo averne osservato una parte, oppure aggregati di più prove senza un test fissato prima; mostrano l'entità e la direzione degli effetti, ma non li confermano;
+  \item \emph{post hoc}: analisi progettate dopo aver visto i risultati, per spiegarli; propongono ipotesi da verificare.
+\end{itemize}
+
+La Tabella~\ref{tab:statuto} assegna uno statuto a ogni gruppo di evidenze e indica le domande a cui contribuisce. Su TravelPlanner le evidenze confermative sono le prove sulla validation, mentre la campagna sul test è descrittiva; su Trip le tre run sono preregistrate, e l'aggregato delle due run principali è descrittivo. Le analisi sulla località degli errori e sul criterio per scegliere la riparazione, che rispondono a RQ3b, sono post hoc.
+
+\begin{table}[t]
+  \centering
+  \caption[Statuto delle evidenze]{Statuto delle evidenze della tesi: dati su cui sono misurate, statuto e domande di ricerca a cui contribuiscono.}
+  \label{tab:statuto}
+  \input{tabelle/statuto_evidenze.tex}
+\end{table}

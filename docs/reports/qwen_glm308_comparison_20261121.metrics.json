@@ -1,0 +1,1135 @@
+{
+ "scope": "Qwen lab-qwen38 vs GLM lab-glm53-fast on the same 308 three-day TravelPlanner test queries; official evaluator post hoc; descriptive comparison of two configurations",
+ "population": {
+  "n": 308,
+  "identical": true
+ },
+ "evaluation": {
+  "annotations": {
+   "path": "build/travelplanner-test-c0edcef/test.csv",
+   "sha256": "841ad5d3d447b673ca208c2c620c9c1600267ca43c1aff135ffa1d92f1da06ea",
+   "hf_revision": "c0edcef5486863c597a7a070c0fa1860430c6343",
+   "used_as_planning_or_repair_input": false
+  },
+  "evaluator": {
+   "eval_py_commit": "98f73a461676cec96ee24eaf28476e6a0e5bf91e",
+   "eval_py_sha256": "8439d0f04716bbb60a1f2ae7f14e5e1fc365ba9a8b7e3f079fcc416632826040",
+   "constraint_runtime_commit": "e52c87f4ac348a3410c46dc3553c519db5ec5e23",
+   "pinned_sources": {
+    "commonsense_constraint.py": "13cfda27b03d3c638a3a597a8a5f9cbb21ab49fe482745f13db435c9b0c88a6d",
+    "hard_constraint.py": "18ffc300e9b61b87bcaf27fd54c5aa09c1319a4f403f308b53df3b696e5185b5",
+    "eval.py": "89dbb9e51c951e700f0a4a39798315f9c8fb4658b30f5bdb72727498c4676fb2"
+   },
+   "substitution": "load_dataset -> local csv builder on the verified annotations",
+   "datasets_version": "5.1.0"
+  }
+ },
+ "exports": {
+  "B0-initial": {
+   "qwen": {
+    "delivered": 305,
+    "final_pass": 68
+   },
+   "glm": {
+    "delivered": 297,
+    "final_pass": 78
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 41,
+    "losses": 31,
+    "ties": 236,
+    "difference": 0.032467532467532464,
+    "exact_two_sided_p": 0.28878428041410487,
+    "bootstrap_95": [
+     -0.022727272727272728,
+     0.09090909090909091
+    ],
+    "bonferroni_wilson_95": [
+     -0.050140728665008724,
+     0.11403361634078149
+    ]
+   },
+   "both_pass": 37,
+   "either_pass": 109,
+   "pass_given_delivered": {
+    "qwen": 0.22295081967213115,
+    "glm": 0.26262626262626265
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 294,
+    "qwen_nd|glm_d": 3,
+    "qwen_d|glm_nd": 11
+   },
+   "delivered_by_both_pass": {
+    "n": 294,
+    "qwen": 65,
+    "glm": 78
+   }
+  },
+  "D-fixed-initial": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 0
+   },
+   "glm": {
+    "delivered": 165,
+    "final_pass": 0
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   },
+   "both_pass": 0,
+   "either_pass": 0,
+   "pass_given_delivered": {
+    "qwen": 0.0,
+    "glm": 0.0
+   },
+   "delivery_cells": {
+    "qwen_d|glm_nd": 106,
+    "qwen_d|glm_d": 161,
+    "qwen_nd|glm_nd": 37,
+    "qwen_nd|glm_d": 4
+   },
+   "delivered_by_both_pass": {
+    "n": 161,
+    "qwen": 0,
+    "glm": 0
+   }
+  },
+  "D-chain-initial": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 196
+   },
+   "glm": {
+    "delivered": 244,
+    "final_pass": 209
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 43,
+    "losses": 30,
+    "ties": 235,
+    "difference": 0.04220779220779221,
+    "exact_two_sided_p": 0.15971168311801956,
+    "bootstrap_95": [
+     -0.012987012987012988,
+     0.09740259740259741
+    ],
+    "bonferroni_wilson_95": [
+     -0.04087131894641463,
+     0.12393207292491924
+    ]
+   },
+   "both_pass": 166,
+   "either_pass": 239,
+   "pass_given_delivered": {
+    "qwen": 0.7340823970037453,
+    "glm": 0.8565573770491803
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 237,
+    "qwen_d|glm_nd": 30,
+    "qwen_nd|glm_nd": 34,
+    "qwen_nd|glm_d": 7
+   },
+   "delivered_by_both_pass": {
+    "n": 237,
+    "qwen": 171,
+    "glm": 203
+   }
+  },
+  "D-auto-initial": {
+   "qwen": {
+    "delivered": 263,
+    "final_pass": 193
+   },
+   "glm": {
+    "delivered": 233,
+    "final_pass": 203
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 44,
+    "losses": 34,
+    "ties": 230,
+    "difference": 0.032467532467532464,
+    "exact_two_sided_p": 0.30816823194368076,
+    "bootstrap_95": [
+     -0.022727272727272728,
+     0.09090909090909091
+    ],
+    "bonferroni_wilson_95": [
+     -0.05294357215651377,
+     0.11683645983228655
+    ]
+   },
+   "both_pass": 159,
+   "either_pass": 237,
+   "pass_given_delivered": {
+    "qwen": 0.7338403041825095,
+    "glm": 0.871244635193133
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 227,
+    "qwen_d|glm_nd": 36,
+    "qwen_nd|glm_nd": 39,
+    "qwen_nd|glm_d": 6
+   },
+   "delivered_by_both_pass": {
+    "n": 227,
+    "qwen": 169,
+    "glm": 198
+   }
+  },
+  "D-fixed-nc-initial": {
+   "qwen": {
+    "delivered": 220,
+    "final_pass": 0
+   },
+   "glm": {
+    "delivered": 140,
+    "final_pass": 0
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   },
+   "both_pass": 0,
+   "either_pass": 0,
+   "pass_given_delivered": {
+    "qwen": 0.0,
+    "glm": 0.0
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 112,
+    "qwen_nd|glm_nd": 60,
+    "qwen_d|glm_nd": 108,
+    "qwen_nd|glm_d": 28
+   },
+   "delivered_by_both_pass": {
+    "n": 112,
+    "qwen": 0,
+    "glm": 0
+   }
+  },
+  "D-chain-nc-initial": {
+   "qwen": {
+    "delivered": 227,
+    "final_pass": 2
+   },
+   "glm": {
+    "delivered": 185,
+    "final_pass": 34
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 34,
+    "losses": 2,
+    "ties": 272,
+    "difference": 0.1038961038961039,
+    "exact_two_sided_p": 1.941225491464138e-08,
+    "bootstrap_95": [
+     0.06818181818181818,
+     0.14285714285714285
+    ],
+    "bonferroni_wilson_95": [
+     0.049143954525038884,
+     0.15531328603743408
+    ]
+   },
+   "both_pass": 0,
+   "either_pass": 36,
+   "pass_given_delivered": {
+    "qwen": 0.00881057268722467,
+    "glm": 0.1837837837837838
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 154,
+    "qwen_nd|glm_nd": 50,
+    "qwen_d|glm_nd": 73,
+    "qwen_nd|glm_d": 31
+   },
+   "delivered_by_both_pass": {
+    "n": 154,
+    "qwen": 1,
+    "glm": 30
+   }
+  },
+  "D-chain-R1": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 249
+   },
+   "glm": {
+    "delivered": 244,
+    "final_pass": 230
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 12,
+    "losses": 31,
+    "ties": 265,
+    "difference": -0.06168831168831169,
+    "exact_two_sided_p": 0.005401572654591291,
+    "bootstrap_95": [
+     -0.1038961038961039,
+     -0.022727272727272728
+    ],
+    "bonferroni_wilson_95": [
+     -0.12495539676152198,
+     0.003558910177553637
+    ]
+   },
+   "both_pass": 218,
+   "either_pass": 261,
+   "pass_given_delivered": {
+    "qwen": 0.9325842696629213,
+    "glm": 0.9426229508196722
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 237,
+    "qwen_d|glm_nd": 30,
+    "qwen_nd|glm_nd": 34,
+    "qwen_nd|glm_d": 7
+   },
+   "delivered_by_both_pass": {
+    "n": 237,
+    "qwen": 221,
+    "glm": 224
+   }
+  },
+  "D-chain-R2": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 248
+   },
+   "glm": {
+    "delivered": 244,
+    "final_pass": 237
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 18,
+    "losses": 29,
+    "ties": 261,
+    "difference": -0.03571428571428571,
+    "exact_two_sided_p": 0.14386508844054902,
+    "bootstrap_95": [
+     -0.08116883116883117,
+     0.006493506493506494
+    ],
+    "bonferroni_wilson_95": [
+     -0.1032594070730787,
+     0.03297723062972861
+    ]
+   },
+   "both_pass": 219,
+   "either_pass": 266,
+   "pass_given_delivered": {
+    "qwen": 0.9288389513108615,
+    "glm": 0.9713114754098361
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 237,
+    "qwen_d|glm_nd": 30,
+    "qwen_nd|glm_nd": 34,
+    "qwen_nd|glm_d": 7
+   },
+   "delivered_by_both_pass": {
+    "n": 237,
+    "qwen": 220,
+    "glm": 231
+   }
+  },
+  "D-chain-R4": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 251
+   },
+   "glm": {
+    "delivered": 244,
+    "final_pass": 235
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 13,
+    "losses": 29,
+    "ties": 266,
+    "difference": -0.05194805194805195,
+    "exact_two_sided_p": 0.019520472782460274,
+    "bootstrap_95": [
+     -0.09415584415584416,
+     -0.00974025974025974
+    ],
+    "bonferroni_wilson_95": [
+     -0.11519208025675276,
+     0.012963459975516275
+    ]
+   },
+   "both_pass": 222,
+   "either_pass": 264,
+   "pass_given_delivered": {
+    "qwen": 0.9400749063670412,
+    "glm": 0.9631147540983607
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 237,
+    "qwen_d|glm_nd": 30,
+    "qwen_nd|glm_nd": 34,
+    "qwen_nd|glm_d": 7
+   },
+   "delivered_by_both_pass": {
+    "n": 237,
+    "qwen": 223,
+    "glm": 229
+   }
+  },
+  "D-chain-R5": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 252
+   },
+   "glm": {
+    "delivered": 244,
+    "final_pass": 236
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 15,
+    "losses": 31,
+    "ties": 262,
+    "difference": -0.05194805194805195,
+    "exact_two_sided_p": 0.02589608179323477,
+    "bootstrap_95": [
+     -0.09740259740259741,
+     -0.012987012987012988
+    ],
+    "bonferroni_wilson_95": [
+     -0.11797889906586326,
+     0.01575027878462676
+    ]
+   },
+   "both_pass": 221,
+   "either_pass": 267,
+   "pass_given_delivered": {
+    "qwen": 0.9438202247191011,
+    "glm": 0.9672131147540983
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 237,
+    "qwen_d|glm_nd": 30,
+    "qwen_nd|glm_nd": 34,
+    "qwen_nd|glm_d": 7
+   },
+   "delivered_by_both_pass": {
+    "n": 237,
+    "qwen": 223,
+    "glm": 230
+   }
+  },
+  "D-chain-global": {
+   "qwen": {
+    "delivered": 267,
+    "final_pass": 203
+   },
+   "glm": {
+    "delivered": 244,
+    "final_pass": 211
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 39,
+    "losses": 31,
+    "ties": 238,
+    "difference": 0.025974025974025976,
+    "exact_two_sided_p": 0.40296307504607976,
+    "bootstrap_95": [
+     -0.025974025974025976,
+     0.07792207792207792
+    ],
+    "bonferroni_wilson_95": [
+     -0.05564724431676388,
+     0.10676155445738206
+    ]
+   },
+   "both_pass": 172,
+   "either_pass": 242,
+   "pass_given_delivered": {
+    "qwen": 0.7602996254681648,
+    "glm": 0.8647540983606558
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 237,
+    "qwen_d|glm_nd": 30,
+    "qwen_nd|glm_nd": 34,
+    "qwen_nd|glm_d": 7
+   },
+   "delivered_by_both_pass": {
+    "n": 237,
+    "qwen": 177,
+    "glm": 205
+   }
+  },
+  "D-auto-R1": {
+   "qwen": {
+    "delivered": 263,
+    "final_pass": 246
+   },
+   "glm": {
+    "delivered": 233,
+    "final_pass": 223
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 14,
+    "losses": 37,
+    "ties": 257,
+    "difference": -0.07467532467532467,
+    "exact_two_sided_p": 0.0017691971837869858,
+    "bootstrap_95": [
+     -0.12012987012987013,
+     -0.02922077922077922
+    ],
+    "bonferroni_wilson_95": [
+     -0.14249169542996412,
+     -0.0044619462243132985
+    ]
+   },
+   "both_pass": 209,
+   "either_pass": 260,
+   "pass_given_delivered": {
+    "qwen": 0.935361216730038,
+    "glm": 0.9570815450643777
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 227,
+    "qwen_d|glm_nd": 36,
+    "qwen_nd|glm_nd": 39,
+    "qwen_nd|glm_d": 6
+   },
+   "delivered_by_both_pass": {
+    "n": 227,
+    "qwen": 213,
+    "glm": 217
+   }
+  },
+  "D-auto-R2": {
+   "qwen": {
+    "delivered": 263,
+    "final_pass": 246
+   },
+   "glm": {
+    "delivered": 233,
+    "final_pass": 225
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 14,
+    "losses": 35,
+    "ties": 259,
+    "difference": -0.06818181818181818,
+    "exact_two_sided_p": 0.003801654409748778,
+    "bootstrap_95": [
+     -0.11363636363636363,
+     -0.025974025974025976
+    ],
+    "bonferroni_wilson_95": [
+     -0.13514789670642166,
+     0.0009728325872987997
+    ]
+   },
+   "both_pass": 211,
+   "either_pass": 260,
+   "pass_given_delivered": {
+    "qwen": 0.935361216730038,
+    "glm": 0.9656652360515021
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 227,
+    "qwen_d|glm_nd": 36,
+    "qwen_nd|glm_nd": 39,
+    "qwen_nd|glm_d": 6
+   },
+   "delivered_by_both_pass": {
+    "n": 227,
+    "qwen": 213,
+    "glm": 219
+   }
+  },
+  "D-auto-R4": {
+   "qwen": {
+    "delivered": 263,
+    "final_pass": 246
+   },
+   "glm": {
+    "delivered": 233,
+    "final_pass": 225
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 13,
+    "losses": 34,
+    "ties": 261,
+    "difference": -0.06818181818181818,
+    "exact_two_sided_p": 0.0030876764615186403,
+    "bootstrap_95": [
+     -0.11038961038961038,
+     -0.025974025974025976
+    ],
+    "bonferroni_wilson_95": [
+     -0.13378788967769628,
+     -0.00038717444142659374
+    ]
+   },
+   "both_pass": 212,
+   "either_pass": 259,
+   "pass_given_delivered": {
+    "qwen": 0.935361216730038,
+    "glm": 0.9656652360515021
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 227,
+    "qwen_d|glm_nd": 36,
+    "qwen_nd|glm_nd": 39,
+    "qwen_nd|glm_d": 6
+   },
+   "delivered_by_both_pass": {
+    "n": 227,
+    "qwen": 214,
+    "glm": 219
+   }
+  },
+  "D-auto-R5": {
+   "qwen": {
+    "delivered": 263,
+    "final_pass": 243
+   },
+   "glm": {
+    "delivered": 233,
+    "final_pass": 221
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 16,
+    "losses": 38,
+    "ties": 254,
+    "difference": -0.07142857142857142,
+    "exact_two_sided_p": 0.003838265880326097,
+    "bootstrap_95": [
+     -0.11688311688311688,
+     -0.025974025974025976
+    ],
+    "bonferroni_wilson_95": [
+     -0.14140139384125525,
+     0.0008370409545551127
+    ]
+   },
+   "both_pass": 205,
+   "either_pass": 259,
+   "pass_given_delivered": {
+    "qwen": 0.9239543726235742,
+    "glm": 0.9484978540772532
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 227,
+    "qwen_d|glm_nd": 36,
+    "qwen_nd|glm_nd": 39,
+    "qwen_nd|glm_d": 6
+   },
+   "delivered_by_both_pass": {
+    "n": 227,
+    "qwen": 210,
+    "glm": 215
+   }
+  },
+  "D-auto-global": {
+   "qwen": {
+    "delivered": 263,
+    "final_pass": 199
+   },
+   "glm": {
+    "delivered": 233,
+    "final_pass": 205
+   },
+   "glm_vs_qwen_final_pass": {
+    "n": 308,
+    "wins": 39,
+    "losses": 33,
+    "ties": 236,
+    "difference": 0.01948051948051948,
+    "exact_two_sided_p": 0.5559977177609708,
+    "bootstrap_95": [
+     -0.032467532467532464,
+     0.07792207792207792
+    ],
+    "bonferroni_wilson_95": [
+     -0.06307353693333556,
+     0.1014092695387992
+    ]
+   },
+   "both_pass": 166,
+   "either_pass": 238,
+   "pass_given_delivered": {
+    "qwen": 0.7566539923954373,
+    "glm": 0.8798283261802575
+   },
+   "delivery_cells": {
+    "qwen_d|glm_d": 227,
+    "qwen_d|glm_nd": 36,
+    "qwen_nd|glm_nd": 39,
+    "qwen_nd|glm_d": 6
+   },
+   "delivered_by_both_pass": {
+    "n": 227,
+    "qwen": 174,
+    "glm": 200
+   }
+  }
+ },
+ "best_export": {
+  "qwen": [
+   252,
+   "D-chain-R5"
+  ],
+  "glm": [
+   237,
+   "D-chain-R2"
+  ]
+ },
+ "extraction": {
+  "qwen": {
+   "raw_all_fields_correct": 276,
+   "raw_scalars_except_terminal_correct": 301,
+   "raw_constraints_correct": 307,
+   "effective_all_fields_correct": 272,
+   "field_accuracy_raw": {
+    "origin": 307,
+    "destination": 306,
+    "city_count": 305,
+    "days": 308,
+    "dates": 308,
+    "party": 307,
+    "budget": 308,
+    "terminal": 280,
+    "room type": 307,
+    "house rule": 308,
+    "transportation": 308,
+    "cuisine": 308
+   },
+   "constraint_errors_raw": {
+    "room type": {
+     "wrong_value": 1
+    },
+    "house rule": {},
+    "transportation": {},
+    "cuisine": {}
+   },
+   "constraint_errors_effective": {
+    "room type": {
+     "wrong_value": 1
+    },
+    "house rule": {
+     "missed": 2
+    },
+    "transportation": {
+     "missed": 1
+    },
+    "cuisine": {}
+   },
+   "prefix_errors": {
+    "none": 270,
+    "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 28,
+    "segments_not_usable": 2,
+    "ineligible_single_destination:interpretation_incomplete": 8
+   },
+   "terminal_divergence": 28,
+   "interpretation_incomplete": {
+    "queries": 8,
+    "unknown_kinds": {
+     "missing_or_ambiguous_party": 2,
+     "constraint_not_in_evidence": 3,
+     "inconsistent_destination": 1,
+     "value_not_in_evidence": 2
+    },
+    "raw_model_output_correct_except_terminal": 7
+   },
+   "nondelivery_causes_d_chain": {
+    "interpretation_incomplete|extraction_correct": 3,
+    "interpretation_incomplete|house rule:missed": 2,
+    "interpretation_incomplete|party:missing": 2,
+    "interpretation_incomplete|transportation:missed": 1,
+    "invalid_output|destination:surface_alias": 1,
+    "invalid_output|extraction_correct": 1,
+    "invalid_output|origin:surface_alias": 1,
+    "segments_not_usable|extraction_correct": 2,
+    "terminal_conflict|destination:missing+terminal:spurious": 1,
+    "terminal_conflict|party:wrong_value+terminal:spurious": 1,
+    "terminal_conflict|terminal:spurious": 26
+   },
+   "outcome_by_extraction": {
+    "D-chain-initial": {
+     "extraction_correct|delivered_fail": 71,
+     "extraction_correct|not_delivered": 6,
+     "extraction_correct|pass": 195,
+     "extraction_error|not_delivered": 35,
+     "extraction_error|pass": 1
+    },
+    "D-chain-R5": {
+     "extraction_correct|delivered_fail": 15,
+     "extraction_correct|not_delivered": 6,
+     "extraction_correct|pass": 251,
+     "extraction_error|not_delivered": 35,
+     "extraction_error|pass": 1
+    },
+    "D-auto-R5": {
+     "extraction_correct|delivered_fail": 20,
+     "extraction_correct|not_delivered": 10,
+     "extraction_correct|pass": 242,
+     "extraction_error|not_delivered": 35,
+     "extraction_error|pass": 1
+    },
+    "D-chain-global": {
+     "extraction_correct|delivered_fail": 64,
+     "extraction_correct|not_delivered": 6,
+     "extraction_correct|pass": 202,
+     "extraction_error|not_delivered": 35,
+     "extraction_error|pass": 1
+    },
+    "B0-initial": {
+     "extraction_correct|delivered_fail": 212,
+     "extraction_correct|not_delivered": 3,
+     "extraction_correct|pass": 57,
+     "extraction_error|delivered_fail": 25,
+     "extraction_error|pass": 11
+    }
+   },
+   "paired_D_chain_R5_vs_B0": {
+    "extraction_error_queries": {
+     "n": 36,
+     "wins": 1,
+     "losses": 11,
+     "ties": 24,
+     "difference": -0.2777777777777778,
+     "exact_two_sided_p": 0.00634765625,
+     "bootstrap_95": [
+      -0.4444444444444444,
+      -0.1111111111111111
+     ],
+     "bonferroni_wilson_95": [
+      -0.48826647639668064,
+      0.0007456230899001159
+     ]
+    },
+    "extraction_correct_queries": {
+     "n": 272,
+     "wins": 196,
+     "losses": 2,
+     "ties": 74,
+     "difference": 0.7132352941176471,
+     "exact_two_sided_p": 9.808467760353617e-56,
+     "bootstrap_95": [
+      0.6580882352941176,
+      0.7683823529411765
+     ],
+     "bonferroni_wilson_95": [
+      0.6251752187213069,
+      0.7754260266804941
+     ]
+    }
+   }
+  },
+  "glm": {
+   "raw_all_fields_correct": 260,
+   "raw_scalars_except_terminal_correct": 293,
+   "raw_constraints_correct": 298,
+   "effective_all_fields_correct": 266,
+   "field_accuracy_raw": {
+    "origin": 307,
+    "destination": 295,
+    "city_count": 306,
+    "days": 308,
+    "dates": 308,
+    "party": 307,
+    "budget": 308,
+    "terminal": 271,
+    "room type": 307,
+    "house rule": 308,
+    "transportation": 300,
+    "cuisine": 307
+   },
+   "constraint_errors_raw": {
+    "room type": {
+     "spurious": 1
+    },
+    "house rule": {},
+    "transportation": {
+     "spurious": 8
+    },
+    "cuisine": {
+     "wrong_value": 1
+    }
+   },
+   "constraint_errors_effective": {
+    "room type": {},
+    "house rule": {
+     "missed": 1
+    },
+    "transportation": {
+     "missed": 1
+    },
+    "cuisine": {
+     "wrong_value": 1
+    }
+   },
+   "prefix_errors": {
+    "none": 256,
+    "ineligible_single_destination:interpretation_incomplete": 15,
+    "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 37
+   },
+   "terminal_divergence": 37,
+   "interpretation_incomplete": {
+    "queries": 15,
+    "unknown_kinds": {
+     "constraint_not_in_evidence": 10,
+     "value_not_in_evidence": 6
+    },
+    "raw_model_output_correct_except_terminal": 7
+   },
+   "nondelivery_causes_d_chain": {
+    "interpretation_incomplete|extraction_correct": 13,
+    "interpretation_incomplete|house rule:missed": 1,
+    "interpretation_incomplete|transportation:missed": 1,
+    "invalid_output|destination:surface_alias": 1,
+    "invalid_output|extraction_correct": 10,
+    "invalid_output|origin:surface_alias": 1,
+    "terminal_conflict|city_count:missing+destination:missing+terminal:spurious": 2,
+    "terminal_conflict|destination:missing+terminal:spurious": 10,
+    "terminal_conflict|party:missing+terminal:spurious": 1,
+    "terminal_conflict|terminal:spurious": 24
+   },
+   "outcome_by_extraction": {
+    "D-chain-initial": {
+     "extraction_correct|delivered_fail": 34,
+     "extraction_correct|not_delivered": 23,
+     "extraction_correct|pass": 209,
+     "extraction_error|delivered_fail": 1,
+     "extraction_error|not_delivered": 41
+    },
+    "D-chain-R5": {
+     "extraction_correct|delivered_fail": 7,
+     "extraction_correct|not_delivered": 23,
+     "extraction_correct|pass": 236,
+     "extraction_error|delivered_fail": 1,
+     "extraction_error|not_delivered": 41
+    },
+    "D-auto-R5": {
+     "extraction_correct|delivered_fail": 11,
+     "extraction_correct|not_delivered": 34,
+     "extraction_correct|pass": 221,
+     "extraction_error|delivered_fail": 1,
+     "extraction_error|not_delivered": 41
+    },
+    "D-chain-global": {
+     "extraction_correct|delivered_fail": 32,
+     "extraction_correct|not_delivered": 23,
+     "extraction_correct|pass": 211,
+     "extraction_error|delivered_fail": 1,
+     "extraction_error|not_delivered": 41
+    },
+    "B0-initial": {
+     "extraction_correct|delivered_fail": 191,
+     "extraction_correct|not_delivered": 10,
+     "extraction_correct|pass": 65,
+     "extraction_error|delivered_fail": 28,
+     "extraction_error|not_delivered": 1,
+     "extraction_error|pass": 13
+    }
+   },
+   "paired_D_chain_R5_vs_B0": {
+    "extraction_error_queries": {
+     "n": 42,
+     "wins": 0,
+     "losses": 13,
+     "ties": 29,
+     "difference": -0.30952380952380953,
+     "exact_two_sided_p": 0.000244140625,
+     "bootstrap_95": [
+      -0.4523809523809524,
+      -0.16666666666666666
+     ],
+     "bonferroni_wilson_95": [
+      -0.4823439346617224,
+      -0.07056655632644543
+     ]
+    },
+    "extraction_correct_queries": {
+     "n": 266,
+     "wins": 178,
+     "losses": 7,
+     "ties": 81,
+     "difference": 0.6428571428571429,
+     "exact_two_sided_p": 5.566550507329689e-44,
+     "bootstrap_95": [
+      0.5789473684210527,
+      0.706766917293233
+     ],
+     "bonferroni_wilson_95": [
+      0.5433080164886468,
+      0.7185733800596664
+     ]
+    }
+   }
+  }
+ },
+ "physical": {
+  "qwen": {
+   "logical_dispatches": 13759,
+   "physical_attempts": 13759,
+   "successful_responses": 13759,
+   "failed_attempts": 0,
+   "retries": 0,
+   "uncertain": 0,
+   "http_seconds": 90898.6817099679,
+   "logical_output_reserved": 24306688,
+   "reported_usage": {
+    "input_tokens": {
+     "known_sum": 95323481,
+     "missing": 0
+    },
+    "output_tokens": {
+     "known_sum": 2705470,
+     "missing": 0
+    },
+    "reasoning_tokens": {
+     "known_sum": 0,
+     "missing": 13759
+    }
+   }
+  },
+  "glm": {
+   "totals": {
+    "responses": 10656,
+    "input_tokens": 64074134,
+    "output_tokens": 1868610,
+    "http_seconds": 117554.72518733163,
+    "finish_length": 8,
+    "reasoning_content": 9279,
+    "failures": 2
+   },
+   "per_run": {
+    "block1": {
+     "responses": 1822,
+     "input_tokens": 10942088,
+     "output_tokens": 307469,
+     "http_seconds": 19838.820211285038,
+     "finish_length": 1,
+     "reasoning_content": 1598,
+     "failures": 0
+    },
+    "block2": {
+     "responses": 1599,
+     "input_tokens": 9598686,
+     "output_tokens": 257339,
+     "http_seconds": 16912.97093062802,
+     "finish_length": 2,
+     "reasoning_content": 1380,
+     "failures": 0
+    },
+    "block3": {
+     "responses": 1764,
+     "input_tokens": 10881895,
+     "output_tokens": 298102,
+     "http_seconds": 19447.172800058674,
+     "finish_length": 2,
+     "reasoning_content": 1518,
+     "failures": 0
+    },
+    "block4": {
+     "responses": 2045,
+     "input_tokens": 12691581,
+     "output_tokens": 415194,
+     "http_seconds": 24459.69688690795,
+     "finish_length": 3,
+     "reasoning_content": 1816,
+     "failures": 0
+    },
+    "block5": {
+     "responses": 1610,
+     "input_tokens": 9416895,
+     "output_tokens": 308201,
+     "http_seconds": 18408.810269995025,
+     "finish_length": 0,
+     "reasoning_content": 1413,
+     "failures": 0
+    },
+    "block6_discarded_429": {
+     "responses": 133,
+     "input_tokens": 724557,
+     "output_tokens": 17658,
+     "http_seconds": 1222.0456583679952,
+     "finish_length": 0,
+     "reasoning_content": 115,
+     "failures": 1
+    },
+    "block6_relaunch_stopped": {
+     "responses": 649,
+     "input_tokens": 3680917,
+     "output_tokens": 107245,
+     "http_seconds": 6689.889563118981,
+     "finish_length": 0,
+     "reasoning_content": 553,
+     "failures": 1
+    },
+    "block6_remaining35": {
+     "responses": 1034,
+     "input_tokens": 6137515,
+     "output_tokens": 157402,
+     "http_seconds": 10575.318866969945,
+     "finish_length": 0,
+     "reasoning_content": 886,
+     "failures": 0
+    }
+   }
+  }
+ },
+ "official_context_contrast_D_chain_vs_D_chain_nc": {
+  "qwen": {
+   "wins": 194,
+   "losses": 0,
+   "ties": 114
+  },
+  "glm": {
+   "wins": 177,
+   "losses": 2,
+   "ties": 129
+  }
+ },
+ "report": "docs/reports/qwen_glm308_comparison_20261121.md"
+}

@@ -1,0 +1,25 @@
+% Generato da scripts/thesis_figures/tabelle_tesi.py: non modificare a mano.
+% Fonte: structure_full_20261127.metrics.json, trip.runs v1.3 = run principale, v1.4 = replica (kernel_pass con export valido); IC di Wilson
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+ & Principale & Replica & \multicolumn{3}{c}{Totale} \\
+\cmidrule(l){4-6}
+Configurazione & (60) & (60) & (120) & \% & IC 95\% \\
+\midrule
+LLM da solo & 28 & 19 & 47 & 39 & [31; 48] \\
+LLM da solo + RG & 30 & 23 & 53 & 44 & [36; 53] \\
+\addlinespace
+Costruzione con backtracking & 50 & 45 & 95 & 79 & [71; 85] \\
+\quad + RB & 50 & 45 & 95 & 79 & [71; 85] \\
+\quad + RBC & 50 & 45 & 95 & 79 & [71; 85] \\
+\quad + RG & 51 & 46 & 97 & 81 & [73; 87] \\
+Costruzione con backtracking, con GC & 50 & 45 & 95 & 79 & [71; 85] \\
+\addlinespace
+Costruzione greedy & 7 & 12 & 19 & 16 & [10; 23] \\
+\quad + RB & 7 & 14 & 21 & 18 & [12; 25] \\
+\quad + RBC & 7 & 13 & 20 & 17 & [11; 24] \\
+\quad + RG & 23 & 27 & 50 & 42 & [33; 51] \\
+\addlinespace
+Ricerca deterministica & 60 & 60 & 120 & 100 & [97; 100] \\
+\bottomrule
+\end{tabular}

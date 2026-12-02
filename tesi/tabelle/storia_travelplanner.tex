@@ -1,0 +1,28 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.STORIA_TRAVELPLANNER (mappa_tesi.md, sezione 1)
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Problema & Cosa cambia & Effetto \\
+\midrule
+Misurare l'LLM da solo & Prompt ufficiale, una sola risposta, nessun controllo & 0 piani validi su 12 richieste del training set \\
+Costruire il piano per parti & Grafo del piano, verificatore con tre esiti (passa, fallisce, non si sa), registro scritto prima di ogni richiesta & Infrastruttura pronta; scelto un grafo compatto \\
+Primi piani reali & Ogni errore corretto nel contratto fra i nodi, non nel modello (ritorno all'origine, pasti nel giorno di viaggio) & Primo piano completo; verificatore e valutatore ufficiale d'accordo \\
+Separare il motore dal dominio & Nucleo generico e adattatore per TravelPlanner, con risultati identici & Base di tutti gli esperimenti successivi \\
+Far funzionare la riparazione su 14 richieste di sviluppo & Contesto di budget, stanze ammesse, piano migliore conservato, diagnosi dei nomi & Vincoli \emph{commonsense} dal 62,5\% all'84,4\%; primo piano valido \\
+Leggere richieste mai viste & Lettura con l'LLM, con citazioni letterali controllate dal codice & Richieste lette in modo utilizzabile: da 3 a 43 su 60 \\
+Prima prova su dati non visti & Metodo congelato, 60 richieste di validation & LLM da solo 15, costruzione 0, con RG 8: serviva un grafo diverso \\
+Chi decide il grafo & Grafi GI, GC e GM; contesto lungo gli archi, liste di candidati, soglie di budget & Sviluppo: GI 0, GC 11, GM 9 su 14 \\
+Confermare sulla validation & Prova preregistrata sulle stesse 60 richieste & GC 25, GM 26, GI 0 \\
+Separare archi e contesto & Ablazione preregistrata & Senza contesto 0 su 60, con o senza archi \\
+Rendere affidabile la verifica & Budget completo, regola dei pasti nei giorni di viaggio & Accordo con il valutatore ufficiale su 110 piani su 110 \\
+Riparare solo dove serve & Riparazione selettiva RS, RB e RBC con 12 chiamate a disposizione & Sviluppo: RBC 15, RB 9, RS 7 su 42 \\
+Confermare la riparazione sulla validation & Prova preregistrata su 75 piani da riparare & RBC contro RB 7 a 0, $p = 0{,}016$ \\
+Ricontrollare la prova & Trovata una regola persa nella riparazione; a temperatura 0 il modello risponde in modo diverso a 68 coppie di richieste identiche su 822 & Criterio raggiunto, risultato confuso; validation consumata \\
+Correggere sulle richieste di sviluppo & Regola ripristinata, nomi già usati tolti dai candidati, alloggio scelto dal codice & RS, RB e RBC 14 su 22; RBC più veloce \\
+Prima campagna sul test & 154 richieste, interrotta a 114 per una richiesta senza risposta certa & Nessun risultato completo \\
+Correggere dopo aver visto il test & Viaggiatore singolo di default, voli oltre la mezzanotte, più stanze, budget sforato misurato in dollari & Metodo finale, dichiarato sviluppato dopo il test \\
+Campagna finale & 308 richieste di tre giorni, Qwen e GLM & Qwen GC + RBC 252, GLM GC + RV 237; LLM da solo 68 e 78 \\
+\bottomrule
+\end{tabular}

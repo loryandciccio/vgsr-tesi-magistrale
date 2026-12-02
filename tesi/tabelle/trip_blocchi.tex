@@ -1,0 +1,21 @@
+% Generato da scripts/thesis_figures/tabelle_tesi.py: non modificare a mano.
+% Fonte: structure_full_20261127.metrics.json, trip.blocks_pooled_v13_v14 (120 record, test dei segni esatto)
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccr@{}}
+\toprule
+Blocco aggiunto & Validi & Vinte–perse & $p$ & $\Delta$ chiamate \\
+\midrule
+Struttura (LLM da solo $\to$ costruzione) & 47 $\to$ 95 & 51–3 & $2{,}9\cdot 10^{-12}$ & +10,7 \\
+Candidati vincolanti e backtracking & 19 $\to$ 95 & 76–0 & $2{,}7\cdot 10^{-23}$ & +7,3 \\
+GV al posto di GC & 95 $\to$ 95 & 0–0 & 1 & +0,0 \\
+Ricerca al posto dell'LLM & 95 $\to$ 120 & 25–0 & $6{,}0\cdot 10^{-8}$ & $-$11,7 \\
+RG sull'LLM da solo & 47 $\to$ 53 & 6–0 & 0,031 & +0,7 \\
+RG sulla costruzione greedy & 19 $\to$ 50 & 31–0 & $9{,}3\cdot 10^{-10}$ & +1,6 \\
+RBC sulla costruzione greedy & 19 $\to$ 20 & 1–0 & 1 & +9,6 \\
+RG sulla costruzione con backtracking & 95 $\to$ 97 & 2–0 & 0,500 & +0,4 \\
+RBC sulla costruzione con backtracking & 95 $\to$ 95 & 0–0 & 1 & +2,5 \\
+RG al posto di RBC (costruzione greedy) & 20 $\to$ 50 & 30–0 & $1{,}9\cdot 10^{-9}$ & $-$8,0 \\
+Sistema intero & 47 $\to$ 97 & 51–1 & $2{,}4\cdot 10^{-14}$ & +11,2 \\
+\bottomrule
+\end{tabular}

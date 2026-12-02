@@ -1,0 +1,27 @@
+{
+ "name": "pilot_trip_live_v9",
+ "purpose": "Ninth live pilot on NATURAL PLAN Trip (development). Pilot 8: the model used within as an anchor (\"wedding in (?P<name>...)\") and expected the dates to be found in the same sentence; the region was the anchor match only, so no window was read; after 3 rule rounds the onboarding went back to the spec and the model rewrote and broke it. Now within anchors the whole sentence (or line), rules get 5 rounds, the spec is revisited only for spec-related extraction errors, and the model then edits the previous spec. Same records as pilots 1-8.",
+ "data_file": "data/natural_plan/trip_planning.json",
+ "data_sha256": "15c4755d",
+ "seed": "pilot_trip_live_v1",
+ "dev_size": 20,
+ "planning_records": 3,
+ "description_given_to_model": "A planning benchmark: each record asks for a plan; produce the artifacts that let the generic verifier check plans.",
+ "graded_field": "pred_5shot_pro",
+ "rounds_per_proposal": 3,
+ "conditions": [
+  "direct",
+  "guards"
+ ],
+ "arms": [
+  "global",
+  "cost_aware"
+ ],
+ "max_rounds": 3,
+ "improve_rounds": 2,
+ "call_budget_per_repair": 12,
+ "max_calls": 300,
+ "model": "Qwen lab-qwen38 via generalization/live (temperature 0, thinking off, concurrency 1)",
+ "official_evaluator_use": "onboarding gates on the 20 dev records, and final exports after all episodes; never repair feedback",
+ "outputs": "results/pilot_trip_live_v9/ (not versioned)"
+}

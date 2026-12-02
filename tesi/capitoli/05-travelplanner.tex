@@ -1,0 +1,283 @@
+% Capitolo 5. TravelPlanner. Fonti: rapporti delle prove sulla validation (docs/cohort_v4_3_*, docs/phase_b_validation_test_*),
+% rapporti della campagna sul test (docs/reports/), tabelle generate in tabelle/.
+
+Questo capitolo riporta gli esperimenti su TravelPlanner. Le evidenze hanno due statuti diversi (Sezione~\ref{sec:protocollo}). Le prove sulla validation sono preregistrate e usano richieste escluse dallo sviluppo, che si è svolto sul training set; le stesse richieste erano però già state usate nella prima prova del progetto (Sezione~\ref{sec:tp-percorso}). La campagna sulle 308 richieste di tre giorni del test è invece descrittiva, perché il metodo è stato corretto dopo aver osservato una parte del test. Le Sezioni~\ref{sec:tp-dataset} e~\ref{sec:tp-percorso} descrivono il benchmark e il percorso che ha portato al sistema finale; la Sezione~\ref{sec:tp-validation} presenta le prove preregistrate; le sezioni successive analizzano la campagna sul test: il risultato complessivo, il contributo di ciascun blocco, l'effetto della difficoltà, i costi, gli errori che restano e il confronto fra i due modelli. La Sezione~\ref{sec:tp-discussione} raccoglie le risposte che questo benchmark dà alle domande di ricerca.
+
+\section{Il benchmark}\label{sec:tp-dataset}
+
+Una richiesta di TravelPlanner descrive un viaggio in poche frasi: la città di partenza, la destinazione, le date, il numero di persone, il budget complessivo e, nelle richieste più difficili, alcune preferenze. Nell'impostazione \emph{sole-planning} la richiesta è accompagnata dalle informazioni di riferimento: i voli e le distanze per gli spostamenti in auto o in taxi fra le città coinvolte, e i ristoranti, le attrazioni e gli alloggi della destinazione, con prezzi, cucine, tipo di stanza, regole della casa e soggiorno minimo. Il piano atteso ha una riga per ogni giorno, con la città in cui si trova il viaggiatore, il trasporto, i tre pasti, le attrazioni e l'alloggio per la notte; ogni voce deve corrispondere a un elemento delle informazioni di riferimento.
+
+Gli autori dividono le richieste in tre livelli di difficoltà~\cite{xie2024travelplanner}. Il budget è presente in tutte. Le richieste facili riguardano una sola persona e non hanno altri vincoli espliciti. Quelle di livello medio aggiungono un vincolo scelto fra il tipo di cucina, il tipo di stanza e le regole della casa, e riguardano da due a otto persone, il che cambia il calcolo dei costi di trasporto e di alloggio. Le richieste difficili contengono tre vincoli scelti da un insieme che comprende, oltre a quelli del livello medio, il mezzo di trasporto. Delle 308 richieste di tre giorni del test, 122 sono facili, 104 di livello medio e 82 difficili.
+
+Il valutatore ufficiale controlla due famiglie di vincoli (Sezione~\ref{sec:metriche}). I vincoli \emph{commonsense} sono otto e valgono per ogni piano: le voci devono esistere nelle informazioni di riferimento; il piano deve essere completo; le attività di un giorno devono trovarsi nella città in cui si trova il viaggiatore; il percorso fra le città deve essere coerente; i mezzi di trasporto non devono essere in conflitto, come un volo e un'auto propria nello stesso viaggio; ristoranti e attrazioni non devono ripetersi; l'alloggio deve rispettare il soggiorno minimo. I vincoli \emph{hard} sono cinque (budget, regole della casa, tipo di stanza, cucina e mezzo di trasporto) e si applicano solo quando la richiesta li esprime. Sulle 308 richieste i controlli \emph{commonsense} sono quindi 2.464, otto per richiesta, e quelli \emph{hard} applicabili sono 658.
+
+Quasi tutti questi vincoli si controllano su una sola decisione: un ristorante esiste o no, un alloggio ammette animali o no. Alcuni riguardano più giorni, ma dipendono da una sola decisione o da una regola passata al modello: il percorso fra le città è fissato prima delle decisioni, il soggiorno minimo dipende dall'unico nodo dell'alloggio, e la regola sui mezzi di trasporto compatibili è scritta nella richiesta di ogni tratta (Sezione~\ref{sec:grafo}). Tre vincoli, invece, legano scelte di giorni diversi fatte da nodi diversi: il budget, che somma le spese di tutti i giorni, e i due divieti di ripetere ristoranti e attrazioni. Sono i vincoli per cui il grafo delle decisioni fa la differenza (Sezione~\ref{sec:grafo}), e il loro ruolo torna in quasi tutti i risultati del capitolo.
+
+\section{Dall'LLM da solo alla struttura}\label{sec:tp-percorso}
+
+Il sistema descritto nel Capitolo~\ref{cap:capitoli/03-sistema} è il risultato di un percorso per tappe, riassunto qui e riportato per intero nella Tabella~\ref{tab:storia-tp} dell'Appendice~\ref{cap:capitoli/B-sviluppo}. Lo si riporta perché spiega lo statuto dei risultati: alcune scelte sono state verificate su dati esclusi dallo sviluppo, altre sono state introdotte dopo aver osservato i dati su cui vengono misurate.
+
+Il punto di partenza è stato l'LLM da solo, con il prompt ufficiale della pianificazione diretta: su 12 richieste del training set non ha prodotto nessun piano valido. La prima versione della struttura ha costruito il piano per parti, con un verificatore e un registro delle richieste al modello scritto prima di ogni invio. I primi piani reali hanno fatto emergere errori nel contratto fra i nodi, come la convenzione del ritorno all'origine o i pasti nei giorni di viaggio, che sono stati corretti nel codice e non nelle richieste al modello. A questo punto il motore è stato separato dal dominio, ottenendo il nucleo generico e l'adattatore per TravelPlanner con risultati identici alla versione precedente.
+
+La prima prova su dati non visti, sulle 60 richieste di tre giorni della validation, ha dato un risultato negativo: l'LLM da solo ha ottenuto 15 piani validi, la struttura nessuno, e la struttura con riparazione globale 8. Due limiti erano emersi. La lettura delle richieste con un interprete a regole funzionava solo su 3 richieste su 60, ed è stata sostituita dalla lettura con il modello controllata dal codice (Sezione~\ref{sec:lettura}), che ha portato le richieste lette in modo utilizzabile a 43. Il grafo usato fino ad allora, inoltre, non collegava i giorni fra loro. Da qui sono nati i tre grafi GI, GC e GM, insieme al contesto passato lungo gli archi e alle liste di candidati. Sulle 14 richieste di sviluppo, un altro gruppo del training set che ha solo 4 richieste in comune con il primo, GI non ha prodotto piani validi, GC 11 e GM 9. Il confronto fra i tre grafi e il ruolo del contesto sono stati poi verificati con due prove preregistrate sulle stesse 60 richieste della validation (Sezione~\ref{sec:tp-validation}): nessuna scelta di sviluppo dei grafi le ha usate, ma erano già state osservate nella prima prova.
+
+La riparazione selettiva ha seguito lo stesso schema: sviluppo sulle richieste di training, poi una prova preregistrata sui piani non validi della validation. Il controllo a posteriori di quella prova ha trovato un difetto che ne confonde l'esito, descritto nella Sezione~\ref{sec:tp-validation}; dopo la correzione, i bracci selettivi sono stati confrontati di nuovo sulle sole richieste di sviluppo, perché la validation era ormai consumata.
+
+L'ultima fase riguarda il test. Una prima campagna su 154 richieste si è interrotta dopo 114 richieste complete, quando una chiamata è scaduta senza che fosse possibile sapere se il servizio l'avesse elaborata. L'analisi di quella campagna ha portato a quattro correzioni: un viaggiatore singolo quando la richiesta non indica il numero di persone, i voli che arrivano dopo la mezzanotte, l'uso di più stanze per i gruppi numerosi e la misura dello sforamento del budget in dollari invece che come semplice violazione. Le correzioni non hanno usato il valutatore ufficiale, le cui annotazioni non erano ancora disponibili, ma sono state fatte dopo aver visto il comportamento del sistema su una parte del test. Per questo la campagna finale sulle 308 richieste è descrittiva, e le evidenze confermative su TravelPlanner restano quelle della validation.
+
+\section{Esperimenti preregistrati sulla validation}\label{sec:tp-validation}
+
+Le prove sulla validation sono tre: il confronto fra i grafi, l'ablazione di archi e contesto e il confronto fra gli ordinamenti della riparazione. Per ciascuna, ipotesi, test e correzione per la molteplicità sono stati fissati nel protocollo prima dell'esecuzione (Sezione~\ref{sec:protocollo}). Tutte usano Qwen. Delle 60 richieste, 43 sono state lette in modo completo e pianificate dalle configurazioni a grafo; le altre 17 contano come fallite (Sezione~\ref{sec:esecuzione}). L'LLM da solo è stato eseguito su tutte le 60 richieste, per cui il confronto con le configurazioni a grafo è prudente: le richieste non lette sono un costo della struttura, non dell'LLM da solo. La Tabella~\ref{tab:tp-validation} riporta gli esiti ufficiali, la Tabella~\ref{tab:tp-test-prereg} i test.
+
+\begin{table}[t]
+  \centering
+  \caption[Esiti delle prove preregistrate sulla validation]{Esiti ufficiali delle prove preregistrate sulle 60 richieste di tre giorni della validation, con Qwen. \emph{Commonsense} micro: quota dei controlli superati; macro e \emph{hard} macro: richieste che superano tutti i controlli della famiglia. «Prima struttura» è la versione precedente all'introduzione dei tre grafi.}
+  \label{tab:tp-validation}
+  \input{tabelle/tp_validation.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption[Test delle ipotesi preregistrate su TravelPlanner]{Test delle ipotesi preregistrate su TravelPlanner: richieste (o piani) vinti e persi dalla prima configurazione rispetto alla seconda, test dei segni esatto a due code e correzione di Holm sulle ipotesi dello stesso protocollo. Le ipotesi secondarie dei primi due protocolli non sono corrette.}
+  \label{tab:tp-test-prereg}
+  \input{tabelle/tp_test_preregistrati.tex}
+\end{table}
+
+\paragraph{Il grafo del piano.} Le tre ipotesi primarie confrontano i grafi a coppie. GC e GM battono GI senza nessuna sconfitta, 25 a 0 e 26 a 0, con valori $p$ corretti dell'ordine di $10^{-7}$: collegare i giorni porta i piani validi da nessuno a circa 25 su 60. Fra GC e GM non c'è differenza: 4 richieste vinte e 3 perse, $p=1$. Il grafo scelto dal modello costa però il 24\% di chiamate in più (366 contro 296), perché richiede una chiamata per proporre il grafo e produce più nodi. Rispetto all'LLM da solo, che ottiene 15 piani validi, GC e GM vincono 16 a 6 e 17 a 6; sono confronti secondari, non corretti, con $p$ di 0,052 e 0,035.
+
+Nei 42 piani consegnati, i fallimenti di GC e di GM hanno due cause principali. L'alloggio manca in 12 richieste con GC e in 10 con GM. In 4 di queste è un difetto del codice: un vincolo che vieta le stanze condivise veniva letto come richiesta di sole stanze condivise, e la lista delle stanze ammissibili risultava vuota. Nelle altre 8 richieste di GC è il modello ad astenersi pur avendo stanze ammissibili, sempre in richieste con un permesso esplicito della casa (animali, fumo, feste, ospiti o bambini). Gli sforamenti del budget sono 5 per GC e 3 per GM. Il metodo non è stato corretto e poi rivalutato su queste stesse richieste: le correzioni successive sono state sviluppate sulle richieste di training.
+
+\paragraph{Archi e contesto.} La seconda prova separa i due elementi che distinguono GC da GI: gli archi fra i giorni e il contesto, cioè i valori dei predecessori passati al nodo (Sezione~\ref{sec:contesto}). Togliendo il contesto si ottengono 0 piani validi su 60, con gli archi e senza. L'ipotesi primaria che il contesto serva in GC è confermata, 25 a 0; quella che gli archi servano anche senza contesto non lo è, 0 a 0. I due elementi quindi non si sommano: nessuno dei due, da solo, produce un piano valido.
+
+La Tabella~\ref{tab:tp-ablazione} spiega il motivo, mostrando quante volte ogni configurazione viola le regole principali. Ogni elemento corregge una classe diversa di errori. Con gli archi le ripetizioni diminuiscono: anche senza contesto, i ristoranti ripetuti scendono da 35 piani su 35 a 9 su 36, e le attrazioni ripetute a 3 su 36. Il contesto corregge le scelte che richiedono di filtrare le tabelle, prima fra tutte l'alloggio: senza contesto il modello si astiene sull'alloggio in 79 risposte su 82, anche quando esiste una stanza ammissibile, e l'alloggio manca in quasi tutti i piani. Il piano valido richiede entrambe le correzioni. Va notato un limite della prova: togliendo il contesto si toglie anche l'istruzione che accompagnava la lista delle stanze e che chiedeva di non rispondere con un valore vuoto, per cui l'astensione misura l'effetto dei due insieme. La prova non risponde neppure alla domanda se gli archi senza contesto aiutino, perché la mancanza dell'alloggio azzera il risultato in entrambe le condizioni; l'effetto degli archi sulle ripetizioni è visibile, ma è un'osservazione secondaria e non un test preregistrato.
+
+\begin{table}[t]
+  \centering
+  \caption[Regole violate nell'ablazione di archi e contesto]{Piani consegnati che violano le regole principali nell'ablazione di archi e contesto (validation, Qwen). Gli archi eliminano le ripetizioni, il contesto l'alloggio mancante; solo GC li elimina entrambi.}
+  \label{tab:tp-ablazione}
+  \input{tabelle/tp_ablazione_regole.tex}
+\end{table}
+
+\paragraph{L'ordine della riparazione.} La terza prova confronta le riparazioni sui 75 piani non validi prodotti dalle costruzioni a grafo della validation, che vengono da 42 richieste. Tutti i bracci partono dallo stesso piano e dispongono di 12 chiamate. L'ipotesi primaria è che RBC, che ordina gli interventi per beneficio e costo, salvi più piani di RB, che li ordina per solo beneficio sugli stessi candidati (Sezione~\ref{sec:riparazione}). La Tabella~\ref{tab:tp-rip-validation} riporta gli esiti. RBC salva 11 piani, gli altri tre bracci 4 ciascuno; il confronto primario è 7 a 0 per RBC, $p=0{,}016$. RBC arriva anche prima, con 8 piani salvati entro 4 chiamate contro nessuno di RB, e spende meno chiamate (721 contro 833).
+
+\begin{table}[t]
+  \centering
+  \caption[Riparazione dei piani non validi della validation]{Riparazione dei 75 piani non validi della validation (Qwen), divisi per grafo di partenza. I piani validi sono quelli del valutatore ufficiale; i salvataggi entro 4 e 12 chiamate sono misurati con il verificatore interno. Il risultato è confuso dal difetto descritto nel testo.}
+  \label{tab:tp-rip-validation}
+  \input{tabelle/tp_riparazione_validation.tex}
+\end{table}
+
+Il controllo a posteriori della prova, fatto rigiocando l'esecuzione dal registro senza nuove chiamate, ha trovato un difetto che ne confonde l'esito. La richiesta di riparazione aveva perso, in una revisione precedente, la regola che indicava al modello il numero di versione da dichiarare nella risposta. Il validatore delle risposte, rimasto invariato, scartava le risposte con un numero diverso: dei 641 fallimenti di nodo registrati durante la riparazione, 640 hanno questa causa. Lo scarto pesava di più sugli interventi ampi, che chiedono più risposte e quindi hanno più occasioni di perderne una: i tentativi che richiedevano sei chiamate sono stati scartati 228 volte su 285, quelli da una sola chiamata 49 volte su 110. RB, che preferisce gli interventi più ampi, e la riparazione globale ne sono stati penalizzati più di RBC. Lo stesso controllo ha mostrato che a temperatura zero il modello non è deterministico: 68 coppie di richieste identiche su 822 hanno ricevuto risposte diverse.
+
+Il 7 a 0 resta il risultato preregistrato, ma non può essere attribuito solo all'ordinamento. La validation, inoltre, è consumata: rieseguire la prova sugli stessi piani dopo aver corretto il difetto non sarebbe più una prova su dati esclusi dallo sviluppo. Il confronto dopo la correzione è stato quindi ripetuto sulle richieste di sviluppo, come prova descrittiva (Tabella~\ref{tab:tp-pilot-rip} nell'Appendice~\ref{cap:capitoli/B-sviluppo}). Ripristinata la regola, tolti dai candidati i nomi già usati altrove nel piano e affidata al codice la scelta dell'alloggio, RS, RB e RBC salvano lo stesso numero di piani, 14 su 22. RBC però ci arriva prima: 13 piani salvati entro 4 chiamate, contro 11 di RS e nessuno di RB.
+
+Le prove preregistrate stabiliscono quindi due risultati su richieste escluse dallo sviluppo. Collegare i giorni del viaggio è necessario, e serve insieme al contesto: senza l'uno o l'altro non si ottengono piani validi. Lasciare al modello la scelta del grafo non migliora la catena fissa e costa di più. Sulla riparazione il risultato preregistrato è a favore di RBC ma confuso; quello che le prove successive confermano è che RBC arriva prima allo stesso risultato degli altri bracci selettivi.
+
+\section{Campagna sul test}\label{sec:tp-test}
+
+La campagna finale ha eseguito tutte le configurazioni sulle 308 richieste di tre giorni del test, con Qwen e con GLM. La Tabella~\ref{tab:tp-risultati} riporta i piani validi per il valutatore ufficiale e le chiamate medie per richiesta.
+
+\begin{table}[t]
+  \centering
+  \caption[Risultati sulle 308 richieste di tre giorni del test]{Piani validi per il valutatore ufficiale sulle 308 richieste di tre giorni del test e chiamate medie al modello per richiesta. Le richieste non consegnate contano come fallite. In grassetto la configurazione migliore per ciascun modello.}
+  \label{tab:tp-risultati}
+  \input{tabelle/tp_risultati.tex}
+\end{table}
+
+Con Qwen l'LLM da solo produce 68 piani validi, il 22,1\% (intervallo di Wilson al 95\%: 17,8--27,0\%). La costruzione con GC ne produce 196, il 63,6\% (58,1--68,8\%), e la riparazione selettiva RBC porta il totale a 252, l'81,8\% (77,1--85,7\%). Con GLM i valori corrispondenti sono 78 (25,3\%), 209 (67,9\%) e 236 (76,6\%); la configurazione migliore di GLM è GC + RV, con 237 piani validi, uno più di RBC. Gli intervalli dell'LLM da solo e della struttura non si sovrappongono con nessuno dei due modelli.
+
+La tabella conferma su 308 richieste quello che la validation aveva mostrato su 60. Senza archi fra i giorni (GI) i piani validi sono zero con entrambi i modelli; senza contesto, GC scende a 2 piani validi con Qwen e a 34 con GLM; GM ottiene quasi gli stessi risultati di GC con circa 1,4 chiamate in più per richiesta con Qwen e 1,1 con GLM. Tutti i bracci selettivi danno risultati vicini fra loro, fra 248 e 252 piani validi con Qwen, mentre la riparazione globale aggiunge pochi piani a quelli della costruzione: 7 con Qwen e 2 con GLM. Il contributo di ciascun blocco è analizzato con i test appaiati nella Sezione~\ref{sec:tp-blocchi}.
+
+\paragraph{Metriche ufficiali.} La Tabella~\ref{tab:tp-metriche} riporta le metriche ufficiali del benchmark per le configurazioni principali. Il confronto fra le versioni micro e macro mostra perché il \emph{Final Pass Rate} è la misura da guardare. L'LLM da solo ha la quota più alta di controlli \emph{commonsense} superati, il 91,2\% con Qwen, perché consegna quasi sempre e ogni suo piano supera la maggior parte dei controlli; ma solo il 51,3\% dei piani li supera tutti, e solo il 22,1\% supera anche i vincoli \emph{hard}. Con GC + RBC le due misure \emph{commonsense} coincidono con il \emph{Delivery Rate}, all'86,7\%: ogni piano consegnato supera tutti i controlli \emph{commonsense}, e i piani persi sono quelli non consegnati o quelli che violano un vincolo \emph{hard}.
+
+\begin{table}[t]
+  \centering
+  \caption[Metriche ufficiali sulle 308 richieste di tre giorni]{Metriche ufficiali di TravelPlanner sulle 308 richieste di tre giorni, in percentuale. Micro: controlli superati sul totale (2.464 \emph{commonsense}, 658 \emph{hard} applicabili); macro: richieste che superano tutti i controlli della famiglia. Le richieste non consegnate contano come fallite.}
+  \label{tab:tp-metriche}
+  \input{tabelle/tp_metriche_standard.tex}
+\end{table}
+
+\paragraph{Il test completo.} Sull'intero test di 1.000 richieste, con le 692 richieste di cinque e sette giorni valutate come piani vuoti (Sezione~\ref{sec:metriche}), il \emph{Final Pass Rate} di GC + RBC è del 25,2\% con Qwen e del 23,6\% con GLM, contro il 6,8\% e il 7,8\% dell'LLM da solo; le metriche di tutte le configurazioni sono nella Tabella~\ref{tab:tp-final-pass} dell'Appendice~\ref{cap:capitoli/E-tabelle}. Il valore massimo ottenibile da un sistema che pianifica solo i viaggi di tre giorni è il 30,8\%. È il numero confrontabile con i risultati pubblicati sul benchmark, e misura la copertura del sistema oltre che la qualità dei piani. Il confronto con i lavori pubblicati, con i suoi limiti, è nel Capitolo~\ref{cap:capitoli/07-confronto}.
+
+\section{Contributo dei singoli blocchi}\label{sec:tp-blocchi}
+
+Per misurare quanto contribuisce ogni blocco del sistema si confrontano a coppie configurazioni che differiscono solo per quel blocco, sulle stesse richieste. La Tabella~\ref{tab:tp-blocchi} riporta per ogni confronto le richieste vinte e perse e il test dei segni; la Tabella~\ref{tab:tp-effetti} la differenza in punti percentuali con l'intervallo di confidenza di Newcombe (Sezione~\ref{sec:statistica}). Sono confronti sulla campagna descrittiva e non sono corretti per la molteplicità, e i valori $p$ hanno solo valore descrittivo.
+
+\begin{table}[t]
+  \centering
+  \caption[Contributo dei blocchi su TravelPlanner: test appaiati]{Contributo dei blocchi su TravelPlanner: piani validi prima e dopo l'aggiunta del blocco, richieste vinte e perse sulle stesse 308 richieste, test dei segni esatto a due code (non corretto per la molteplicità). «Struttura»: da LLM da solo a GC; «Sistema intero»: da LLM da solo a GC + RBC.}
+  \label{tab:tp-blocchi}
+  \input{tabelle/tp_blocchi.tex}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption[Contributo dei blocchi su TravelPlanner: dimensione dell'effetto]{Dimensione dell'effetto dei blocchi della Tabella~\ref{tab:tp-blocchi}: differenza fra le quote di piani validi, in punti percentuali, con l'intervallo di confidenza al 95\% di Newcombe per proporzioni appaiate.}
+  \label{tab:tp-effetti}
+  \input{tabelle/tp_effetti.tex}
+\end{table}
+
+\paragraph{La struttura.} Passare dall'LLM da solo alla costruzione con GC aggiunge 41,6 punti con Qwen (intervallo 34,7--47,8) e 42,5 con GLM (35,3--49,0). Il confronto non è a senso unico: GC vince 144 richieste e ne perde 16 con Qwen, 152 e 21 con GLM. Le richieste perse sono in gran parte richieste che la struttura non consegna, 13 su 16 con Qwen e 20 su 21 con GLM, e che l'LLM da solo, consegnando sempre, a volte risolve (Sezione~\ref{sec:tp-errori}). Con la riparazione il guadagno complessivo sale a 59,7 punti con Qwen (52,9--65,6) e a 51,3 con GLM (44,0--57,7).
+
+\paragraph{Archi e contesto.} Sono i due blocchi con l'effetto più grande, più di 55 punti ciascuno con entrambi i modelli, e la loro interazione è quella osservata sulla validation: il contesto aggiunge 63 punti in GC e nessuno in GI, dove i giorni non sono collegati. La Figura~\ref{fig:tp-vincoli} mostra dove agisce ciascuno. Con GI ogni giorno, preso da solo, è corretto: alloggio, trasporti, regole della casa e tipo di stanza superano i controlli in tutti i piani. Ma il controllo sui ristoranti non ripetuti è superato nello 0\% dei piani e quello sulle attrazioni nell'1\%, perché nessun giorno sa che cosa hanno scelto gli altri. Con GC questi controlli salgono al 100\%, e i problemi residui sono il piano incompleto (84\%) e il budget (88\%), che la riparazione porta al 100\% e al 95\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=.85\textwidth]{figure/grafici/travelplanner_vincoli.pdf}
+  \caption[Controlli ufficiali superati per vincolo]{Percentuale dei piani consegnati che superano ciascun controllo del valutatore ufficiale (Qwen, 308 richieste). I vincoli \emph{hard} contano solo le richieste che li esprimono. Senza archi fra i giorni (GI) falliscono solo le ripetizioni; con GC restano il piano incompleto e il budget, che la riparazione corregge quasi del tutto.}
+  \label{fig:tp-vincoli}
+\end{figure}
+
+Con GLM la configurazione senza contesto dà 34 piani validi invece di 2: GLM sembra dipendere meno dal contesto nella scelta dell'alloggio. Il dato è osservato su una sola configurazione e non è stato analizzato oltre; non cambia la conclusione, perché anche con GLM il contesto aggiunge 56,8 punti (50,8--62,1).
+
+\paragraph{Il grafo scelto dal modello.} Sostituire GC con GM non cambia il risultato in modo misurabile: $-1{,}0$ punti con Qwen ($-4{,}9$; $3{,}0$) e $-1{,}9$ con GLM ($-6{,}5$; $2{,}6$). Le due configurazioni risolvono richieste in parte diverse, 18 contro 21 e 23 contro 29, ma nessuna delle due prevale. È un risultato negativo coerente con quello preregistrato sulla validation, e indica che il vantaggio viene dal collegare le decisioni, non da chi sceglie come collegarle.
+
+\paragraph{La riparazione.} La riparazione selettiva RBC aggiunge 18,2 punti con Qwen (13,9--22,5) e 8,8 con GLM (5,6--12,0), e nei dati non perde nessuna richiesta rispetto alla costruzione: un piano riparato è accettato solo se migliora quello di partenza secondo il verificatore. La differenza fra i due modelli non riguarda l'efficacia della riparazione: Qwen consegna 71 piani non validi e RBC ne salva 56, il 79\%; GLM ne consegna 35 e RBC ne salva 27, il 77\%. La riparazione globale RG aggiunge invece 2,3 punti con Qwen (0,6--4,0) e 0,7 con GLM, un intervallo che comprende lo zero. Sulle stesse richieste RBC batte RG 49 a 0 con Qwen e 25 a 0 con GLM.
+
+Il confronto fra le due famiglie non è del tutto alla pari, per tre ragioni descritte nei Capitoli~\ref{cap:capitoli/03-sistema} e~\ref{cap:capitoli/04-metodologia}. Nella riparazione selettiva l'alloggio è scelto dal codice, senza chiamate; la riparazione globale ha sei tentativi invece di dodici chiamate, con lo stesso totale di \emph{token} di risposta; e il verificatore che decide se accettare un tentativo legge male i piani scritti per intero, come si vede più avanti in questa sezione. Tutte e tre possono favorire la selettiva, e il loro peso non è stato misurato. La direzione del risultato regge anche con il valutatore ufficiale, che riconosce alla globale 7 piani contro i 56 della selettiva; l'ampiezza della differenza, invece, è meno certa di quanto dicano questi numeri.
+
+Fra i bracci selettivi le differenze sono piccole. RBC e RB differiscono di 0,3 punti con entrambi i modelli, con intervalli che comprendono lo zero; RBC e RS di 1,0 punti con Qwen ($-1{,}0$; $3{,}0$) e di 1,9 con GLM (0,1--3,9), l'unico intervallo che esclude lo zero, ma con un confronto non corretto e un valore $p$ di 0,070. La differenza fra RB e RBC sta nella velocità, come sulle richieste di sviluppo. La Tabella~\ref{tab:rip-rb-rbc} e la Figura~\ref{fig:rip-rb-rbc} la mostrano sui 71 piani da riparare di GC e sui 70 di GM: a budget pieno i due ordinamenti salvano quasi gli stessi piani, ma entro 4 chiamate RBC ne salva 50 e RB nessuno con GC, 47 contro 1 con GM. Dei 51 piani salvati da entrambi con GC, RBC arriva prima in 49. Il risultato è che RBC spende 351 chiamate contro 532, 6,3 per piano salvato contro 9,7. Il motivo è nell'ordinamento: RB comincia dagli interventi con il beneficio più alto, che tendono a essere i più ampi e quindi i più costosi; RBC comincia da quelli che raggiungono gli stessi sintomi con meno chiamate.
+
+\begin{table}[t]
+  \centering
+  \caption[RB e RBC sui piani da riparare del test]{Riparazione per beneficio (RB) e per beneficio e costo (RBC) sui piani non validi di GC e GM (Qwen, 308 richieste). I piani salvati sono quelli accettati dal verificatore interno.}
+  \label{tab:rip-rb-rbc}
+  \input{tabelle/riparazione_r4_r5.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/riparazione_r4_r5.pdf}
+  \caption[Piani salvati da RB e RBC al crescere delle chiamate]{Quota dei piani da riparare salvati da RB e da RBC in funzione delle chiamate spese (Qwen). A budget pieno i due ordinamenti si equivalgono; RBC ne salva la maggior parte già entro 4 chiamate per piano, RB nessuno.}
+  \label{fig:rip-rb-rbc}
+\end{figure}
+
+Per la riparazione globale una spiegazione compatibile con i dati è opposta: riscrivendo tutto il piano, rimette in gioco decisioni che erano già corrette e può romperne qualcuna mentre corregge l'errore. Sui singoli tentativi della globale questa spiegazione non è stata misurata. Con il verificatore interno la globale salva 1 piano su 71; il valutatore ufficiale gliene riconosce 7, perché il verificatore legge male i piani scritti per intero. Lo stesso difetto può aver fatto scartare tentativi validi, che il valutatore ufficiale non ha visto perché valuta solo il piano consegnato. Anche contando i 7, la differenza con la riparazione selettiva resta di un ordine di grandezza. Il caso seguente mostra i due meccanismi sulla stessa richiesta; la spiegazione del perché la stessa scelta si inverte su Trip è nel Capitolo~\ref{cap:capitoli/07-confronto}.
+
+\begin{casostudio}{un budget sforato di 46 dollari}
+\emph{La richiesta.} Tre giorni per due persone da Sioux Falls a Minneapolis, alloggio che accetti animali con stanze private, niente auto propria, budget di 1.100 dollari.
+
+\emph{Costruzione con GC.} Il piano è completo e rispetta tutti i vincoli tranne il budget: costa 1.146 dollari. Il verificatore segnala il budget e indica le decisioni che entrano nel costo.
+
+\emph{Riparazione con RBC.} Il primo intervento rigenera il pacchetto del terzo giorno, con una chiamata, ma il costo resta sopra il tetto e il tentativo è scartato. Il secondo rigenera il volo di ritorno e il terzo giorno, con due chiamate: il modello sceglie un volo più economico (90 dollari invece di 122 per due persone) e toglie la cena dell'ultimo giorno, che le regole pubbliche consentono di omettere nel giorno del viaggio. Il costo scende a 1.052 dollari e il resto del piano non cambia. In tutto tre chiamate; RS, RV e RB arrivano allo stesso risultato con cinque.
+
+\emph{Riparazione con RG.} Il modello riscrive il piano sei volte. Tre risposte sono incomplete; le altre tre rientrano nel budget cambiando l'alloggio, ma violano il soggiorno minimo e, secondo il verificatore, l'attività del secondo giorno. Nessuna migliora il piano di partenza, che resta fuori budget.
+
+\emph{Esito ufficiale.} Valido solo il piano di GC + RBC. Il vincolo violato, il costo totale, legge proprio le decisioni da cui dipende l'errore: cambiarne due basta. Riscrivere tutto rimette in gioco anche le decisioni giuste.
+\end{casostudio}
+
+\paragraph{Dove finiscono le richieste.} La Figura~\ref{fig:tp-esiti} divide le 308 richieste per esito. L'LLM da solo consegna quasi sempre, 305 piani con Qwen, ma solo 68 sono validi: il 22\% dei piani consegnati. GI consegna 267 piani e li perde tutti per i vincoli \emph{commonsense}. Con GC + RBC i piani consegnati sono gli stessi 267 di GC, e 252 sono validi, il 94\%; con GLM 236 su 244, il 97\%. Nessun piano consegnato da GC + RBC viola un vincolo \emph{commonsense}. Il limite che resta è quindi la consegna, cioè la lettura della richiesta, più che la pianificazione (Sezione~\ref{sec:tp-errori}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/travelplanner_esiti.pdf}
+  \caption[Esito delle 308 richieste per configurazione]{Esito delle 308 richieste di tre giorni secondo il valutatore ufficiale. Quando il valutatore trova un errore \emph{commonsense} spesso non valuta i vincoli \emph{hard}, per cui le due classi di errore sono distinte. Con GC + RBC le richieste perdute sono quasi tutte non consegnate.}
+  \label{fig:tp-esiti}
+\end{figure}
+
+\paragraph{Il verificatore.} Tutta la riparazione dipende dal verificatore interno, che decide quando un piano è valido senza consultare il valutatore ufficiale. La Tabella~\ref{tab:verificatore} lo confronta con il valutatore su tutti i piani della campagna. Con Qwen il verificatore ha accettato 2.762 piani, contati su tutte le configurazioni, e nessuno era non valido: la precisione è del 100\%. Con GLM ne ha accettati 2.703, di cui 12 non validi; sono la stessa richiesta in 12 configurazioni diverse, e l'errore nasce dalla lettura: il piano rispetta la richiesta come è stata letta, non come era scritta. Fra i piani delle configurazioni a grafo, quelli validi respinti sono 12 con Qwen, tutti nelle configurazioni con riparazione globale, e 3 con GLM. Il verificatore non accetta invece nessuno dei piani validi dell'LLM da solo, 68 con Qwen e 78 con GLM, e per questo la Tabella~\ref{tab:verificatore} calcola il richiamo solo sulle configurazioni a grafo. La causa è la stessa nei due casi. I piani dell'LLM da solo e quelli della riparazione globale sono scritti per intero dal modello, in formato libero, e in quasi tutti i casi esaminati con Qwen il verificatore cerca l'elenco delle attrazioni di un giorno come se fosse un nome solo, non lo trova nelle tabelle e segnala un errore che non c'è. Sull'LLM da solo il difetto non cambia i risultati, che non passano dal verificatore; sulla riparazione globale pesa, perché è il verificatore a decidere se accettare un tentativo. Sono comunque errori prudenti, che fanno perdere un piano valido ma non ne consegnano uno sbagliato come se fosse valido. Anche i 15 piani consegnati da GC + RBC con Qwen e non validi (Tabella~\ref{tab:tp-dove-si-perde}) non erano stati accettati dal verificatore: il sistema li ha consegnati come miglior piano raggiunto, senza dichiararli validi.
+
+\begin{table}[t]
+  \centering
+  \caption[Il verificatore interno contro il valutatore ufficiale]{Il verificatore interno contro il valutatore ufficiale, su tutti i piani delle 16 configurazioni della campagna. Precisione: piani accettati e validi sui piani accettati. Richiamo: piani validi accettati sui piani validi delle configurazioni a grafo; l'LLM da solo è escluso perché il verificatore non ne legge il formato.}
+  \label{tab:verificatore}
+  \input{tabelle/verificatore.tex}
+\end{table}
+
+Questa proprietà distingue la struttura dall'LLM da solo, che consegna il 99\% delle volte e ha ragione nel 22\% dei casi senza poter dire quando. Un piano accettato dal verificatore, con Qwen, è stato valido in tutti i casi osservati; quando il verificatore non lo accetta, il sistema lo sa. È anche la condizione che rende possibile riparare senza il valutatore ufficiale. Resta un limite a monte: se la richiesta è letta male, il verificatore controlla vincoli sbagliati, come mostra il caso di GLM.
+
+\section{Difficoltà delle richieste}\label{sec:tp-livelli}
+
+La Figura~\ref{fig:tp-difficolta} divide i risultati per livello di difficoltà. Con Qwen l'LLM da solo scende dal 39\% dei piani validi sulle richieste facili al 13\% su quelle di livello medio e al 9\% su quelle difficili. La costruzione con GC scende anch'essa, dal 77\% al 56\% e al 54\%. GC + RBC, invece, resta fra il 79\% e l'85\%, ed è più alto sulle richieste difficili che su quelle facili. I vincoli in più dei livelli medio e difficile producono più piani da riparare: 8 fra le richieste facili, 33 e 30 negli altri due livelli. Sono però vincoli su un singolo alloggio o un singolo pasto, e la riparazione selettiva li corregge quasi tutti: ne salva 6, 24 e 26, contro 0, 6 e 1 della riparazione globale. Per i vincoli sull'alloggio, però, la correzione non viene dal modello: durante la riparazione selettiva la stanza la sceglie il codice, la più economica fra quelle che rispettano già soggiorno minimo, regole della casa, tipo di stanza e capienza (Sezione~\ref{sec:riparazione}). Quanti dei piani salvati dipendano da questa scelta non è stato misurato; il caso del budget sforato di 46 dollari, in cui l'alloggio non cambia, mostra che la riparazione selettiva riesce anche senza. Il costo cresce poco: GC + RBC spende in media 7,2 chiamate e 37 secondi per una richiesta facile, 8,9 e 49 per una di livello medio, 9,0 e 52 per una difficile.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figure/grafici/travelplanner_difficolta.pdf}
+  \caption[Piani validi per livello di difficoltà]{Piani validi per livello di difficoltà delle richieste, con Qwen e con GLM. L'LLM da solo perde gran parte dei piani validi passando dalle richieste facili a quelle difficili; con la riparazione selettiva la quota resta quasi costante.}
+  \label{fig:tp-difficolta}
+\end{figure}
+
+Con GLM l'andamento dell'LLM da solo è simile, dal 38\% al 16\% e al 18\%, e GC + RBC resta fra il 69\% e l'83\%; il livello facile è il più basso, una differenza che non è stata analizzata. I gruppi sono piccoli, fra 82 e 122 richieste, e il confronto per livello è descrittivo. Il risultato che emerge con entrambi i modelli è che con la struttura la difficoltà si traduce in lavoro di riparazione in più, non in fallimenti: i vincoli aggiunti dal benchmark sono locali, e la riparazione selettiva lavora proprio su quelli.
+
+\section{Costi}\label{sec:tp-costi}
+
+La Tabella~\ref{tab:costi} riporta chiamate, token e tempo di attesa delle risposte; le righe di Trip sono discusse nel Capitolo~\ref{cap:capitoli/06-trip}. Con Qwen l'LLM da solo spende una chiamata, circa 4.200 token di input e 290 di output, e 7 secondi per richiesta. GC spende 7,1 chiamate, circa 44.000 token di input e 1.200 di output, e 38 secondi. La struttura costa quindi soprattutto token di input, circa dieci volte quelli dell'LLM da solo, perché ogni nodo riceve la descrizione del proprio compito, i dati pubblici che gli servono e il contesto dei predecessori. I token di output, quelli che il modello genera, crescono di circa quattro volte.
+
+\begin{table}[t]
+  \centering
+  \caption[Costo delle configurazioni principali]{Costo delle configurazioni principali: chiamate per richiesta e per piano valido, token di input e di output e secondi di attesa delle risposte, in media per richiesta (su Trip per record). Per GLM i token di ragionamento non sono riportati dal servizio. Le righe di Trip includono la chiamata di estrazione.}
+  \label{tab:costi}
+  \input{tabelle/costi.tex}
+\end{table}
+
+Per confrontare configurazioni che riescono in misura diversa si usano le chiamate per piano valido. L'LLM da solo resta la configurazione più economica anche così, con 4,5 chiamate per piano valido con Qwen e 3,9 con GLM: la struttura costa circa 2,2 volte tanto per piano valido, e in cambio produce 3,7 volte i piani validi. Fra le configurazioni strutturate, la riparazione selettiva abbassa il costo per piano valido invece di alzarlo: GC + RBC spende 10,1 chiamate per piano valido, meno delle 11,2 della sola costruzione, perché le chiamate in più della riparazione producono 56 piani validi. La riparazione globale lo alza a 12,9 chiamate e genera circa 1,7 volte i token di output della selettiva, perché ogni tentativo riscrive l'intero piano.
+
+\begin{table}[t]
+  \centering
+  \caption[Chiamate e tempi per fase]{Chiamate e secondi di attesa per fase, in media per richiesta (TravelPlanner) o per record (Trip). Lettura: interpretazione della richiesta e percorso del viaggio su TravelPlanner, estrazione dei requisiti su Trip; la riparazione è mediata su tutte le richieste, comprese quelle che non la richiedono. L'ultima colonna è la quota del tempo spesa nella costruzione.}
+  \label{tab:costo-fase}
+  \input{tabelle/costo_per_fase.tex}
+\end{table}
+
+La Tabella~\ref{tab:costo-fase} divide il costo per fase. Con Qwen la lettura della richiesta e del percorso costa 1,9 chiamate e 11 secondi, circa un quarto del tempo di GC + RBC; la costruzione 5,2 chiamate e 27 secondi. La riparazione, mediata su tutte le 308 richieste, costa 1,1 chiamate e 7 secondi con RBC, contro 1,4 chiamate e 19 secondi con RG: la riparazione globale costa poche chiamate in più, ma ogni chiamata è più lunga, perché il modello scrive un piano intero invece di una decisione. Anche la coda dei tempi è più lunga: il 90\% delle richieste si chiude entro 69 secondi con RBC ed entro 102 con RG. GLM è più lento di Qwen a parità di chiamate, con 39 secondi per la costruzione contro 27, perché usa un profilo di ragionamento i cui token non sono riportati (Sezione~\ref{sec:modelli}), ma la ripartizione fra le fasi è simile.
+
+Una stima fatta a posteriori sui testi delle richieste salvate (Tabella~\ref{tab:cache} nell'Appendice~\ref{cap:capitoli/E-tabelle}) indica che una cache dei prompt, che riusa l'inizio di una richiesta già inviata, toglierebbe circa un quinto dei token di input della struttura: il 14\% per GC, il 19\% per GC + RBC. Il costo in input della struttura è fatto per lo più di contenuto nuovo, perché ogni nodo riceve dati diversi. La leva per ridurlo è quindi passare ai nodi un contesto più compatto, più che riusare quello già inviato.
+
+\section{Dove si sbaglia ancora}\label{sec:tp-errori}
+
+Con GC + RBC e Qwen le richieste che non portano a un piano valido sono 56. La Tabella~\ref{tab:tp-dove-si-perde} le divide per causa. Solo 15 sono piani consegnati e non validi: 14 superano il budget e uno non contiene la cucina richiesta. Le altre 41 non vengono consegnate, e quasi tutte si perdono prima della costruzione del piano, nella lettura della richiesta. Con GLM il quadro è lo stesso, con 8 piani non validi e 64 richieste non consegnate.
+
+\begin{table}[t]
+  \centering
+  \caption[Dove si perdono le richieste con GC + RBC]{Esito delle 308 richieste con GC + RBC e cause dei fallimenti. Le richieste non consegnate si perdono quasi tutte nella lettura, prima della costruzione del piano.}
+  \label{tab:tp-dove-si-perde}
+  \input{tabelle/tp_dove_si_perde.tex}
+\end{table}
+
+La causa principale è una convenzione del benchmark. In TravelPlanner un viaggio torna sempre alla città di partenza, anche quando la richiesta dice che il viaggio «finisce» nella destinazione. Il sistema legge la richiesta alla lettera e, quando trova questo conflitto, non pianifica invece di scegliere un'interpretazione (Sezione~\ref{sec:lettura}). Così si perdono 28 richieste con Qwen e 37 con GLM. Le altre cause sono letture incomplete della richiesta (8 e 15), risposte del modello non valide durante la costruzione (3 e 12) e, con Qwen, 2 richieste in cui i segmenti del viaggio non sono utilizzabili.
+
+La Tabella~\ref{tab:estrazione} confronta la lettura del modello con le annotazioni ufficiali del test, rese disponibili dopo la campagna. Qwen legge tutti i campi in modo corretto in 272 richieste su 308, e i vincoli locali, cioè tipo di stanza, regole della casa, trasporto e cucina, in 346 casi su 350. L'errore sistematico è la città finale, sbagliata in 28 richieste: lo stesso conflitto con la convenzione del ritorno. Quando la lettura è corretta, GC + RBC produce un piano valido nel 92\% dei casi (251 su 272). Delle 41 richieste non consegnate, 35 hanno un errore di lettura effettivo.
+
+\begin{table}[t]
+  \centering
+  \caption[Accuratezza della lettura delle richieste]{Lettura delle richieste da parte del modello, confrontata con le annotazioni ufficiali delle 308 richieste del test, e piani validi di GC + RBC quando la lettura è corretta. Vincoli locali: tipo di stanza, regole della casa, trasporto e cucina.}
+  \label{tab:estrazione}
+  \input{tabelle/estrazione.tex}
+\end{table}
+
+Su TravelPlanner, quindi, il modello legge bene la richiesta e sbaglia quando deve pianificare tenendo insieme tutti i vincoli. La struttura toglie al modello la seconda parte del lavoro; il collo di bottiglia che resta è la prima, concentrato su una convenzione implicita. Il caso seguente mostra anche il prezzo di una scelta di progetto: un sistema che non indovina perde richieste che l'LLM da solo, seguendo la convenzione, a volte risolve. Con Qwen GC + RBC perde 13 richieste rispetto all'LLM da solo (Tabella~\ref{tab:tp-blocchi}): nessuna è consegnata, 8 hanno questo conflitto, 4 una lettura incompleta e una si ferma per una risposta non valida durante la costruzione, dopo una lettura sbagliata della città di partenza.
+
+\begin{casostudio}{«finisce a Fresno»}
+\emph{La richiesta.} Tre giorni per una persona da Salt Lake City a Fresno, con un budget di 900 dollari. Il testo dice che il viaggio finisce a Fresno.
+
+\emph{Lettura.} Il modello estrae come destinazione finale Fresno, citando le parole della richiesta. La lettura è fedele al testo, ma il benchmark sottintende il ritorno alla città di partenza. Il codice rileva il conflitto fra la richiesta e la convenzione e si ferma: la richiesta non viene consegnata da nessuna configurazione a grafo.
+
+\emph{LLM da solo.} Senza una lettura strutturata, il modello segue la convenzione: andata, un giorno a Fresno, ritorno a Salt Lake City. Con Qwen il piano è valido; con GLM no, perché contiene un'informazione assente dai dati.
+
+\emph{Che cosa mostra.} Il limite residuo sta nella lettura delle richieste con regole implicite, non nella pianificazione. Lo stesso comportamento che rende affidabile il sistema, non indovinare, gli fa perdere richieste che l'LLM da solo vince.
+\end{casostudio}
+
+Segnalare il conflitto invece di risolverlo è stata una scelta esplicita del progetto. Adottare la convenzione del benchmark nella lettura è possibile, ma una correzione di questo tipo andrebbe sviluppata sulle richieste di training e verificata su richieste nuove, non sulle 308 del test già osservate. Resta una direzione di lavoro, discussa nel Capitolo~\ref{cap:capitoli/08-conclusioni}.
+
+\section{Qwen e GLM a confronto}\label{sec:tp-modelli}
+
+I due modelli portano alle stesse conclusioni: con entrambi la struttura aggiunge più di 40 punti, archi e contesto sono indispensabili, GM non migliora GC e la riparazione selettiva prevale su quella globale. Le differenze riguardano la consegna più che la qualità dei piani. GLM parte da una costruzione migliore, 209 piani validi contro 196, ma consegna meno: 244 piani contro 267. Le richieste non consegnate sono 64 contro 41, per più errori nella lettura della città finale (37 contro 28), più letture incomplete (15 contro 8) e più risposte non valide durante la costruzione (12 contro 3). Il controllo dell'evidenza letterale, in particolare, ha respinto 13 letture corrette di GLM e 3 di Qwen. Sui piani consegnati, invece, GLM con GC + RBC è valido nel 97\% dei casi, Qwen nel 94\%. Il confronto include anche la differenza nella richiesta del nodo che fissa il percorso, che per GLM ha una formulazione diversa (Sezione~\ref{sec:modelli}).
+
+\begin{table}[t]
+  \centering
+  \caption[Qwen e GLM sulle stesse richieste]{Qwen e GLM sulle stesse 308 richieste: piani validi per ciascun modello e richieste risolte da entrambi, da uno solo o da nessuno. Accordo: quota delle 308 richieste con lo stesso esito per i due modelli.}
+  \label{tab:qwen-glm}
+  \input{tabelle/qwen_glm.tex}
+\end{table}
+
+La Tabella~\ref{tab:qwen-glm} confronta i due modelli richiesta per richiesta. L'accordo sulle 308 richieste cambia poco fra l'LLM da solo e GC, 77\% e 76\%, perché con l'LLM da solo i due modelli falliscono insieme su gran parte delle richieste, e sale all'85\% con GC + RBC. La differenza si vede fra le richieste risolte da almeno uno dei due modelli: con l'LLM da solo sono 109, e solo 37 sono risolte da entrambi, il 33,9\%; con GC la quota sale al 69,5\% e con GC + RBC all'82,8\%, 221 richieste su 267. Con la struttura, quindi, una richiesta risolta da un modello lo è più spesso anche dall'altro: il successo dipende meno dal modello. Delle 41 richieste che falliscono con entrambi i modelli, 34 non sono consegnate da nessuno dei due: il nucleo di richieste difficili per il sistema sta nella lettura, non nella pianificazione.
+
+\section{Discussione}\label{sec:tp-discussione}
+
+Questa sezione riassume che cosa dice TravelPlanner sulle domande di ricerca, separando ciò che i dati dimostrano da ciò che suggeriscono. Il confronto con Trip e le spiegazioni che richiedono entrambi i benchmark sono nel Capitolo~\ref{cap:capitoli/07-confronto}.
+
+\paragraph{Che cosa è dimostrato.} Le prove preregistrate su richieste escluse dallo sviluppo stabiliscono che collegare le decisioni del piano è necessario e che il guadagno richiede insieme gli archi e il contesto: senza l'uno o l'altro i piani validi sono zero, con entrambi circa 25 su 60. Stabiliscono anche che lasciare al modello la scelta del grafo non migliora una catena fissa e costa di più. Sono le risposte su questo benchmark alla domanda sulla struttura (RQ1) e alle sue due sotto-domande.
+
+\paragraph{Che cosa mostrano i dati descrittivi.} La campagna sulle 308 richieste ripete gli stessi risultati con due modelli e quantifica il guadagno: da 68 a 252 piani validi con Qwen e da 78 a 236 con GLM, con differenze di 60 e 51 punti. Il verificatore interno non ha mai accettato un piano non valido con Qwen e ha sbagliato con GLM solo su una richiesta letta male: sui piani costruiti dal grafo è affidabile abbastanza da guidare la riparazione senza il valutatore ufficiale, mentre legge male quelli scritti per intero dal modello (RQ2). La riparazione selettiva salva circa quattro piani da riparare su cinque e quella globale uno su dieci, in un confronto che in parte favorisce la selettiva; fra i bracci selettivi non c'è una graduatoria stabile, ma RBC arriva allo stesso risultato con molte meno chiamate (RQ3). La struttura costa circa dieci volte i token di input dell'LLM da solo e circa 2,2 volte le chiamate per piano valido, e la riparazione selettiva abbassa il costo per piano valido invece di alzarlo (RQ4). Con la struttura la difficoltà delle richieste pesa poco, e il limite che resta è la lettura della richiesta, in particolare una convenzione implicita del benchmark (RQ5).
+
+\paragraph{Che cosa resta aperto.} Quattro limiti condizionano questi risultati. Il primo è lo statuto: la campagna sul test usa un metodo corretto dopo aver osservato una parte dello stesso test, e il risultato preregistrato sull'ordinamento della riparazione è confuso da un difetto della richiesta di riparazione. Il secondo è la copertura: il sistema pianifica solo i viaggi di tre giorni, con una sola destinazione, e sull'intero test il suo \emph{Final Pass Rate} è del 25,2\%. Il terzo è la variabilità: ogni configurazione è stata eseguita una volta, a temperatura zero, con un modello che a temperatura zero non è deterministico; le differenze di pochi piani, come quelle fra i bracci selettivi, possono dipendere da questa variabilità. Il quarto riguarda il confronto fra le riparazioni: l'alloggio scelto dal codice, il budget della globale fissato in sei tentativi e un verificatore che legge male i piani scritti per intero favoriscono la selettiva in una misura che non è stata stimata. Infine, TravelPlanner da solo non dice se le scelte che qui funzionano, in particolare la riparazione selettiva, valgano su problemi con una struttura diversa. È la domanda del Capitolo~\ref{cap:capitoli/06-trip}.

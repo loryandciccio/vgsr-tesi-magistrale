@@ -1,0 +1,23 @@
+{
+  "protocol_id": "rq0-qwen-compact-v0.9-prepare-v1",
+  "mode": "PREPARE",
+  "execution_enabled": false,
+  "base_commit": "b7540099cf73b239f9d0f6b6ae9284464926c99e",
+  "benchmark": "TravelPlanner",
+  "split": "train",
+  "row_index": 1,
+  "node": "segments",
+  "artifact_version": 1,
+  "max_calls": 1,
+  "max_attempts": 1,
+  "concurrency": 1,
+  "retry": false,
+  "downstream": false,
+  "output_tokens": 1024,
+  "request_timeout_seconds": 180,
+  "episode_seconds": 240,
+  "input_heuristic_cap": 65000,
+  "safety_margin_tokens": 512,
+  "server_confirmation": null,
+  "authorization": null
+}

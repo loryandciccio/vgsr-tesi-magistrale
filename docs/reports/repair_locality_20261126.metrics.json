@@ -1,0 +1,862 @@
+{
+ "note": "offline, from saved runs only; plan units = all nodes (TravelPlanner) or all cells (Trip)",
+ "groups": {
+  "TravelPlanner/D-chain/R4": {
+   "n": 71,
+   "first_fraction": {
+    "mean": 0.821,
+    "median": 0.821,
+    "min": 0.821,
+    "max": 0.821
+   },
+   "mean_fraction": {
+    "mean": 0.781,
+    "median": 0.821,
+    "min": 0.545,
+    "max": 0.821
+   },
+   "selective_valid": 55,
+   "global_valid": 1,
+   "by_first_fraction": {
+    "75-100%": {
+     "n": 71,
+     "selective_valid": 55,
+     "global_valid": 1
+    }
+   }
+  },
+  "TravelPlanner/D-chain/R5": {
+   "n": 71,
+   "first_fraction": {
+    "mean": 0.523,
+    "median": 0.679,
+    "min": 0.214,
+    "max": 0.679
+   },
+   "mean_fraction": {
+    "mean": 0.499,
+    "median": 0.507,
+    "min": 0.214,
+    "max": 0.702
+   },
+   "selective_valid": 56,
+   "global_valid": 1,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 19,
+     "selective_valid": 17,
+     "global_valid": 0
+    },
+    "25-50%": {
+     "n": 7,
+     "selective_valid": 3,
+     "global_valid": 1
+    },
+    "50-75%": {
+     "n": 45,
+     "selective_valid": 36,
+     "global_valid": 0
+    }
+   }
+  },
+  "TravelPlanner/D-auto/R4": {
+   "n": 70,
+   "first_fraction": {
+    "mean": 0.825,
+    "median": 0.828,
+    "min": 0.75,
+    "max": 0.828
+   },
+   "mean_fraction": {
+    "mean": 0.817,
+    "median": 0.828,
+    "min": 0.564,
+    "max": 0.828
+   },
+   "selective_valid": 53,
+   "global_valid": 0,
+   "by_first_fraction": {
+    "75-100%": {
+     "n": 70,
+     "selective_valid": 53,
+     "global_valid": 0
+    }
+   }
+  },
+  "TravelPlanner/D-auto/R5": {
+   "n": 70,
+   "first_fraction": {
+    "mean": 0.407,
+    "median": 0.357,
+    "min": 0.207,
+    "max": 0.679
+   },
+   "mean_fraction": {
+    "mean": 0.409,
+    "median": 0.374,
+    "min": 0.207,
+    "max": 0.679
+   },
+   "selective_valid": 50,
+   "global_valid": 0,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 26,
+     "selective_valid": 20,
+     "global_valid": 0
+    },
+    "25-50%": {
+     "n": 19,
+     "selective_valid": 11,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 25,
+     "selective_valid": 19,
+     "global_valid": 0
+    }
+   }
+  },
+  "Trip/v1.1/main/R4-P0": {
+   "n": 2,
+   "first_fraction": {
+    "mean": 0.5,
+    "median": 0.5,
+    "min": 0.417,
+    "max": 0.583
+   },
+   "mean_fraction": {
+    "mean": 0.5,
+    "median": 0.5,
+    "min": 0.417,
+    "max": 0.583
+   },
+   "decision_fraction": {
+    "mean": 0.225,
+    "median": 0.225,
+    "min": 0.2,
+    "max": 0.25
+   },
+   "suffix_fraction": {
+    "mean": 0.738,
+    "median": 0.738,
+    "min": 0.6,
+    "max": 0.875
+   },
+   "selective_valid": 0,
+   "global_valid": 0,
+   "by_first_fraction": {
+    "25-50%": {
+     "n": 1,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 1,
+     "selective_valid": 0,
+     "global_valid": 0
+    }
+   }
+  },
+  "Trip/v1.1/main/R5-P1": {
+   "n": 2,
+   "first_fraction": {
+    "mean": 0.5,
+    "median": 0.5,
+    "min": 0.417,
+    "max": 0.583
+   },
+   "mean_fraction": {
+    "mean": 0.5,
+    "median": 0.5,
+    "min": 0.417,
+    "max": 0.583
+   },
+   "decision_fraction": {
+    "mean": 0.225,
+    "median": 0.225,
+    "min": 0.2,
+    "max": 0.25
+   },
+   "suffix_fraction": {
+    "mean": 0.738,
+    "median": 0.738,
+    "min": 0.6,
+    "max": 0.875
+   },
+   "selective_valid": 0,
+   "global_valid": 0,
+   "by_first_fraction": {
+    "25-50%": {
+     "n": 1,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 1,
+     "selective_valid": 0,
+     "global_valid": 0
+    }
+   }
+  },
+  "Trip/v1.1/A_greedy/R4-P0": {
+   "n": 27,
+   "first_fraction": {
+    "mean": 0.452,
+    "median": 0.417,
+    "min": 0.119,
+    "max": 0.75
+   },
+   "mean_fraction": {
+    "mean": 0.451,
+    "median": 0.42,
+    "min": 0.187,
+    "max": 0.75
+   },
+   "decision_fraction": {
+    "mean": 0.287,
+    "median": 0.25,
+    "min": 0.143,
+    "max": 0.5
+   },
+   "suffix_fraction": {
+    "mean": 0.636,
+    "median": 0.6,
+    "min": 0.143,
+    "max": 1.0
+   },
+   "selective_valid": 1,
+   "global_valid": 4,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 2,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "25-50%": {
+     "n": 13,
+     "selective_valid": 0,
+     "global_valid": 1
+    },
+    "50-75%": {
+     "n": 11,
+     "selective_valid": 0,
+     "global_valid": 2
+    },
+    "75-100%": {
+     "n": 1,
+     "selective_valid": 1,
+     "global_valid": 1
+    }
+   }
+  },
+  "Trip/v1.1/A_greedy/R5-P1": {
+   "n": 27,
+   "first_fraction": {
+    "mean": 0.357,
+    "median": 0.317,
+    "min": 0.104,
+    "max": 0.667
+   },
+   "mean_fraction": {
+    "mean": 0.375,
+    "median": 0.37,
+    "min": 0.185,
+    "max": 0.667
+   },
+   "decision_fraction": {
+    "mean": 0.194,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.333
+   },
+   "suffix_fraction": {
+    "mean": 0.636,
+    "median": 0.6,
+    "min": 0.143,
+    "max": 1.0
+   },
+   "selective_valid": 0,
+   "global_valid": 4,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 5,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "25-50%": {
+     "n": 16,
+     "selective_valid": 0,
+     "global_valid": 2
+    },
+    "50-75%": {
+     "n": 6,
+     "selective_valid": 0,
+     "global_valid": 2
+    }
+   }
+  },
+  "Trip/v1.3/main/R4-P0": {
+   "n": 20,
+   "first_fraction": {
+    "mean": 0.741,
+    "median": 0.8,
+    "min": 0.25,
+    "max": 0.983
+   },
+   "mean_fraction": {
+    "mean": 0.646,
+    "median": 0.628,
+    "min": 0.407,
+    "max": 0.983
+   },
+   "decision_fraction": {
+    "mean": 0.199,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.4
+   },
+   "suffix_fraction": {
+    "mean": 0.78,
+    "median": 0.889,
+    "min": 0.3,
+    "max": 1.0
+   },
+   "selective_valid": 0,
+   "global_valid": 2,
+   "by_first_fraction": {
+    "25-50%": {
+     "n": 4,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 6,
+     "selective_valid": 0,
+     "global_valid": 1
+    },
+    "75-100%": {
+     "n": 10,
+     "selective_valid": 0,
+     "global_valid": 1
+    }
+   }
+  },
+  "Trip/v1.3/main/R5-P1": {
+   "n": 20,
+   "first_fraction": {
+    "mean": 0.59,
+    "median": 0.589,
+    "min": 0.2,
+    "max": 0.883
+   },
+   "mean_fraction": {
+    "mean": 0.434,
+    "median": 0.401,
+    "min": 0.198,
+    "max": 0.833
+   },
+   "decision_fraction": {
+    "mean": 0.194,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.4
+   },
+   "suffix_fraction": {
+    "mean": 0.78,
+    "median": 0.889,
+    "min": 0.3,
+    "max": 1.0
+   },
+   "selective_valid": 0,
+   "global_valid": 2,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 1,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "25-50%": {
+     "n": 5,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 8,
+     "selective_valid": 0,
+     "global_valid": 1
+    },
+    "75-100%": {
+     "n": 6,
+     "selective_valid": 0,
+     "global_valid": 1
+    }
+   }
+  },
+  "Trip/v1.3/A_greedy/R4-P0": {
+   "n": 106,
+   "first_fraction": {
+    "mean": 0.714,
+    "median": 0.889,
+    "min": 0.119,
+    "max": 0.983
+   },
+   "mean_fraction": {
+    "mean": 0.622,
+    "median": 0.583,
+    "min": 0.262,
+    "max": 0.983
+   },
+   "decision_fraction": {
+    "mean": 0.231,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.667
+   },
+   "suffix_fraction": {
+    "mean": 0.587,
+    "median": 0.563,
+    "min": 0.143,
+    "max": 1.0
+   },
+   "selective_valid": 4,
+   "global_valid": 31,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 8,
+     "selective_valid": 0,
+     "global_valid": 3
+    },
+    "25-50%": {
+     "n": 21,
+     "selective_valid": 0,
+     "global_valid": 4
+    },
+    "50-75%": {
+     "n": 23,
+     "selective_valid": 0,
+     "global_valid": 8
+    },
+    "75-100%": {
+     "n": 54,
+     "selective_valid": 4,
+     "global_valid": 16
+    }
+   }
+  },
+  "Trip/v1.3/A_greedy/R5-P1": {
+   "n": 106,
+   "first_fraction": {
+    "mean": 0.39,
+    "median": 0.36,
+    "min": 0.083,
+    "max": 0.967
+   },
+   "mean_fraction": {
+    "mean": 0.436,
+    "median": 0.405,
+    "min": 0.214,
+    "max": 0.967
+   },
+   "decision_fraction": {
+    "mean": 0.19,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.333
+   },
+   "suffix_fraction": {
+    "mean": 0.587,
+    "median": 0.563,
+    "min": 0.143,
+    "max": 1.0
+   },
+   "selective_valid": 4,
+   "global_valid": 31,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 28,
+     "selective_valid": 0,
+     "global_valid": 6
+    },
+    "25-50%": {
+     "n": 46,
+     "selective_valid": 0,
+     "global_valid": 9
+    },
+    "50-75%": {
+     "n": 28,
+     "selective_valid": 4,
+     "global_valid": 14
+    },
+    "75-100%": {
+     "n": 4,
+     "selective_valid": 0,
+     "global_valid": 2
+    }
+   }
+  },
+  "Trip/v1.4/main/R4-P0": {
+   "n": 30,
+   "first_fraction": {
+    "mean": 0.736,
+    "median": 0.777,
+    "min": 0.367,
+    "max": 0.983
+   },
+   "mean_fraction": {
+    "mean": 0.576,
+    "median": 0.567,
+    "min": 0.352,
+    "max": 0.983
+   },
+   "decision_fraction": {
+    "mean": 0.166,
+    "median": 0.163,
+    "min": 0.1,
+    "max": 0.25
+   },
+   "suffix_fraction": {
+    "mean": 0.727,
+    "median": 0.7,
+    "min": 0.5,
+    "max": 1.0
+   },
+   "selective_valid": 0,
+   "global_valid": 2,
+   "by_first_fraction": {
+    "25-50%": {
+     "n": 7,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 8,
+     "selective_valid": 0,
+     "global_valid": 1
+    },
+    "75-100%": {
+     "n": 15,
+     "selective_valid": 0,
+     "global_valid": 1
+    }
+   }
+  },
+  "Trip/v1.4/main/R5-P1": {
+   "n": 30,
+   "first_fraction": {
+    "mean": 0.574,
+    "median": 0.521,
+    "min": 0.367,
+    "max": 0.883
+   },
+   "mean_fraction": {
+    "mean": 0.423,
+    "median": 0.379,
+    "min": 0.292,
+    "max": 0.729
+   },
+   "decision_fraction": {
+    "mean": 0.166,
+    "median": 0.163,
+    "min": 0.1,
+    "max": 0.25
+   },
+   "suffix_fraction": {
+    "mean": 0.727,
+    "median": 0.7,
+    "min": 0.5,
+    "max": 1.0
+   },
+   "selective_valid": 0,
+   "global_valid": 2,
+   "by_first_fraction": {
+    "25-50%": {
+     "n": 12,
+     "selective_valid": 0,
+     "global_valid": 0
+    },
+    "50-75%": {
+     "n": 14,
+     "selective_valid": 0,
+     "global_valid": 2
+    },
+    "75-100%": {
+     "n": 4,
+     "selective_valid": 0,
+     "global_valid": 0
+    }
+   }
+  },
+  "Trip/v1.4/A_greedy/R4-P0": {
+   "n": 96,
+   "first_fraction": {
+    "mean": 0.704,
+    "median": 0.868,
+    "min": 0.104,
+    "max": 0.983
+   },
+   "mean_fraction": {
+    "mean": 0.624,
+    "median": 0.583,
+    "min": 0.281,
+    "max": 0.972
+   },
+   "decision_fraction": {
+    "mean": 0.212,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.5
+   },
+   "suffix_fraction": {
+    "mean": 0.579,
+    "median": 0.5,
+    "min": 0.125,
+    "max": 1.0
+   },
+   "selective_valid": 4,
+   "global_valid": 29,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 3,
+     "selective_valid": 0,
+     "global_valid": 1
+    },
+    "25-50%": {
+     "n": 29,
+     "selective_valid": 0,
+     "global_valid": 5
+    },
+    "50-75%": {
+     "n": 14,
+     "selective_valid": 2,
+     "global_valid": 7
+    },
+    "75-100%": {
+     "n": 50,
+     "selective_valid": 2,
+     "global_valid": 16
+    }
+   }
+  },
+  "Trip/v1.4/A_greedy/R5-P1": {
+   "n": 96,
+   "first_fraction": {
+    "mean": 0.362,
+    "median": 0.354,
+    "min": 0.104,
+    "max": 0.833
+   },
+   "mean_fraction": {
+    "mean": 0.434,
+    "median": 0.418,
+    "min": 0.2,
+    "max": 0.849
+   },
+   "decision_fraction": {
+    "mean": 0.169,
+    "median": 0.143,
+    "min": 0.1,
+    "max": 0.333
+   },
+   "suffix_fraction": {
+    "mean": 0.579,
+    "median": 0.5,
+    "min": 0.125,
+    "max": 1.0
+   },
+   "selective_valid": 3,
+   "global_valid": 29,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 27,
+     "selective_valid": 0,
+     "global_valid": 7
+    },
+    "25-50%": {
+     "n": 51,
+     "selective_valid": 1,
+     "global_valid": 13
+    },
+    "50-75%": {
+     "n": 17,
+     "selective_valid": 2,
+     "global_valid": 9
+    },
+    "75-100%": {
+     "n": 1,
+     "selective_valid": 0,
+     "global_valid": 0
+    }
+   }
+  }
+ },
+ "pooled": {
+  "TravelPlanner/all": {
+   "n": 282,
+   "first_fraction": {
+    "mean": 0.644,
+    "median": 0.714,
+    "min": 0.207,
+    "max": 0.828
+   },
+   "mean_fraction": {
+    "mean": 0.627,
+    "median": 0.679,
+    "min": 0.207,
+    "max": 0.828
+   },
+   "selective_valid": 214,
+   "global_valid": 2,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 45,
+     "selective_valid": 37,
+     "global_valid": 0
+    },
+    "25-50%": {
+     "n": 26,
+     "selective_valid": 14,
+     "global_valid": 1
+    },
+    "50-75%": {
+     "n": 70,
+     "selective_valid": 55,
+     "global_valid": 0
+    },
+    "75-100%": {
+     "n": 141,
+     "selective_valid": 108,
+     "global_valid": 1
+    }
+   }
+  },
+  "Trip/all": {
+   "n": 562,
+   "first_fraction": {
+    "mean": 0.55,
+    "median": 0.5,
+    "min": 0.083,
+    "max": 0.983
+   },
+   "mean_fraction": {
+    "mean": 0.515,
+    "median": 0.486,
+    "min": 0.185,
+    "max": 0.983
+   },
+   "decision_fraction": {
+    "mean": 0.201,
+    "median": 0.2,
+    "min": 0.1,
+    "max": 0.667
+   },
+   "suffix_fraction": {
+    "mean": 0.619,
+    "median": 0.6,
+    "min": 0.125,
+    "max": 1.0
+   },
+   "selective_valid": 16,
+   "global_valid": 136,
+   "by_first_fraction": {
+    "0-25%": {
+     "n": 74,
+     "selective_valid": 0,
+     "global_valid": 17
+    },
+    "25-50%": {
+     "n": 206,
+     "selective_valid": 1,
+     "global_valid": 34
+    },
+    "50-75%": {
+     "n": 137,
+     "selective_valid": 8,
+     "global_valid": 47
+    },
+    "75-100%": {
+     "n": 145,
+     "selective_valid": 7,
+     "global_valid": 38
+    }
+   }
+  }
+ },
+ "global_per_episode": {
+  "TP": {
+   "episodes": 141,
+   "global_valid": 1
+  },
+  "Trip": {
+   "episodes": 281,
+   "global_valid": 68
+  }
+ },
+ "tp_selective_rounds": {
+  "D-chain/R4": {
+   "rounds": 117,
+   "accepted": 89,
+   "regression": 29,
+   "fails_down": 70,
+   "fails_same": 45,
+   "fails_up": 2
+  },
+  "D-chain/R5": {
+   "rounds": 160,
+   "accepted": 103,
+   "regression": 20,
+   "fails_same": 88,
+   "fails_down": 71,
+   "fails_up": 1
+  },
+  "D-auto/R4": {
+   "rounds": 99,
+   "accepted": 75,
+   "regression": 9,
+   "fails_down": 61,
+   "fails_same": 37,
+   "fails_up": 1
+  },
+  "D-auto/R5": {
+   "rounds": 186,
+   "accepted": 78,
+   "regression": 24,
+   "fails_same": 122,
+   "fails_down": 60,
+   "fails_up": 4
+  }
+ },
+ "trip_selective_rounds": {
+  "R4-P0": {
+   "rounds": 1314,
+   "accepted": 433,
+   "fails_same": 729,
+   "fails_down": 499,
+   "fails_up": 86
+  },
+  "R5-P1": {
+   "rounds": 1756,
+   "accepted": 474,
+   "fails_same": 1052,
+   "fails_down": 568,
+   "fails_up": 136
+  }
+ },
+ "trip_successful_repairs_where": {
+  "structured/global": {
+   "changes_before_first_fail": 37,
+   "changes_at_or_after": 31
+  },
+  "structured/R4-P0": {
+   "changes_before_first_fail": 1,
+   "changes_at_or_after": 8
+  },
+  "structured/R5-P1": {
+   "changes_at_or_after": 7
+  },
+  "direct/global": {
+   "changes_before_first_fail": 1,
+   "changes_at_or_after": 5
+  }
+ }
+}

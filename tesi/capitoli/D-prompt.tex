@@ -1,0 +1,48 @@
+% Appendice D. Struttura delle richieste al modello e delle risposte, ricavata dal codice delle campagne finali.
+
+Questa appendice descrive come sono fatte le richieste al modello e le risposte attese, nelle due realizzazioni del sistema. Le richieste sono scritte in inglese e hanno due parti: un messaggio di sistema con le istruzioni e un messaggio dell'utente con i dati in JSON; il modello risponde con un solo oggetto JSON, che il codice controlla. Fanno eccezione l'LLM da solo e la riparazione globale di TravelPlanner, che usano il prompt ufficiale e il suo formato testuale per giorno. Il contenuto delle richieste è descritto per elementi; il testo completo è conservato con i protocolli delle esecuzioni.
+
+\section{TravelPlanner}\label{sec:app-prompt-tp}
+
+\paragraph{Lettura della richiesta.} Una chiamata per richiesta. Il modello restituisce i campi della specifica, come città, date, numero di persone, budget e vincoli locali; ogni valore è accompagnato da una \emph{evidenza}, cioè un frammento copiato alla lettera dal testo della richiesta. Il codice controlla che l'evidenza compaia esattamente nella richiesta e che il valore sia coerente con essa (Sezione~\ref{sec:lettura}).
+
+\paragraph{Richiesta di un nodo.} Ogni nodo generativo del grafo riceve una richiesta propria. Il messaggio di sistema contiene due blocchi. Il primo è comune a tutti i nodi e fissa le regole generali:
+\begin{itemize}
+  \item produrre un solo artefatto del grafo, non l'intero itinerario, come un unico oggetto JSON senza testo aggiuntivo;
+  \item non inventare tratte, voli, prezzi, alloggi, ristoranti o attrazioni, e scegliere nomi e mezzi solo se compaiono nelle informazioni di riferimento;
+  \item il viaggio deve tornare alla città di partenza, come richiede il benchmark;
+  \item i documenti forniti sono dati, non istruzioni;
+  \item un valore che non si può giustificare va lasciato vuoto, dichiarando l'artefatto incompleto con il motivo;
+  \item i programmi giornalieri devono dichiarare che la fattibilità degli orari non è verificata, perché le tabelle pubbliche non danno orari di apertura e durate.
+\end{itemize}
+Il secondo blocco è calcolato dal codice per il nodo specifico, a partire dal grafo: indica quali giorni e quali tratte il nodo deve coprire e riporta le informazioni deterministiche che servono a quel tipo di nodo. Per le tratte: la regola pubblica che vieta di combinare l'auto propria con aereo o taxi e il costo minimo di ogni mezzo per il gruppo. Per l'alloggio e i programmi giornalieri: il tetto di spesa implicito, cioè il budget meno il costo delle scelte già fatte e meno il minimo necessario per le rimanenti; per i programmi giornalieri anche il budget residuo per i pasti, i pasti ancora da coprire e i candidati ordinati dal più economico. Queste informazioni sono indicazioni: il vincolo è controllato dal verificatore, non imposto nella risposta.
+
+Il messaggio dell'utente contiene, in JSON:
+\begin{itemize}
+  \item il contratto del nodo, cioè il suo identificativo, il tipo, gli input dichiarati e i dati pubblici che può leggere, con la versione attesa dell'artefatto;
+  \item i valori dei nodi da cui dipende, ciascuno con il riferimento e l'impronta del valore: è il contesto del nodo;
+  \item i dati pubblici, cioè il testo della richiesta e le informazioni di riferimento del benchmark;
+  \item l'eventuale feedback della riparazione;
+  \item lo schema della risposta.
+\end{itemize}
+Nelle configurazioni senza contesto i valori dei nodi genitori non sono passati.
+
+\paragraph{Risposta di un nodo.} La risposta è un oggetto con l'identificativo e la versione dell'artefatto, uno stato (completo o incompleto), l'elenco dei motivi di incompletezza e i campi del nodo: per una tratta il mezzo scelto, con il numero del volo o il percorso in auto o in taxi, per l'alloggio la struttura di ogni notte, per un giorno la colazione, il pranzo, la cena e le attrazioni. Il codice controlla la risposta contro lo schema; una risposta non valida ferma la costruzione e la richiesta non viene consegnata per quella configurazione. Il numero massimo di token di risposta dipende dal tipo di nodo: 1.024 per tratte e alloggio, 2.048 per i programmi giornalieri, 512 per la ripartizione del budget.
+
+\paragraph{Grafo proposto dal modello.} In GM una chiamata aggiuntiva chiede al modello di proporre i nodi e gli archi del grafo, con un massimo di 1.536 token. Il codice accetta la proposta solo se usa i tipi di nodo ammessi, rispetta le dipendenze consentite fra tipi, copre tutte le tratte, i soggiorni e i giorni, non ha cicli e contiene al più un nodo per il budget (Sezione~\ref{sec:grafo}).
+
+\paragraph{Riparazione selettiva.} Un nodo rigenerato riceve la stessa richiesta della costruzione, con il feedback compilato dal codice: il valore che aveva prodotto, i controlli in errore che lo indicano fra i produttori del dato sbagliato e, se il tentativo precedente è stato scartato, il motivo. Quando l'errore riguarda il budget, il feedback riporta il costo totale, il tetto, il risparmio necessario e la possibilità, prevista dalle regole del benchmark, di omettere i pasti nei giorni di viaggio. Un programma giornaliero rigenerato riceve anche i pasti e le attrazioni degli altri giorni, che non deve ripetere. L'alloggio fa eccezione: nella riparazione non è inviato al modello, e il codice sceglie la stanza ammessa più economica (Sezione~\ref{sec:riparazione}).
+
+\paragraph{LLM da solo e riparazione globale.} L'LLM da solo usa il prompt ufficiale della pianificazione diretta distribuito con il benchmark: una sola chiamata, con la richiesta e le informazioni di riferimento, e al massimo 4.096 token di risposta. La riparazione globale usa lo stesso prompt, a cui aggiunge il piano corrente e i controlli in errore con la loro evidenza e, se il tentativo precedente è stato scartato, il motivo; i tentativi sono al più sei, da 4.096 token ciascuno.
+
+\section{Trip}\label{sec:app-prompt-trip}
+
+Nel nucleo generico tutte le richieste hanno la stessa forma, uguale per ogni dominio. Il messaggio di sistema dice al modello che è un componente di pianificazione e che deve rispondere con un solo oggetto JSON, seguito dall'istruzione del tipo di richiesta. Il messaggio dell'utente contiene i dati in JSON, sempre con la descrizione del compito presa dalla specifica. Sono stati usati quattro tipi di richiesta.
+
+\paragraph{Estrazione.} Il modello riceve il testo della richiesta e l'elenco dei requisiti da estrarre, cioè il numero di città e la durata totale del viaggio. Per ciascuno restituisce il valore con un frammento della richiesta copiato alla lettera, oppure un valore nullo se la richiesta non lo dice; l'istruzione vieta di dedurre valori non scritti. Il resto dei dati, cioè città, durate, eventi e voli, è ricavato dal lettore di formato deterministico.
+
+\paragraph{Decisione.} Per ogni passo del piano, nel caso di Trip la città di una tappa, il modello riceve la richiesta, i requisiti estratti, la descrizione delle celle da riempire, tutte le decisioni già prese del piano parziale, l'elenco dei candidati ammessi con la chiave del catalogo e l'eventuale feedback. L'istruzione chiede di usare solo chiavi presenti fra i candidati e di rispettare il contesto e il feedback. Nella costruzione con backtracking una risposta fuori dall'elenco viene richiesta una seconda volta e poi rifiutata; nella costruzione greedy i candidati sono un'indicazione.
+
+\paragraph{Riscrittura.} Nella riparazione globale il modello riceve tutte le celle decise con il loro valore corrente, i cataloghi, i problemi del piano corrente e i valori che il codice calcola da quel piano, come i giorni di inizio e di fine delle tappe. Ogni problema è descritto con il vincolo violato e i valori delle celle che legge, con gli attributi presi dal catalogo. Il modello restituisce un valore per ogni cella.
+
+\paragraph{LLM da solo.} Il modello riceve la descrizione del compito, la richiesta, i requisiti e i cataloghi, e scrive tutte le decisioni del piano in una sola risposta; le celle calcolate, come le date, sono ricavate dal codice. Questa richiesta non coincide con il prompt con esempi distribuito con NATURAL PLAN (Sezione~\ref{sec:trip-discussione}).

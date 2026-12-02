@@ -1,0 +1,26 @@
+% Stile comune degli schemi TikZ della tesi. Colori uguali a scripts/thesis_figures/stile.py:
+% blu = riparazione selettiva (RBC), arancio = riparazione globale (RG), rosso = violazione.
+% Richiede: \usepackage{tikz} e \usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{inchiostro}{HTML}{1A1A1A}
+\definecolor{tenue}{HTML}{55534F}
+\definecolor{griglia}{HTML}{DCDAD5}
+\definecolor{selettiva}{HTML}{2A78D6}
+\definecolor{globale}{HTML}{EB6834}
+\definecolor{violazione}{HTML}{D03B3B}
+\definecolor{valido}{HTML}{0CA30C}
+\tikzset{
+  schema/.style={font=\footnotesize, >={Stealth[length=2.2mm]}, line width=0.6pt, draw=tenue, text=inchiostro,
+    every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}},
+  % passo svolto dal modello (sceglie) e passo svolto dal codice (calcola, controlla)
+  modello/.style={draw=selettiva, fill=selettiva!10, rounded corners=2pt, align=center, inner sep=3pt},
+  codice/.style={draw=tenue, fill=griglia!45, rounded corners=2pt, align=center, inner sep=3pt},
+  dato/.style={draw=tenue, fill=white, align=center, inner sep=3pt},
+  freccia/.style={->, draw=tenue},
+  ritorno/.style={->, draw=violazione},
+  esterno/.style={draw=tenue, dashed, rounded corners=2pt, align=center, inner sep=3pt},
+  nodo/.style={draw=tenue, fill=white, rounded corners=2pt, minimum width=1.15cm, minimum height=0.5cm, inner sep=1.5pt},
+  rigenerato/.style={nodo, draw=selettiva, fill=selettiva!18},
+  riscritto/.style={nodo, draw=globale, fill=globale!18},
+  etichetta/.style={font=\footnotesize\itshape, text=tenue},
+  piccola/.style={font=\scriptsize\itshape, text=tenue},
+}

@@ -1,0 +1,24 @@
+{
+ "name": "natural_plan_trip_smoke",
+ "spec": "domains.natural_plan_trip:SPEC",
+ "parser": "formats.natural_plan:record",
+ "data": {
+  "path": "../../../../results/kernel_v1_live_np_trip_smoke/test.json",
+  "id": "id",
+  "query": "prompt_0shot",
+  "gold": "golden_plan"
+ },
+ "export": {
+  "format": "text",
+  "per": "stop",
+  "separator": "\n",
+  "empty": "",
+  "header": "Here is the trip plan for visiting the {cities} European cities for {days} days:\n\n",
+  "block": "{flight}**Day {start}-{end}:** Visiting {city} for {stay} days."
+ },
+ "read_gold": "domains.natural_plan_trip:READ_GOLD",
+ "delivery": {
+  "view": "formats.natural_plan:evaluator_view",
+  "expect": "domains.natural_plan_trip:evaluator_expectation"
+ }
+}

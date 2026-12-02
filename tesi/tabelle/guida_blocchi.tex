@@ -1,0 +1,19 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.GUIDA (tesi_risultati_completi_20261127.md, sezione 9)
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Proprietà del problema & Blocco consigliato & Evidenza \\
+\midrule
+I vincoli si possono controllare con il codice & Un verificatore deterministico al centro: decide quando un piano è valido e dove sbaglia & Entrambi i benchmark: nessun piano della struttura accettato a torto con Qwen \\
+Le decisioni si influenzano (budget comune, diversità, date) & Collegare i nodi e passare il contesto calcolato; costa solo token di input & TravelPlanner, Qwen: senza archi o senza contesto 0--2 piani validi su 308, con entrambi 196 \\
+La forma del grafo non è ovvia & Ricavarla dai vincoli o usare la catena, non chiederla al modello & TravelPlanner: GM vale quanto GC con 1,4 chiamate in più; su Trip GV vale quanto GC, ma ogni decisione vede tutto il piano parziale \\
+Le opzioni ammesse si possono calcolare & Candidati vincolanti con backtracking & Trip: 63 punti in più della costruzione greedy \\
+Letti i dati, il problema è solo combinatorio & Ricerca deterministica; l'LLM serve solo a leggere & Trip: 120 record su 120 con una chiamata (una sola evidenza) \\
+Nessuna catena di valori calcolati fra le posizioni & Riparazione selettiva RBC: salva di più e costa meno & TravelPlanner: 79\% dei piani da riparare contro l'1--10\% di RG; 6,3 chiamate per piano salvato \\
+Valori calcolati a catena (date cumulative, risorse che si consumano) & Riparazione globale RG, oppure una selettiva che risalga la catena fino all'inizio & Trip, costruzione greedy: RG 31\% dei piani da riparare, la selettiva al più 7,5\% \\
+La dimensione del problema varia molto & Un budget di chiamate proporzionale alla dimensione, o la ricerca senza LLM oltre una soglia & Trip: da 2 a 27 chiamate fra 3 e 10 città; 22 dei 25 fallimenti del backtracking da 8 città in su \\
+La richiesta è in linguaggio libero, con vincoli impliciti & Investire nella lettura della richiesta: è il collo di bottiglia che resta & TravelPlanner: 41 richieste non consegnate, quasi tutte per la lettura, contro 15 piani consegnati e non validi \\
+\bottomrule
+\end{tabular}

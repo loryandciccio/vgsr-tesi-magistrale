@@ -1,0 +1,535 @@
+{
+ "note": "offline, from saved runs only; TravelPlanner outcomes are the operational verifier, Trip outcomes the kernel; a failing episode can count in several families",
+ "travelplanner": {
+  "b0_failing_checks": {
+   "activity": 265,
+   "budget": 105,
+   "diverse_restaurants": 31,
+   "meal": 31,
+   "minimum_stay": 91,
+   "present_accommodation": 8,
+   "present_meals": 2,
+   "requirement": 65,
+   "transport_modes": 13
+  },
+  "b0_outcome": {
+   "FAIL": 269,
+   "None": 39
+  },
+  "b0_unknown_checks": {
+   "budget": 16,
+   "budget_cost_coverage": 265,
+   "lodging_identity": 8,
+   "meal": 7,
+   "minimum_stay": 8,
+   "occupancy": 8,
+   "requirement": 13,
+   "timing": 265
+  },
+  "d_chain_r5_funnel": {
+   "R5_not_repaired": 15,
+   "not_delivered": 41,
+   "repaired_by_R5": 56,
+   "valid_at_S0": 196
+  },
+  "d_chain_s0_failing_checks": {
+   "budget": 29,
+   "diverse_restaurants": 1,
+   "present_accommodation": 42,
+   "present_transport": 1,
+   "transport": 1
+  },
+  "not_delivered_reasons": {
+   "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 28,
+   "ineligible_single_destination:interpretation_incomplete": 8,
+   "invalid_output": 3,
+   "segments_not_usable": 2
+  },
+  "queries": 308,
+  "r5_not_repaired_failing_checks": {
+   "budget": 14,
+   "requirement": 1
+  },
+  "r5_not_repaired_stop_reason": {
+   "wallet_insufficient_for_candidates": 15
+  }
+ },
+ "trip": {
+  "v1.1": {
+   "A_greedy/guards": {
+    "after_global_fail_by_size": {
+     "3-5": 4,
+     "6-7": 7,
+     "8+": 12
+    },
+    "after_global_fail_families": {
+     "direct_flight": 15,
+     "event_window": 20
+    },
+    "after_global_valid": 7,
+    "episodes": 30,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 7,
+     "6-7": 7,
+     "8+": 13
+    },
+    "s0_fail_families": {
+     "city_set": 25,
+     "direct_flight": 26,
+     "event_window": 11
+    },
+    "s0_valid": 3,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 10,
+     "6-7": 7,
+     "8+": 13
+    }
+   },
+   "S_search/guards": {
+    "after_global_fail_by_size": {},
+    "after_global_fail_families": {},
+    "after_global_valid": 30,
+    "episodes": 30,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {},
+    "s0_fail_families": {},
+    "s0_valid": 30,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 10,
+     "6-7": 7,
+     "8+": 13
+    }
+   },
+   "main/guards": {
+    "after_global_fail_by_size": {
+     "8+": 2
+    },
+    "after_global_fail_families": {
+     "distinct_cities": 1,
+     "event_window": 2
+    },
+    "after_global_valid": 28,
+    "episodes": 30,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "8+": 2
+    },
+    "s0_fail_families": {
+     "city_set": 2,
+     "direct_flight": 2
+    },
+    "s0_valid": 28,
+    "search_outcome_on_fail": {
+     "budget_exhausted": 2
+    },
+    "size": {
+     "3-5": 10,
+     "6-7": 7,
+     "8+": 13
+    }
+   }
+  },
+  "v1.3": {
+   "A_greedy/chain": {
+    "after_global_fail_by_size": {
+     "3-5": 12,
+     "6-7": 9,
+     "8+": 17
+    },
+    "after_global_fail_families": {
+     "city_set": 1,
+     "direct_flight": 24,
+     "distinct_cities": 1,
+     "event_window": 33,
+     "total_days": 1
+    },
+    "after_global_valid": 22,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 22,
+     "6-7": 12,
+     "8+": 19
+    },
+    "s0_fail_families": {
+     "city_set": 42,
+     "direct_flight": 50,
+     "event_window": 21
+    },
+    "s0_valid": 7,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   },
+   "A_greedy/guards": {
+    "after_global_fail_by_size": {
+     "3-5": 12,
+     "6-7": 8,
+     "8+": 17
+    },
+    "after_global_fail_families": {
+     "direct_flight": 25,
+     "distinct_cities": 1,
+     "event_window": 33,
+     "total_days": 1
+    },
+    "after_global_valid": 23,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 22,
+     "6-7": 12,
+     "8+": 19
+    },
+    "s0_fail_families": {
+     "city_set": 42,
+     "direct_flight": 50,
+     "event_window": 20
+    },
+    "s0_valid": 7,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   },
+   "S_search/chain": {
+    "after_global_fail_by_size": {},
+    "after_global_fail_families": {},
+    "after_global_valid": 60,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {},
+    "s0_fail_families": {},
+    "s0_valid": 60,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   },
+   "S_search/guards": {
+    "after_global_fail_by_size": {},
+    "after_global_fail_families": {},
+    "after_global_valid": 60,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {},
+    "s0_fail_families": {},
+    "s0_valid": 60,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   },
+   "main/chain": {
+    "after_global_fail_by_size": {
+     "3-5": 2,
+     "8+": 7
+    },
+    "after_global_fail_families": {
+     "direct_flight": 4,
+     "distinct_cities": 1,
+     "event_window": 8,
+     "total_days": 1
+    },
+    "after_global_valid": 51,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 2,
+     "6-7": 1,
+     "8+": 7
+    },
+    "s0_fail_families": {
+     "city_set": 10,
+     "direct_flight": 10
+    },
+    "s0_valid": 50,
+    "search_outcome_on_fail": {
+     "budget_exhausted": 6,
+     "no_alternative": 4
+    },
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   },
+   "main/direct": {
+    "after_global_fail_by_size": {
+     "3-5": 7,
+     "6-7": 6,
+     "8+": 17
+    },
+    "after_global_fail_families": {
+     "direct_flight": 18,
+     "distinct_cities": 1,
+     "event_window": 27,
+     "total_days": 1
+    },
+    "after_global_valid": 30,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 7,
+     "6-7": 7,
+     "8+": 18
+    },
+    "s0_fail_families": {
+     "city_set": 3,
+     "direct_flight": 23,
+     "distinct_cities": 1,
+     "event_window": 28,
+     "total_days": 1
+    },
+    "s0_valid": 28,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   },
+   "main/guards": {
+    "after_global_fail_by_size": {
+     "3-5": 2,
+     "8+": 7
+    },
+    "after_global_fail_families": {
+     "direct_flight": 4,
+     "distinct_cities": 1,
+     "event_window": 8,
+     "total_days": 1
+    },
+    "after_global_valid": 51,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 2,
+     "6-7": 1,
+     "8+": 7
+    },
+    "s0_fail_families": {
+     "city_set": 10,
+     "direct_flight": 10
+    },
+    "s0_valid": 50,
+    "search_outcome_on_fail": {
+     "budget_exhausted": 6,
+     "no_alternative": 4
+    },
+    "size": {
+     "3-5": 29,
+     "6-7": 12,
+     "8+": 19
+    }
+   }
+  },
+  "v1.4": {
+   "A_greedy/chain": {
+    "after_global_fail_by_size": {
+     "3-5": 3,
+     "6-7": 7,
+     "8+": 24
+    },
+    "after_global_fail_families": {
+     "direct_flight": 24,
+     "distinct_cities": 2,
+     "event_window": 29,
+     "total_days": 1
+    },
+    "after_global_valid": 26,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 9,
+     "6-7": 11,
+     "8+": 28
+    },
+    "s0_fail_families": {
+     "city_set": 45,
+     "direct_flight": 48,
+     "event_window": 18
+    },
+    "s0_valid": 12,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   },
+   "A_greedy/guards": {
+    "after_global_fail_by_size": {
+     "3-5": 3,
+     "6-7": 7,
+     "8+": 23
+    },
+    "after_global_fail_families": {
+     "direct_flight": 20,
+     "distinct_cities": 2,
+     "event_window": 27,
+     "total_days": 2
+    },
+    "after_global_valid": 27,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 9,
+     "6-7": 11,
+     "8+": 28
+    },
+    "s0_fail_families": {
+     "city_set": 45,
+     "direct_flight": 48,
+     "event_window": 17
+    },
+    "s0_valid": 12,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   },
+   "S_search/chain": {
+    "after_global_fail_by_size": {},
+    "after_global_fail_families": {},
+    "after_global_valid": 60,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {},
+    "s0_fail_families": {},
+    "s0_valid": 60,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   },
+   "S_search/guards": {
+    "after_global_fail_by_size": {},
+    "after_global_fail_families": {},
+    "after_global_valid": 60,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {},
+    "s0_fail_families": {},
+    "s0_valid": 60,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   },
+   "main/chain": {
+    "after_global_fail_by_size": {
+     "8+": 14
+    },
+    "after_global_fail_families": {
+     "direct_flight": 7,
+     "distinct_cities": 2,
+     "event_window": 13
+    },
+    "after_global_valid": 46,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "8+": 15
+    },
+    "s0_fail_families": {
+     "city_set": 15,
+     "direct_flight": 15
+    },
+    "s0_valid": 45,
+    "search_outcome_on_fail": {
+     "budget_exhausted": 12,
+     "no_alternative": 3
+    },
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   },
+   "main/direct": {
+    "after_global_fail_by_size": {
+     "3-5": 7,
+     "6-7": 6,
+     "8+": 24
+    },
+    "after_global_fail_families": {
+     "direct_flight": 19,
+     "distinct_cities": 1,
+     "event_window": 32,
+     "total_days": 1
+    },
+    "after_global_valid": 23,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "3-5": 8,
+     "6-7": 8,
+     "8+": 25
+    },
+    "s0_fail_families": {
+     "city_set": 3,
+     "direct_flight": 26,
+     "distinct_cities": 2,
+     "event_window": 34,
+     "total_days": 1
+    },
+    "s0_valid": 19,
+    "search_outcome_on_fail": {},
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   },
+   "main/guards": {
+    "after_global_fail_by_size": {
+     "8+": 14
+    },
+    "after_global_fail_families": {
+     "direct_flight": 9,
+     "distinct_cities": 1,
+     "event_window": 14
+    },
+    "after_global_valid": 46,
+    "episodes": 60,
+    "extraction_failed": 0,
+    "s0_fail_by_size": {
+     "8+": 15
+    },
+    "s0_fail_families": {
+     "city_set": 15,
+     "direct_flight": 15
+    },
+    "s0_valid": 45,
+    "search_outcome_on_fail": {
+     "budget_exhausted": 12,
+     "no_alternative": 3
+    },
+    "size": {
+     "3-5": 21,
+     "6-7": 11,
+     "8+": 28
+    }
+   }
+  }
+ }
+}

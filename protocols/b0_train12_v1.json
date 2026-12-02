@@ -1,0 +1,82 @@
+{
+  "protocol_id": "b0_train12_v1",
+  "status": "prepared_not_executed",
+  "purpose": "Exploratory train diagnostics, not an official split score",
+  "dataset_id": "osunlp/TravelPlanner",
+  "dataset_revision": "8736504ecfc31b7f8b7e40122873c337e83fff7c",
+  "dataset_sha256": "2c02c4a31bf08599ea84013565a05d9a1a0a1b0c7613ded0ca932fb964780da1",
+  "split": "train",
+  "row_indices_in_execution_order": [
+    1,
+    2,
+    5,
+    10,
+    15,
+    20,
+    21,
+    25,
+    30,
+    35,
+    40,
+    41
+  ],
+  "selection_rule": "Lowest unseen row per (days,level) cell; add next unseen in (3,easy),(5,medium),(7,hard); sort ascending. train:0 excluded as already inspected.",
+  "model": "lab-qwen38",
+  "generation": {
+    "temperature": 0.0,
+    "seed": null,
+    "max_tokens": 4096,
+    "reasoning_mode": "off",
+    "timeout_seconds": 180.0
+  },
+  "prompt_template_id": "travelplanner_direct",
+  "prompt_version": "1",
+  "prompt_sha256": "62c9858ea22f5b9fbd3cd3ee8d2bd149a96126333e64bddc084b2f5cbdfeac07",
+  "parser_version": "direct_literal_v2",
+  "audit_version": "b0_artifacts_v2",
+  "max_attempts_per_instance": 1,
+  "campaign_concurrency": 1,
+  "authorized_qwen_concurrency_ceiling": 4,
+  "context_policy": {
+    "status": "requires_total_window_confirmation_before_campaign",
+    "counter_id": "utf8_json_bytes_plus_256_per_message_plus_64_v1",
+    "allow_estimate": true,
+    "safety_margin_tokens": 512,
+    "verified_total_window_tokens": null,
+    "verified_total_window_source": null,
+    "separate_input_limit_check_required": true,
+    "no_truncation": true,
+    "max_estimated_admission_tokens_selected": 55710,
+    "estimator_rule": "if verified_total_window_tokens < 55710, replace the estimator with a verified counter in a new protocol version before execution; never block individual instances due to the estimator",
+    "verified_input_limit_tokens": null,
+    "verified_input_limit_source": null
+  },
+  "failure_policy": "Retain all artifacts and partial responses; no retry, continuation, repair, replacement, or best-of selection. Preflight blocks recorded separately with zero requests and unknown usage.",
+  "official_evaluation": "Separate final offline phase, not run; never a generation or repair oracle",
+  "role": "development_exploratory",
+  "final_comparisons": "full validation split after freezing method, parser, backbone, prompt, budget and evaluation protocol",
+  "reference_parser_version": "reference_tables_v2",
+  "submission_version": "direct_submission_v2",
+  "literal_parser_retained": "direct_literal_v1",
+  "ledger_policy": {
+    "live_namespace": "results/campaigns/<protocol_id>/<manifest_sha256[:16]>/",
+    "offline_namespace": "results/b0-offline/campaigns/<protocol_id>/<manifest_sha256[:16]>/",
+    "claimable_states": [
+      "absent",
+      "local_failure"
+    ],
+    "consumed_states": [
+      "sending",
+      "completed",
+      "uncertain"
+    ],
+    "before_send": "fsync sending immediately before completion; no automatic retry",
+    "reconciliation": {
+      "stale_claimed": "local_failure",
+      "stale_sending": "uncertain"
+    },
+    "events": "append-only fsynced events.jsonl; current row snapshots atomic replace under flock",
+    "active": "per-row flock held for entire execution",
+    "reset": "not supported; owner intervention implies a new protocol"
+  }
+}

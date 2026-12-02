@@ -1,0 +1,19 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.POSIZIONAMENTO (abstract letti il 29/11/2026, vedi bibliografia.bib)
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+Approccio & Chi costruisce il piano & Chi lo verifica & Dopo un errore \\
+\midrule
+LLM da solo, con ragionamento esplicito~\cite{wei2022chain,xie2024travelplanner} & il modello, in una chiamata & nessuno & nulla \\
+Autocorrezione~\cite{madaan2023selfrefine,shinn2023reflexion} & il modello & il modello stesso, o un segnale del compito & il modello riscrive la risposta \\
+Agenti con decomposizione~\cite{zhang2025pmc,choi2026atlas,bui2026himap} & più istanze del modello con ruoli diversi & agenti critici o monitor dei vincoli globali & critica iterativa o nuova pianificazione dei sotto-compiti \\
+LLM-Modulo~\cite{kambhampati2024position,gundawar2024robust} & il modello & critici esterni dei vincoli & il modello propone un nuovo piano con le critiche \\
+Traduzione per un risolutore~\cite{liu2023llmp,hao2024formal} & un pianificatore o un risolutore formale & il risolutore & nessuna riparazione: il piano è corretto se lo è la traduzione \\
+Ricerca evolutiva~\cite{lee2025evolving} & il modello, su una popolazione di piani & una funzione di valutazione programmata & nuove generazioni di piani \\
+Grafi con riparazione locale~\cite{zhang2026atg,xia2026grasp} & il modello, nodo per nodo su un DAG & segnali dell'ambiente e verifiche per nodo & si rigenera solo la parte colpita \\
+\midrule
+VGSR (questa tesi) & il modello sceglie nodo per nodo, il codice calcola il resto & verificatore deterministico, indipendente dal valutatore ufficiale & riparazione selettiva o globale, confrontate sugli stessi piani e con lo stesso verificatore \\
+\bottomrule
+\end{tabular}

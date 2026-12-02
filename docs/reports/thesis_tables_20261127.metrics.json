@@ -1,0 +1,1684 @@
+{
+ "grid_calls": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48
+ ],
+ "note": "offline, from saved runs only; TravelPlanner success is the operational verifier, Trip success is kernel_pass with a valid export round trip; Trip units are server fields, not verified tokens",
+ "travelplanner": {
+  "a1_repair_curves": {
+   "D-auto": {
+    "R1": {
+     "calls_per_saved": 7.0,
+     "calls_total": 371,
+     "eligible": 70,
+     "median_calls_to_success": 3,
+     "saved": 53,
+     "saved_within_calls": {
+      "1": 3,
+      "12": 53,
+      "16": 53,
+      "2": 9,
+      "24": 53,
+      "3": 28,
+      "32": 53,
+      "4": 30,
+      "48": 53,
+      "6": 46,
+      "8": 49
+     }
+    },
+    "R2": {
+     "calls_per_saved": 10.1,
+     "calls_total": 537,
+     "eligible": 70,
+     "median_calls_to_success": 6,
+     "saved": 53,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 53,
+      "16": 53,
+      "2": 0,
+      "24": 53,
+      "3": 0,
+      "32": 53,
+      "4": 1,
+      "48": 53,
+      "6": 47,
+      "8": 47
+     }
+    },
+    "R4": {
+     "calls_per_saved": 10.2,
+     "calls_total": 543,
+     "eligible": 70,
+     "median_calls_to_success": 6,
+     "saved": 53,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 53,
+      "16": 53,
+      "2": 0,
+      "24": 53,
+      "3": 0,
+      "32": 53,
+      "4": 1,
+      "48": 53,
+      "6": 46,
+      "8": 46
+     }
+    },
+    "R5": {
+     "calls_per_saved": 6.8,
+     "calls_total": 338,
+     "eligible": 70,
+     "median_calls_to_success": 2.0,
+     "saved": 50,
+     "saved_within_calls": {
+      "1": 20,
+      "12": 50,
+      "16": 50,
+      "2": 28,
+      "24": 50,
+      "3": 44,
+      "32": 50,
+      "4": 47,
+      "48": 50,
+      "6": 48,
+      "8": 50
+     }
+    },
+    "global": {
+     "calls_per_saved": 420.0,
+     "calls_total": 420,
+     "eligible": 70,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     }
+    }
+   },
+   "D-chain": {
+    "R1": {
+     "calls_per_saved": 7.8,
+     "calls_total": 411,
+     "eligible": 71,
+     "median_calls_to_success": 3,
+     "saved": 53,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 53,
+      "16": 53,
+      "2": 0,
+      "24": 53,
+      "3": 27,
+      "32": 53,
+      "4": 27,
+      "48": 53,
+      "6": 44,
+      "8": 49
+     }
+    },
+    "R2": {
+     "calls_per_saved": 10.4,
+     "calls_total": 541,
+     "eligible": 71,
+     "median_calls_to_success": 5.0,
+     "saved": 52,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 52,
+      "16": 52,
+      "2": 0,
+      "24": 52,
+      "3": 0,
+      "32": 52,
+      "4": 0,
+      "48": 52,
+      "6": 41,
+      "8": 41
+     }
+    },
+    "R4": {
+     "calls_per_saved": 9.7,
+     "calls_total": 532,
+     "eligible": 71,
+     "median_calls_to_success": 5,
+     "saved": 55,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 55,
+      "16": 55,
+      "2": 0,
+      "24": 55,
+      "3": 0,
+      "32": 55,
+      "4": 0,
+      "48": 55,
+      "6": 42,
+      "8": 42
+     }
+    },
+    "R5": {
+     "calls_per_saved": 6.3,
+     "calls_total": 351,
+     "eligible": 71,
+     "median_calls_to_success": 3.0,
+     "saved": 56,
+     "saved_within_calls": {
+      "1": 12,
+      "12": 56,
+      "16": 56,
+      "2": 14,
+      "24": 56,
+      "3": 43,
+      "32": 56,
+      "4": 50,
+      "48": 56,
+      "6": 51,
+      "8": 52
+     }
+    },
+    "global": {
+     "calls_per_saved": 422.0,
+     "calls_total": 422,
+     "eligible": 71,
+     "median_calls_to_success": 2,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 1,
+      "16": 1,
+      "2": 1,
+      "24": 1,
+      "3": 1,
+      "32": 1,
+      "4": 1,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     }
+    }
+   }
+  },
+  "a6_cost": {
+   "B0": {
+    "calls": 308,
+    "http_seconds": 2226,
+    "output_reserved": 1261568,
+    "queries": 308
+   },
+   "D-auto": {
+    "calls": 2594,
+    "http_seconds": 18095,
+    "output_reserved": 3725312,
+    "queries": 308
+   },
+   "D-auto+R1": {
+    "calls": 2965,
+    "http_seconds": 20534,
+    "output_reserved": 4382720,
+    "queries": 308
+   },
+   "D-auto+R2": {
+    "calls": 3131,
+    "http_seconds": 21435,
+    "output_reserved": 4513792,
+    "queries": 308
+   },
+   "D-auto+R4": {
+    "calls": 3137,
+    "http_seconds": 21128,
+    "output_reserved": 4520960,
+    "queries": 308
+   },
+   "D-auto+R5": {
+    "calls": 2932,
+    "http_seconds": 20359,
+    "output_reserved": 4375552,
+    "queries": 308
+   },
+   "D-auto+global": {
+    "calls": 3014,
+    "http_seconds": 23885,
+    "output_reserved": 5445632,
+    "queries": 308
+   },
+   "D-chain": {
+    "calls": 2148,
+    "http_seconds": 11418,
+    "output_reserved": 3297280,
+    "queries": 308
+   },
+   "D-chain+R1": {
+    "calls": 2559,
+    "http_seconds": 13827,
+    "output_reserved": 4034560,
+    "queries": 308
+   },
+   "D-chain+R2": {
+    "calls": 2689,
+    "http_seconds": 14825,
+    "output_reserved": 4184064,
+    "queries": 308
+   },
+   "D-chain+R4": {
+    "calls": 2680,
+    "http_seconds": 14267,
+    "output_reserved": 4170752,
+    "queries": 308
+   },
+   "D-chain+R5": {
+    "calls": 2499,
+    "http_seconds": 13696,
+    "output_reserved": 3993600,
+    "queries": 308
+   },
+   "D-chain+global": {
+    "calls": 2570,
+    "http_seconds": 17352,
+    "output_reserved": 5025792,
+    "queries": 308
+   }
+  },
+  "queries": 308
+ },
+ "travelplanner_verifier": {
+  "glm": {
+   "B0-initial": {
+    "agreement": 0.7468,
+    "disagreements": 78
+   },
+   "D-auto-R1": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-auto-R2": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-auto-R4": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-auto-R5": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-auto-global": {
+    "agreement": 0.9935,
+    "disagreements": 2
+   },
+   "D-auto-initial": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-chain-R1": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-chain-R2": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-chain-R4": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-chain-R5": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-chain-global": {
+    "agreement": 0.9903,
+    "disagreements": 3
+   },
+   "D-chain-initial": {
+    "agreement": 0.9968,
+    "disagreements": 1
+   },
+   "D-chain-nc-initial": {
+    "agreement": 1.0,
+    "disagreements": 0
+   },
+   "D-fixed-initial": {
+    "agreement": 1.0,
+    "disagreements": 0
+   },
+   "D-fixed-nc-initial": {
+    "agreement": 1.0,
+    "disagreements": 0
+   }
+  },
+  "glm_false_positive_count": 1,
+  "glm_false_positive_rule": "valid_cuisine",
+  "qwen": {
+   "B0-initial": {
+    "agreement": 0.7792,
+    "local_fail_official_pass": 56,
+    "local_pass_official_fail": 0
+   },
+   "D-auto-R1": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-auto-R2": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-auto-R4": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-auto-R5": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-auto-global": {
+    "agreement": 0.9805,
+    "local_fail_official_pass": 6,
+    "local_pass_official_fail": 0
+   },
+   "D-auto-initial": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-R1": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-R2": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-R4": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-R5": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-global": {
+    "agreement": 0.9805,
+    "local_fail_official_pass": 6,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-initial": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-chain-nc-initial": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-fixed-initial": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   },
+   "D-fixed-nc-initial": {
+    "agreement": 1.0,
+    "local_fail_official_pass": 0,
+    "local_pass_official_fail": 0
+   }
+  }
+ },
+ "trip_a1_repair_curves": {
+  "v1.1": {
+   "A_greedy/guards": {
+    "R4-P0": {
+     "calls_per_saved": 303.0,
+     "calls_total": 303,
+     "median_calls_to_success": 2,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 1,
+      "16": 1,
+      "2": 1,
+      "24": 1,
+      "3": 1,
+      "32": 1,
+      "4": 1,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     },
+     "to_repair": 27
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 312,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 27
+    },
+    "global": {
+     "calls_per_saved": 13.5,
+     "calls_total": 54,
+     "median_calls_to_success": 1.0,
+     "saved": 4,
+     "saved_within_calls": {
+      "1": 3,
+      "12": 4,
+      "16": 4,
+      "2": 4,
+      "24": 4,
+      "3": 4,
+      "32": 4,
+      "4": 4,
+      "48": 4,
+      "6": 4,
+      "8": 4
+     },
+     "to_repair": 27
+    }
+   },
+   "main/guards": {
+    "R4-P0": {
+     "calls_per_saved": null,
+     "calls_total": 24,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 2
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 24,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 2
+    },
+    "global": {
+     "calls_per_saved": null,
+     "calls_total": 6,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 2
+    }
+   }
+  },
+  "v1.3": {
+   "A_greedy/chain": {
+    "R4-P0": {
+     "calls_per_saved": 140.5,
+     "calls_total": 562,
+     "median_calls_to_success": 3.0,
+     "saved": 4,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 4,
+      "16": 4,
+      "2": 0,
+      "24": 4,
+      "3": 4,
+      "32": 4,
+      "4": 4,
+      "48": 4,
+      "6": 4,
+      "8": 4
+     },
+     "to_repair": 53
+    },
+    "R5-P1": {
+     "calls_per_saved": 140.0,
+     "calls_total": 560,
+     "median_calls_to_success": 2.0,
+     "saved": 4,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 4,
+      "16": 4,
+      "2": 4,
+      "24": 4,
+      "3": 4,
+      "32": 4,
+      "4": 4,
+      "48": 4,
+      "6": 4,
+      "8": 4
+     },
+     "to_repair": 53
+    },
+    "global": {
+     "calls_per_saved": 6.1,
+     "calls_total": 91,
+     "median_calls_to_success": 1,
+     "saved": 15,
+     "saved_within_calls": {
+      "1": 12,
+      "12": 15,
+      "16": 15,
+      "2": 15,
+      "24": 15,
+      "3": 15,
+      "32": 15,
+      "4": 15,
+      "48": 15,
+      "6": 15,
+      "8": 15
+     },
+     "to_repair": 53
+    }
+   },
+   "A_greedy/guards": {
+    "R4-P0": {
+     "calls_per_saved": null,
+     "calls_total": 579,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 53
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 579,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 53
+    },
+    "global": {
+     "calls_per_saved": 5.9,
+     "calls_total": 95,
+     "median_calls_to_success": 1.0,
+     "saved": 16,
+     "saved_within_calls": {
+      "1": 12,
+      "12": 16,
+      "16": 16,
+      "2": 16,
+      "24": 16,
+      "3": 16,
+      "32": 16,
+      "4": 16,
+      "48": 16,
+      "6": 16,
+      "8": 16
+     },
+     "to_repair": 53
+    }
+   },
+   "main/chain": {
+    "R4-P0": {
+     "calls_per_saved": null,
+     "calls_total": 114,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 10
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 115,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 10
+    },
+    "global": {
+     "calls_per_saved": 22.0,
+     "calls_total": 22,
+     "median_calls_to_success": 1,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 1,
+      "12": 1,
+      "16": 1,
+      "2": 1,
+      "24": 1,
+      "3": 1,
+      "32": 1,
+      "4": 1,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     },
+     "to_repair": 10
+    }
+   },
+   "main/direct": {
+    "global": {
+     "calls_per_saved": 19.5,
+     "calls_total": 39,
+     "median_calls_to_success": 1.0,
+     "saved": 2,
+     "saved_within_calls": {
+      "1": 2,
+      "12": 2,
+      "16": 2,
+      "2": 2,
+      "24": 2,
+      "3": 2,
+      "32": 2,
+      "4": 2,
+      "48": 2,
+      "6": 2,
+      "8": 2
+     },
+     "to_repair": 32
+    }
+   },
+   "main/guards": {
+    "R4-P0": {
+     "calls_per_saved": null,
+     "calls_total": 120,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 10
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 120,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 10
+    },
+    "global": {
+     "calls_per_saved": 22.0,
+     "calls_total": 22,
+     "median_calls_to_success": 1,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 1,
+      "12": 1,
+      "16": 1,
+      "2": 1,
+      "24": 1,
+      "3": 1,
+      "32": 1,
+      "4": 1,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     },
+     "to_repair": 10
+    }
+   }
+  },
+  "v1.4": {
+   "A_greedy/chain": {
+    "R4-P0": {
+     "calls_per_saved": 279.0,
+     "calls_total": 558,
+     "median_calls_to_success": 10.5,
+     "saved": 2,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 2,
+      "16": 2,
+      "2": 0,
+      "24": 2,
+      "3": 0,
+      "32": 2,
+      "4": 0,
+      "48": 2,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 48
+    },
+    "R5-P1": {
+     "calls_per_saved": 280.0,
+     "calls_total": 560,
+     "median_calls_to_success": 10.5,
+     "saved": 2,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 2,
+      "16": 2,
+      "2": 0,
+      "24": 2,
+      "3": 0,
+      "32": 2,
+      "4": 0,
+      "48": 2,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 48
+    },
+    "global": {
+     "calls_per_saved": 6.7,
+     "calls_total": 94,
+     "median_calls_to_success": 1.0,
+     "saved": 14,
+     "saved_within_calls": {
+      "1": 8,
+      "12": 14,
+      "16": 14,
+      "2": 13,
+      "24": 14,
+      "3": 14,
+      "32": 14,
+      "4": 14,
+      "48": 14,
+      "6": 14,
+      "8": 14
+     },
+     "to_repair": 48
+    }
+   },
+   "A_greedy/guards": {
+    "R4-P0": {
+     "calls_per_saved": 281.0,
+     "calls_total": 562,
+     "median_calls_to_success": 5.5,
+     "saved": 2,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 2,
+      "16": 2,
+      "2": 0,
+      "24": 2,
+      "3": 0,
+      "32": 2,
+      "4": 0,
+      "48": 2,
+      "6": 2,
+      "8": 2
+     },
+     "to_repair": 48
+    },
+    "R5-P1": {
+     "calls_per_saved": 568.0,
+     "calls_total": 568,
+     "median_calls_to_success": 6,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 1,
+      "16": 1,
+      "2": 0,
+      "24": 1,
+      "3": 0,
+      "32": 1,
+      "4": 0,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     },
+     "to_repair": 48
+    },
+    "global": {
+     "calls_per_saved": 6.2,
+     "calls_total": 93,
+     "median_calls_to_success": 1,
+     "saved": 15,
+     "saved_within_calls": {
+      "1": 8,
+      "12": 15,
+      "16": 15,
+      "2": 13,
+      "24": 15,
+      "3": 14,
+      "32": 15,
+      "4": 15,
+      "48": 15,
+      "6": 15,
+      "8": 15
+     },
+     "to_repair": 48
+    }
+   },
+   "main/chain": {
+    "R4-P0": {
+     "calls_per_saved": null,
+     "calls_total": 175,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 15
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 177,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 15
+    },
+    "global": {
+     "calls_per_saved": 32.0,
+     "calls_total": 32,
+     "median_calls_to_success": 1,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 1,
+      "12": 1,
+      "16": 1,
+      "2": 1,
+      "24": 1,
+      "3": 1,
+      "32": 1,
+      "4": 1,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     },
+     "to_repair": 15
+    }
+   },
+   "main/direct": {
+    "global": {
+     "calls_per_saved": 12.2,
+     "calls_total": 49,
+     "median_calls_to_success": 1.0,
+     "saved": 4,
+     "saved_within_calls": {
+      "1": 4,
+      "12": 4,
+      "16": 4,
+      "2": 4,
+      "24": 4,
+      "3": 4,
+      "32": 4,
+      "4": 4,
+      "48": 4,
+      "6": 4,
+      "8": 4
+     },
+     "to_repair": 41
+    }
+   },
+   "main/guards": {
+    "R4-P0": {
+     "calls_per_saved": null,
+     "calls_total": 180,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 15
+    },
+    "R5-P1": {
+     "calls_per_saved": null,
+     "calls_total": 180,
+     "median_calls_to_success": null,
+     "saved": 0,
+     "saved_within_calls": {
+      "1": 0,
+      "12": 0,
+      "16": 0,
+      "2": 0,
+      "24": 0,
+      "3": 0,
+      "32": 0,
+      "4": 0,
+      "48": 0,
+      "6": 0,
+      "8": 0
+     },
+     "to_repair": 15
+    },
+    "global": {
+     "calls_per_saved": 30.0,
+     "calls_total": 30,
+     "median_calls_to_success": 1,
+     "saved": 1,
+     "saved_within_calls": {
+      "1": 1,
+      "12": 1,
+      "16": 1,
+      "2": 1,
+      "24": 1,
+      "3": 1,
+      "32": 1,
+      "4": 1,
+      "48": 1,
+      "6": 1,
+      "8": 1
+     },
+     "to_repair": 15
+    }
+   }
+  }
+ },
+ "trip_a3_pooled": {
+  "paired_sign_tests": {
+   "A_greedy/chain Global vs R4-P0": {
+    "both": 25,
+    "neither": 72,
+    "only_first": 23,
+    "only_second": 0,
+    "p": 2.38e-07
+   },
+   "A_greedy/chain Global vs R5-P1": {
+    "both": 25,
+    "neither": 72,
+    "only_first": 23,
+    "only_second": 0,
+    "p": 2.38e-07
+   },
+   "A_greedy/guards Global vs R4-P0": {
+    "both": 21,
+    "neither": 70,
+    "only_first": 29,
+    "only_second": 0,
+    "p": 3.73e-09
+   },
+   "A_greedy/guards Global vs R5-P1": {
+    "both": 20,
+    "neither": 70,
+    "only_first": 30,
+    "only_second": 0,
+    "p": 1.86e-09
+   },
+   "B0 (main/direct S0) vs main/guards S0": {
+    "both": 44,
+    "neither": 22,
+    "only_first": 3,
+    "only_second": 51,
+    "p": 2.92e-12
+   },
+   "B0 Global vs main/guards Global": {
+    "both": 51,
+    "neither": 21,
+    "only_first": 2,
+    "only_second": 46,
+    "p": 8.36e-12
+   },
+   "B0 vs main/guards Global": {
+    "both": 46,
+    "neither": 22,
+    "only_first": 1,
+    "only_second": 51,
+    "p": 2.35e-14
+   },
+   "main/guards Global vs R4-P0": {
+    "both": 95,
+    "neither": 23,
+    "only_first": 2,
+    "only_second": 0,
+    "p": 0.5
+   },
+   "main/guards Global vs R5-P1": {
+    "both": 95,
+    "neither": 23,
+    "only_first": 2,
+    "only_second": 0,
+    "p": 0.5
+   },
+   "main/guards S0 vs S_search/guards S0": {
+    "both": 95,
+    "neither": 0,
+    "only_first": 0,
+    "only_second": 25,
+    "p": 5.96e-08
+   },
+   "main/guards vs main/chain S0": {
+    "both": 95,
+    "neither": 25,
+    "only_first": 0,
+    "only_second": 0,
+    "p": 1.0
+   }
+  },
+  "rates": {
+   "A_greedy/chain": {
+    "R4-P0": {
+     "n": 120,
+     "valid": 25,
+     "wilson95": [
+      0.145,
+      0.289
+     ]
+    },
+    "R5-P1": {
+     "n": 120,
+     "valid": 25,
+     "wilson95": [
+      0.145,
+      0.289
+     ]
+    },
+    "S0": {
+     "n": 120,
+     "valid": 19,
+     "wilson95": [
+      0.104,
+      0.234
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 48,
+     "wilson95": [
+      0.317,
+      0.489
+     ]
+    }
+   },
+   "A_greedy/guards": {
+    "R4-P0": {
+     "n": 120,
+     "valid": 21,
+     "wilson95": [
+      0.117,
+      0.253
+     ]
+    },
+    "R5-P1": {
+     "n": 120,
+     "valid": 20,
+     "wilson95": [
+      0.111,
+      0.243
+     ]
+    },
+    "S0": {
+     "n": 120,
+     "valid": 19,
+     "wilson95": [
+      0.104,
+      0.234
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 50,
+     "wilson95": [
+      0.332,
+      0.506
+     ]
+    }
+   },
+   "S_search/chain": {
+    "R4-P0": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    },
+    "R5-P1": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    },
+    "S0": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    }
+   },
+   "S_search/guards": {
+    "R4-P0": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    },
+    "R5-P1": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    },
+    "S0": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 120,
+     "wilson95": [
+      0.969,
+      1.0
+     ]
+    }
+   },
+   "main/chain": {
+    "R4-P0": {
+     "n": 120,
+     "valid": 95,
+     "wilson95": [
+      0.711,
+      0.855
+     ]
+    },
+    "R5-P1": {
+     "n": 120,
+     "valid": 95,
+     "wilson95": [
+      0.711,
+      0.855
+     ]
+    },
+    "S0": {
+     "n": 120,
+     "valid": 95,
+     "wilson95": [
+      0.711,
+      0.855
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 97,
+     "wilson95": [
+      0.729,
+      0.869
+     ]
+    }
+   },
+   "main/direct": {
+    "S0": {
+     "n": 120,
+     "valid": 47,
+     "wilson95": [
+      0.309,
+      0.481
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 53,
+     "wilson95": [
+      0.356,
+      0.531
+     ]
+    }
+   },
+   "main/guards": {
+    "R4-P0": {
+     "n": 120,
+     "valid": 95,
+     "wilson95": [
+      0.711,
+      0.855
+     ]
+    },
+    "R5-P1": {
+     "n": 120,
+     "valid": 95,
+     "wilson95": [
+      0.711,
+      0.855
+     ]
+    },
+    "S0": {
+     "n": 120,
+     "valid": 95,
+     "wilson95": [
+      0.711,
+      0.855
+     ]
+    },
+    "global": {
+     "n": 120,
+     "valid": 97,
+     "wilson95": [
+      0.729,
+      0.869
+     ]
+    }
+   }
+  },
+  "runs": [
+   "v1.3",
+   "v1.4"
+  ]
+ },
+ "trip_a6_cost": {
+  "v1.1": {
+   "A_greedy/guards": {
+    "calls_R4-P0": 303,
+    "calls_R5-P1": 312,
+    "calls_construction": 129,
+    "calls_extraction": 30,
+    "calls_global": 54,
+    "episodes": 30,
+    "units_in": 339381,
+    "units_out": 5683,
+    "valid_R4-P0": 4,
+    "valid_R5-P1": 3,
+    "valid_global": 7,
+    "valid_s0": 3
+   },
+   "S_search/guards": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 0,
+    "calls_extraction": 30,
+    "calls_global": 0,
+    "episodes": 30,
+    "units_in": 49491,
+    "units_out": 3413,
+    "valid_R4-P0": 30,
+    "valid_R5-P1": 30,
+    "valid_global": 30,
+    "valid_s0": 30
+   },
+   "main/guards": {
+    "calls_R4-P0": 24,
+    "calls_R5-P1": 24,
+    "calls_construction": 342,
+    "calls_extraction": 30,
+    "calls_global": 6,
+    "episodes": 30,
+    "units_in": 902747,
+    "units_out": 9451,
+    "valid_R4-P0": 28,
+    "valid_R5-P1": 28,
+    "valid_global": 28,
+    "valid_s0": 28
+   }
+  },
+  "v1.3": {
+   "A_greedy/chain": {
+    "calls_R4-P0": 562,
+    "calls_R5-P1": 560,
+    "calls_construction": 256,
+    "calls_extraction": 60,
+    "calls_global": 91,
+    "episodes": 60,
+    "units_in": 648823,
+    "units_out": 11380,
+    "valid_R4-P0": 11,
+    "valid_R5-P1": 11,
+    "valid_global": 22,
+    "valid_s0": 7
+   },
+   "A_greedy/guards": {
+    "calls_R4-P0": 579,
+    "calls_R5-P1": 579,
+    "calls_construction": 259,
+    "calls_extraction": 60,
+    "calls_global": 95,
+    "episodes": 60,
+    "units_in": 656517,
+    "units_out": 11435,
+    "valid_R4-P0": 7,
+    "valid_R5-P1": 7,
+    "valid_global": 23,
+    "valid_s0": 7
+   },
+   "S_search/chain": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 0,
+    "calls_extraction": 60,
+    "calls_global": 0,
+    "episodes": 60,
+    "units_in": 94351,
+    "units_out": 6807,
+    "valid_R4-P0": 60,
+    "valid_R5-P1": 60,
+    "valid_global": 60,
+    "valid_s0": 60
+   },
+   "S_search/guards": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 0,
+    "calls_extraction": 60,
+    "calls_global": 0,
+    "episodes": 60,
+    "units_in": 94351,
+    "units_out": 6807,
+    "valid_R4-P0": 60,
+    "valid_R5-P1": 60,
+    "valid_global": 60,
+    "valid_s0": 60
+   },
+   "main/chain": {
+    "calls_R4-P0": 114,
+    "calls_R5-P1": 115,
+    "calls_construction": 587,
+    "calls_extraction": 60,
+    "calls_global": 22,
+    "episodes": 60,
+    "units_in": 1542460,
+    "units_out": 17294,
+    "valid_R4-P0": 50,
+    "valid_R5-P1": 50,
+    "valid_global": 51,
+    "valid_s0": 50
+   },
+   "main/direct": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 60,
+    "calls_extraction": 60,
+    "calls_global": 39,
+    "episodes": 60,
+    "units_in": 323057,
+    "units_out": 14065,
+    "valid_R4-P0": 0,
+    "valid_R5-P1": 0,
+    "valid_global": 30,
+    "valid_s0": 28
+   },
+   "main/guards": {
+    "calls_R4-P0": 120,
+    "calls_R5-P1": 120,
+    "calls_construction": 587,
+    "calls_extraction": 60,
+    "calls_global": 22,
+    "episodes": 60,
+    "units_in": 1542224,
+    "units_out": 17301,
+    "valid_R4-P0": 50,
+    "valid_R5-P1": 50,
+    "valid_global": 51,
+    "valid_s0": 50
+   }
+  },
+  "v1.4": {
+   "A_greedy/chain": {
+    "calls_R4-P0": 558,
+    "calls_R5-P1": 560,
+    "calls_construction": 272,
+    "calls_extraction": 60,
+    "calls_global": 94,
+    "episodes": 60,
+    "units_in": 722236,
+    "units_out": 11687,
+    "valid_R4-P0": 14,
+    "valid_R5-P1": 14,
+    "valid_global": 26,
+    "valid_s0": 12
+   },
+   "A_greedy/guards": {
+    "calls_R4-P0": 562,
+    "calls_R5-P1": 568,
+    "calls_construction": 270,
+    "calls_extraction": 60,
+    "calls_global": 93,
+    "episodes": 60,
+    "units_in": 717633,
+    "units_out": 11644,
+    "valid_R4-P0": 14,
+    "valid_R5-P1": 13,
+    "valid_global": 27,
+    "valid_s0": 12
+   },
+   "S_search/chain": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 0,
+    "calls_extraction": 60,
+    "calls_global": 0,
+    "episodes": 60,
+    "units_in": 99770,
+    "units_out": 6834,
+    "valid_R4-P0": 60,
+    "valid_R5-P1": 60,
+    "valid_global": 60,
+    "valid_s0": 60
+   },
+   "S_search/guards": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 0,
+    "calls_extraction": 60,
+    "calls_global": 0,
+    "episodes": 60,
+    "units_in": 99770,
+    "units_out": 6834,
+    "valid_R4-P0": 60,
+    "valid_R5-P1": 60,
+    "valid_global": 60,
+    "valid_s0": 60
+   },
+   "main/chain": {
+    "calls_R4-P0": 175,
+    "calls_R5-P1": 177,
+    "calls_construction": 819,
+    "calls_extraction": 60,
+    "calls_global": 32,
+    "episodes": 60,
+    "units_in": 2214908,
+    "units_out": 21375,
+    "valid_R4-P0": 45,
+    "valid_R5-P1": 45,
+    "valid_global": 46,
+    "valid_s0": 45
+   },
+   "main/direct": {
+    "calls_R4-P0": 0,
+    "calls_R5-P1": 0,
+    "calls_construction": 60,
+    "calls_extraction": 60,
+    "calls_global": 49,
+    "episodes": 60,
+    "units_in": 356701,
+    "units_out": 14820,
+    "valid_R4-P0": 0,
+    "valid_R5-P1": 0,
+    "valid_global": 23,
+    "valid_s0": 19
+   },
+   "main/guards": {
+    "calls_R4-P0": 180,
+    "calls_R5-P1": 180,
+    "calls_construction": 820,
+    "calls_extraction": 60,
+    "calls_global": 30,
+    "episodes": 60,
+    "units_in": 2209333,
+    "units_out": 21425,
+    "valid_R4-P0": 45,
+    "valid_R5-P1": 45,
+    "valid_global": 46,
+    "valid_s0": 45
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "ablations": [
+  {
+   "candidates": "advisory",
+   "construction": "greedy",
+   "construction_budget": null,
+   "id": "A_greedy"
+  },
+  {
+   "construction": "search",
+   "construction_budget": 5000,
+   "id": "S_search"
+  }
+ ],
+ "approvals": {
+  "approved": [
+   "varianti main + A_greedy + S_search (scelta)",
+   "split 40 sviluppo / 30 test, già approvato per la versione 1.0"
+  ],
+  "granted_by": "Lorenzo Cozzolino",
+  "granted_on": "2026-11-24",
+  "pending": [
+   "budgets.max_total_calls = 5000 e codice al code_sha256 di code_note: da confermare con l'autorizzazione live"
+  ]
+ },
+ "benchmarks": [
+  "natural_plan_trip_live"
+ ],
+ "budgets": {
+  "call_budget_per_repair": 12,
+  "max_total_calls": 5000,
+  "note": "tetto di sicurezza dal caso peggiore, per non fermare la run a metà: main 30 x (1 estrazione + 40 costruzione + 3 x 12 riparazione) = 2310; A_greedy 30 x (1 + 10 + 36) = 1410; S_search 30 x (1 + 36) = 1110; totale 4830. Prova offline: massimo 1467. Global max_rounds 12, R4/R5 call_budget 12: stesso tetto per braccio"
+ },
+ "code_note": "codice al code_sha256 581fad5f5afe098ed0110a60327ec6ef558dadfa903501cc61db0d668ec3a60a",
+ "dry_run": {
+  "calls": {
+   "faulty": 1467,
+   "faulty_gold_repair": 1301,
+   "oracle": 1431
+  },
+  "note": "prova offline con gli stand-in deterministici di experiments/kernel_v1_offline.py, nessuna rete: misura le chiamate, non è un risultato (gli stand-in scelgono in modo meccanico)",
+  "replay_identical": true
+ },
+ "forbidden": {
+  "data": [
+   "benchmark sigillati",
+   "data/natural_plan/meeting_planning.json",
+   "results/lobo_v1/"
+  ],
+  "feedback": [
+   "Official Evaluator come segnale di repair"
+  ],
+  "reuse": [
+   "RQ0 v0.9.1"
+  ]
+ },
+ "launch": {
+  "authorization_keys": [
+   "protocol_sha256",
+   "model",
+   "model_family",
+   "max_concurrency",
+   "code_sha256",
+   "granted_by",
+   "granted_on"
+  ],
+  "command": "python3 live/with_keychain.py -- python3 -I -S -B live/run_live.py --protocol <protocollo congelato> --authorization <autorizzazione.json> --audit-dir <nuova> --out <nuova>"
+ },
+ "ledger": {
+  "format": "gplan-replay-ledger/2",
+  "one_new_ledger_per_run": true,
+  "replay_check": "prima dell'analisi, replay offline completo del ledger sotto lo stesso protocollo (hash, nome, modo): risultati identici tolti i tempi, ogni chiamata registrata servita una sola volta, nessuna chiamata residua",
+  "reuse_allowed": false
+ },
+ "metrics": {
+  "official_evaluator": "exact match di NATURAL PLAN solo dopo tutti gli episodi, sulle esportazioni, come misura secondaria; mai come feedback di repair; nessun dato di test usato nello sviluppo",
+  "paired": "confronti a coppie sullo stesso S0, per episodio",
+  "primary": "successo consegnato per braccio sugli stessi episodi: kernel_pass dello stato finale e export_roundtrip.ok (gate di consegna); il certificato CERTIFIED_UNDER_ASSUMPTIONS come claim aggiuntivo di R4-P0 e R5-P1",
+  "secondary": [
+   "chiamate di repair per episodio",
+   "unità di input/output (non token)",
+   "quota kernel_pass",
+   "assunzioni per episodio",
+   "episodi INCONCLUSIVE per motivo"
+  ]
+ },
+ "model_conditions": [
+  "qwen_live"
+ ],
+ "model_limits": {
+  "keys": "solo Portachiavi macOS tramite live/with_keychain.py; la disponibilità della chiave non è un'autorizzazione",
+  "max_concurrency": {
+   "glm": 1,
+   "qwen": 4
+  }
+ },
+ "models": {
+  "decoding": "deterministico (temperature 0, nessun campionamento); tetti di output per task di live/backend.CAPS",
+  "qwen_live": "Qwen del laboratorio tramite il codice revisionato di live/ (QwenModel su QwenTransport): modello lab-qwen38, temperatura 0, thinking disattivato, concorrenza 1, un tentativo più un solo ritentativo prima dell'invio; un POST incerto ferma la run senza ripetere"
+ },
+ "name": "r5_kernel_v1_live_np_trip_v1_1",
+ "pipeline": {
+  "arms": [
+   "global",
+   "R4-P0",
+   "R5-P1"
+  ],
+  "call_budget": 12,
+  "candidates": "binding",
+  "closure_mode": "selective",
+  "conditions": [
+   "guards"
+  ],
+  "construction": "backtrack",
+  "construction_budget": 40,
+  "feedback": "grounded",
+  "historical_round_limit": 12,
+  "improve_rounds": 2,
+  "max_rounds": 12,
+  "protocol": "kernel_v1",
+  "repair_search": {
+   "acceptance": "dominance",
+   "backjump": true,
+   "screening": true
+  },
+  "reuse_repeats": true
+ },
+ "purpose": "Primo esperimento LIVE preregistrato del kernel di verifica fidato su NATURAL PLAN Trip, versione 1.1 (sostituisce la 1.0, congelata e mai eseguita). 30 istanze di test reali, disgiunte dallo sviluppo e dai pilota, modello Qwen del laboratorio. Tre varianti sugli stessi episodi: main = costruzione con backtracking guidato dal modello e candidati vincolanti (budget 40 chiamate di costruzione per episodio); A_greedy = la costruzione a un passaggio con candidati consultivi (la struttura precedente), stesso feedback e stessa riparazione; S_search = la stessa ricerca con scelte deterministiche, senza chiamate di pianificazione, riferimento della sola struttura (non un metodo LLM). In ogni variante Global, R4-P0 e R5-P1 riparano lo stesso S0. Misura il successo consegnato (kernel_pass e gate di consegna). È un primo risultato su piccola scala, non una stima sul benchmark intero.",
+ "qualification": {
+  "dev_examples": "../results/kernel_v1_live_np_trip/dev.json",
+  "dev_examples_sha256": "468704cf698bf0b80f969a39697a1ed25365a618829faa08ec9ed6a69e332bd8",
+  "graded_note": "un piano graduato per record di sviluppo: l'ordine di visita della risposta pred_5shot_pro del dataset; official_pass è l'exact match del benchmark sul testo esportato di quel piano, calcolato offline su dati di sviluppo (experiments/natural_plan_trip_live_split.py)",
+  "instance_reference_plans": "non usati per certificare",
+  "method": "kernel.qualify_spec per spec hash, con mutazioni e falsificazione obbligatorie, sigillo che include il digest dei dati di sviluppo; hash del file di sviluppo nel protocollo",
+  "require_graded": true,
+  "seals": {
+   "natural_plan_trip_live": {
+    "seal": "4f59cc299539eb720edde75d593d3e10bfd5d94441dce0f70f5f65f0d9d1a861",
+    "spec_hash": "04e747bba49b4c0c246c399d4d8a932a4a241dc20de77ef9019ae67aa9f11934"
+   }
+  }
+ },
+ "sha256": "b70587e26b4af336963663bcb889d558a4df43bbe20be014343fe10dc4a34a47",
+ "split": {
+  "data_sha256": {
+   "natural_plan_trip_live": "f701bd5655496cfabe62d9273f1b4d938d8a7b238132f39f5c64ff2d592d277c"
+  },
+  "development": "40 record: ['trip_planning_example_637', 'trip_planning_example_1274', 'trip_planning_example_1032', 'trip_planning_example_336', 'trip_planning_example_1579', 'trip_planning_example_485', 'trip_planning_example_48', 'trip_planning_example_673', 'trip_planning_example_126', 'trip_planning_example_1090', 'trip_planning_example_1004', 'trip_planning_example_1433', 'trip_planning_example_686', 'trip_planning_example_201', 'trip_planning_example_722', 'trip_planning_example_806', 'trip_planning_example_288', 'trip_planning_example_831', 'trip_planning_example_155', 'trip_planning_example_670', 'trip_planning_example_258', 'trip_planning_example_254', 'trip_planning_example_1316', 'trip_planning_example_173', 'trip_planning_example_291', 'trip_planning_example_148', 'trip_planning_example_1506', 'trip_planning_example_1172', 'trip_planning_example_1037', 'trip_planning_example_449', 'trip_planning_example_1250', 'trip_planning_example_1586', 'trip_planning_example_614', 'trip_planning_example_1130', 'trip_planning_example_1437', 'trip_planning_example_5', 'trip_planning_example_1583', 'trip_planning_example_1554', 'trip_planning_example_657', 'trip_planning_example_732']",
+  "excluded": "i 23 record dei pilota (seed pilot_trip_live_v1)",
+  "generator": "experiments/natural_plan_trip_live_split.py",
+  "seed": "kernel_v1_live_np_trip_v1",
+  "source": "data/natural_plan/trip_planning.json (non versionato)",
+  "source_sha256": "15c4755daec9433115f3a9f0dfdca5edafd4a10a7f51b742315eee65c6281e08",
+  "test": "30 record: ['trip_planning_example_1082', 'trip_planning_example_43', 'trip_planning_example_395', 'trip_planning_example_454', 'trip_planning_example_864', 'trip_planning_example_1576', 'trip_planning_example_1546', 'trip_planning_example_1034', 'trip_planning_example_1393', 'trip_planning_example_703', 'trip_planning_example_432', 'trip_planning_example_724', 'trip_planning_example_1240', 'trip_planning_example_860', 'trip_planning_example_1061', 'trip_planning_example_550', 'trip_planning_example_1085', 'trip_planning_example_358', 'trip_planning_example_798', 'trip_planning_example_527', 'trip_planning_example_281', 'trip_planning_example_544', 'trip_planning_example_2', 'trip_planning_example_1068', 'trip_planning_example_1572', 'trip_planning_example_1122', 'trip_planning_example_872', 'trip_planning_example_1116', 'trip_planning_example_1211', 'trip_planning_example_675']"
+ },
+ "status": "frozen",
+ "stopping_rules": {
+  "kernel_error": "un INCONCLUSIVE kernel_error si riporta, non si ripete",
+  "max_total_calls": "CallCapReached ferma la run, nessun retry",
+  "replay": "prima dell analisi: replay completo dal ledger, identico tolti i tempi",
+  "transport": "un POST incerto o un errore che può essere stato inviato ferma il trasporto: nessuna chiamata successiva, nessuna ripetizione automatica; la run si riporta come interrotta"
+ },
+ "success_criterion": {
+  "applies_to": "criterio comune a tutti i bracci sugli stessi episodi: kernel_pass dello stato finale (Global non eseguito su S0 già valido è giudicato su S0). Claim aggiuntivo per R4-P0 e R5-P1: CERTIFIED_UNDER_ASSUMPTIONS, con le assunzioni riportate; per tutti i bracci il successo richiede anche il gate di consegna (export_roundtrip.ok)",
+  "assumptions_reported": true,
+  "delivery_gate": true,
+  "state": "CERTIFIED_UNDER_ASSUMPTIONS"
+ },
+ "version": "1.1.0"
+}

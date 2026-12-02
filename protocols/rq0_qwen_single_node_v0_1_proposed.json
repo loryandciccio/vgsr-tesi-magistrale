@@ -1,0 +1,93 @@
+{
+  "protocol_id": "rq0-qwen-single-node-v0.1-proposed",
+  "status": "proposed_requires_review_and_explicit_authorization",
+  "execution_enabled": false,
+  "automatically_activatable": false,
+  "purpose": "One technical instrumented completion of segments on original train:1 inputs; no whole itinerary, repair, R0/R1/upstream comparison or efficacy claim.",
+  "instance": {
+    "dataset_sha256": "2c02c4a31bf08599ea84013565a05d9a1a0a1b0c7613ded0ca932fb964780da1",
+    "row_index": 1,
+    "split": "train"
+  },
+  "planner_input_sha256": "1d18a1c4cd47e906489efad90da412751d393e981db6a43a2e57d7bd24005501",
+  "node": {
+    "execution": "llm_proposed_not_executable",
+    "external": [
+      "reference_information"
+    ],
+    "identity": "segments",
+    "implementation": "rq0-real-contracts-v0.4",
+    "kind": "segments",
+    "parents": [
+      "specification"
+    ]
+  },
+  "artifact_version": 1,
+  "input_contract": "Only specification v1 derived deterministically from the complete original query, and complete original public reference_information. No model-generated mock artifacts, B0 output, labels or evaluator feedback.",
+  "specification_ref": {
+    "identity": "specification",
+    "version": 1
+  },
+  "specification_value_sha256": "2f646f44e7981bec5b3574227f7a6b83af3e4a05a6ddbe9fc0001f58c0798abe",
+  "structured_preview": "results/rq0/v0_4/revision_20261104/qwen_single_node.request.json",
+  "structured_request_sha256": "a10a2f91ea01dd179cfb6ed5ac1db548b9b230e0228a02969b7404e4602be7e5",
+  "payload_sha256": "a8886feb3e1ff647fe51da35987182c2161b4e0fe4896b1bab1b4d06c7ebe30e",
+  "prompt_prefix_sha256": "2eaced6a014374637ff6847ac338a624c522714fcee9af4a5e22426839dfb085",
+  "output_schema_sha256": "96b95d171fd9a98de5fe0f728d1eff745897bad2dd7ccdc139b35f50b4a1be3d",
+  "generation": {
+    "model": "lab-qwen38",
+    "temperature": 0,
+    "reasoning_requested": "off",
+    "enable_thinking": false,
+    "seed": null,
+    "max_output_tokens": 1024
+  },
+  "budget": {
+    "max_model_calls": 1,
+    "max_attempts_per_node": 1,
+    "max_attempts_per_episode": 1,
+    "max_input_admission_units": 65000,
+    "preview_input_admission_units": 17162,
+    "input_counter": "utf8_json_bytes_plus_256_per_message_plus_64_v1",
+    "count_is_estimate_not_guaranteed_upper_bound": true,
+    "max_episode_output_reserved": 1024,
+    "timeout_seconds": 180,
+    "episode_deadline_seconds": 240,
+    "safety_margin_tokens": 512,
+    "concurrency": 1,
+    "retry": false
+  },
+  "context_gate": {
+    "verified_total_window": null,
+    "verified_input_limit": null,
+    "verified_output_limit": null,
+    "requirement": "Before authorization verify current laboratory limits and the final rendered prompt counting/admission policy. No simulated 200000 or historical 131072 window adopted. Block rather than truncate."
+  },
+  "logging_before_send": [
+    "protocol/configuration/source/input/prompt/schema hashes",
+    "experiment and attempt identifiers, node identity/version",
+    "exact role-tagged messages/payload without credentials",
+    "all supplied artifact values/refs/hashes and external source values/hashes",
+    "reserved budgets and monotonic deadline/remaining time",
+    "fsynced sending event before the only HTTP attempt"
+  ],
+  "logging_after_send": [
+    "requested and returned model, provider request id if exposed",
+    "raw safe response/partial content and checksums, finish_reason",
+    "actual server prompt/completion/reasoning usage nullable, never simulated; missing reasoning not zero",
+    "HTTP transport and node/episode latency separately",
+    "schema/identity/partition validation results and accepted artifact with observed inputs",
+    "errors, timeout/cancellation, uncertain delivery; attempt remains consumed"
+  ],
+  "stop": "After the single completion or first block/error/timeout/interruption. No downstream nodes, continuation, response repair, alternate samples or retry. Any sending/uncertain attempt is never automatically resent.",
+  "technical_success": "One response with stop, matching model and exact segments artifact id/version/schema, valid contiguous dated partition and route contract, persisted output/provenance/usage. Not itinerary feasibility or operational recovery.",
+  "official_success": "NOT_EVALUATED",
+  "authorization_gates": [
+    "review original query interpretation and explicit round-trip convention",
+    "review and freeze this exact one-node payload/schema, budgets, inputs and hashes",
+    "confirm current context/input/output limits and admission policy",
+    "implement/review a separately authorized server adapter with TLS, safe secrets, persistent before_send, cancellation and uncertain-send handling",
+    "explicit owner authorization and separately versioned execution-ready protocol; this proposal cannot enable live in the current runner"
+  ],
+  "current_runner_boundary": "Only exact MockTransport accepted. The llm_proposed_not_executable node is proposal data; there is no code path or flag to dispatch it live."
+}

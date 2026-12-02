@@ -1,0 +1,21 @@
+% Schema 3: Trip. Una decisione per tappa (la citta', scelta dal modello); inizio e fine di ogni tappa li
+% calcola il codice. La fine della tappa k-1 fissa l'inizio della tappa k: e' la catena di valori calcolati.
+\begin{tikzpicture}[schema, x=3.45cm]
+  \foreach \k in {1,...,4} {
+    \node[modello, minimum width=1.5cm] (c\k) at (\k,1.7) {città $c_\k$};
+    \node[codice, minimum width=1.0cm] (s\k) at (\k-0.22,0.3) {inizio$_\k$};
+    \node[codice, minimum width=1.0cm] (e\k) at (\k+0.22,0.3) {fine$_\k$};
+    \draw[freccia] (c\k.south) -- node[right, piccola, pos=0.45] {durata} (e\k.north);
+    \draw[freccia] (s\k) -- (e\k);
+  }
+  \foreach \k [evaluate=\k as \p using int(\k-1)] in {2,3,4} {
+    \draw[->, draw=globale, line width=1.1pt] (e\p) -- (s\k);
+    \draw[freccia, dashed] (c\p) -- node[above, piccola] {volo diretto} (c\k);
+  }
+  \node[etichetta] at (4.6,0.3) {$\cdots$};
+  \node[font=\footnotesize, text=violazione, anchor=north] (ev) at (4,-0.55) {evento nella finestra di date};
+  \draw[->, draw=violazione] (ev.north) -- (s4.south);
+  \draw[->, draw=violazione] (ev.north) -- (e4.south);
+  \draw[globale, line width=1.1pt] (0.62,-0.62) -- ++(0.5cm,0);
+  \node[etichetta, anchor=west] at (0.79,-0.62) {catena: cambiare $c_1$ sposta le date di tutte le tappe dopo};
+\end{tikzpicture}

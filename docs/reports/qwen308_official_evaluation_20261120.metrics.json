@@ -1,0 +1,4228 @@
+{
+ "scope": "Qwen 308 three-day test queries; operational verifier vs official evaluator; descriptive",
+ "input_setting": "LLM-extracted constraints from the natural-language query; official structured annotations not used for planning or repair",
+ "annotations": {
+  "path": "build/travelplanner-test-c0edcef/test.csv",
+  "sha256": "841ad5d3d447b673ca208c2c620c9c1600267ca43c1aff135ffa1d92f1da06ea",
+  "hf_revision": "c0edcef5486863c597a7a070c0fa1860430c6343",
+  "used_as_planning_or_repair_input": false
+ },
+ "evaluator": {
+  "eval_py_commit": "98f73a461676cec96ee24eaf28476e6a0e5bf91e",
+  "eval_py_sha256": "8439d0f04716bbb60a1f2ae7f14e5e1fc365ba9a8b7e3f079fcc416632826040",
+  "constraint_runtime_commit": "e52c87f4ac348a3410c46dc3553c519db5ec5e23",
+  "pinned_sources": {
+   "commonsense_constraint.py": "13cfda27b03d3c638a3a597a8a5f9cbb21ab49fe482745f13db435c9b0c88a6d",
+   "hard_constraint.py": "18ffc300e9b61b87bcaf27fd54c5aa09c1319a4f403f308b53df3b696e5185b5",
+   "eval.py": "89dbb9e51c951e700f0a4a39798315f9c8fb4658b30f5bdb72727498c4676fb2"
+  },
+  "substitution": "load_dataset -> local csv builder on the verified annotations",
+  "datasets_version": "5.1.0"
+ },
+ "population": {
+  "n": 308,
+  "note": "all three-day test queries; Qwen blocks 1-3"
+ },
+ "denominators": {
+  "official_full_test": "1000 instances, empty plans for the 692 unexecuted queries (TravelPlanner rule)",
+  "subset": "308 three-day queries; subset metrics are not official benchmark scores"
+ },
+ "exports": {
+  "B0-initial": {
+   "merged_export_sha256": "8e3c5ff870b54f7b8058ab7d6ab70d0a3a850eb002cfbb90f28a3205c7e18ce3",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/B0.jsonl",
+     "sha256": "4f95ec827371cc73b7fb97430422a2fcb1df4de0f395300602bc559fd23cdb1f"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/B0-initial.jsonl",
+     "sha256": "6784c4d4823e22a091798698f8a53edd57dc57cd9714baec64f26108ee843b32"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/B0-initial.jsonl",
+     "sha256": "9f0bbc2d79f0c47f21d61635059a556d5a4c5e3159837b2f62170777cedac950"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.305,
+    "Commonsense Constraint Micro Pass Rate": 0.281,
+    "Commonsense Constraint Macro Pass Rate": 0.158,
+    "Hard Constraint Micro Pass Rate": 0.16899563318777291,
+    "Hard Constraint Macro Pass Rate": 0.133,
+    "Final Pass Rate": 0.068
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 305,
+    "commonsense_micro": {
+     "passed": 2248,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 158,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 387,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 133,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 68,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 35,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 305,
+      "false": 0,
+      "none_or_absent": 3
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 285,
+      "false": 20,
+      "none_or_absent": 3
+     },
+     "is_reasonable_visiting_city": {
+      "true": 297,
+      "false": 8,
+      "none_or_absent": 3
+     },
+     "is_valid_restaurants": {
+      "true": 271,
+      "false": 34,
+      "none_or_absent": 3
+     },
+     "is_valid_transportation": {
+      "true": 291,
+      "false": 14,
+      "none_or_absent": 3
+     },
+     "is_valid_attractions": {
+      "true": 305,
+      "false": 0,
+      "none_or_absent": 3
+     },
+     "is_valid_accommodation": {
+      "true": 204,
+      "false": 101,
+      "none_or_absent": 3
+     },
+     "is_not_absent": {
+      "true": 290,
+      "false": 15,
+      "none_or_absent": 3
+     },
+     "valid_cost": {
+      "true": 166,
+      "false": 104,
+      "not_evaluated_or_none": 38
+     },
+     "valid_room_rule": {
+      "true": 39,
+      "false": 54,
+      "not_evaluated_or_none": 215
+     },
+     "valid_cuisine": {
+      "true": 49,
+      "false": 16,
+      "not_evaluated_or_none": 243
+     },
+     "valid_room_type": {
+      "true": 74,
+      "false": 3,
+      "not_evaluated_or_none": 231
+     },
+     "valid_transportation": {
+      "true": 59,
+      "false": 0,
+      "not_evaluated_or_none": 249
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 101,
+     "commonsense_macro": {
+      "passed": 45,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 42,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 15,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 103,
+     "commonsense_macro": {
+      "passed": 53,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 49,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 29,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 101,
+     "commonsense_macro": {
+      "passed": 60,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 42,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 24,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-fixed-initial": {
+   "merged_export_sha256": "9ef707b8a2dfd6ade60d6eb7b6cdfb5f62d9ed46316906f1aae6fba02a279c38",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-fixed.jsonl",
+     "sha256": "41b391574f3f07e86dcb23f850f577573abd642df99a484f6a1101146ae5323e"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-fixed-initial.jsonl",
+     "sha256": "f459dc89c5d3a248de33f639ad7d138faa8b7cc5c1a4bddf9c86be4c14e7365d"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-fixed-initial.jsonl",
+     "sha256": "136f0d711e6e33026174cb4fabe7d2765b05162d51bd47645a8c8b2435c50b88"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.19525,
+    "Commonsense Constraint Macro Pass Rate": 0.0,
+    "Hard Constraint Micro Pass Rate": 0.188646288209607,
+    "Hard Constraint Macro Pass Rate": 0.196,
+    "Final Pass Rate": 0.0
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 1562,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 0,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 432,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 196,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 0,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 43,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 1,
+      "false": 266,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 2,
+      "false": 265,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 224,
+      "false": 43,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 209,
+      "false": 15,
+      "not_evaluated_or_none": 84
+     },
+     "valid_room_rule": {
+      "true": 55,
+      "false": 0,
+      "not_evaluated_or_none": 253
+     },
+     "valid_cuisine": {
+      "true": 45,
+      "false": 14,
+      "not_evaluated_or_none": 249
+     },
+     "valid_room_type": {
+      "true": 74,
+      "false": 0,
+      "not_evaluated_or_none": 234
+     },
+     "valid_transportation": {
+      "true": 49,
+      "false": 0,
+      "not_evaluated_or_none": 259
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 0,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 65,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 0,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 65,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 0,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 66,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-initial": {
+   "merged_export_sha256": "89522ddba25a88680b7323672f1e325432cf0da41e6b7761a79dc1384fea1ff9",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain.jsonl",
+     "sha256": "35d1ef0a86bf1424b88aa2fee193b2584f11bc634b9c791e6d377a31eec8b8dd"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-initial.jsonl",
+     "sha256": "b430a8860726d06a58271047a8b944dc5fd6d6b8df28b9355bea3028e22fa422"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-initial.jsonl",
+     "sha256": "921f8e54932729ca7d69e6cdad346c8fd20d137429444d11aefc17aa261cb008"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.2615,
+    "Commonsense Constraint Macro Pass Rate": 0.223,
+    "Hard Constraint Micro Pass Rate": 0.1868995633187773,
+    "Hard Constraint Macro Pass Rate": 0.197,
+    "Final Pass Rate": 0.196
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 2092,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 223,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 428,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 197,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 196,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 43,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 266,
+      "false": 1,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 224,
+      "false": 43,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 197,
+      "false": 27,
+      "not_evaluated_or_none": 84
+     },
+     "valid_room_rule": {
+      "true": 55,
+      "false": 0,
+      "not_evaluated_or_none": 253
+     },
+     "valid_cuisine": {
+      "true": 58,
+      "false": 0,
+      "not_evaluated_or_none": 250
+     },
+     "valid_room_type": {
+      "true": 72,
+      "false": 0,
+      "not_evaluated_or_none": 236
+     },
+     "valid_transportation": {
+      "true": 46,
+      "false": 0,
+      "not_evaluated_or_none": 262
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 74,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 69,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 69,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 73,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 62,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 62,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 76,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 66,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 65,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-auto-initial": {
+   "merged_export_sha256": "7779381b64f5881fd75935f4f16cbe1d4740da4b9db192000176028f838d5283",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-auto.jsonl",
+     "sha256": "87d99fe0bee27ba129a1651e2b06ec9ee02298eb682db33452037e675d34a58c"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-auto-initial.jsonl",
+     "sha256": "abb9b927e4f7a3bd99221471ee4524ed07a41e8f69c6e0b7315a4e47173bb832"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-auto-initial.jsonl",
+     "sha256": "b1c889df7e43d361ef12ac29163043130b9097a5690ca095e7baad6b5cfda381"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.263,
+    "Commonsense Constraint Micro Pass Rate": 0.259,
+    "Commonsense Constraint Macro Pass Rate": 0.232,
+    "Hard Constraint Micro Pass Rate": 0.1960698689956332,
+    "Hard Constraint Macro Pass Rate": 0.194,
+    "Final Pass Rate": 0.193
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 263,
+    "commonsense_micro": {
+     "passed": 2072,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 232,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 449,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 194,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 193,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 29,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_reasonable_visiting_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_restaurants": {
+      "true": 260,
+      "false": 3,
+      "none_or_absent": 45
+     },
+     "is_valid_transportation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_attractions": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_accommodation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_not_absent": {
+      "true": 234,
+      "false": 29,
+      "none_or_absent": 45
+     },
+     "valid_cost": {
+      "true": 205,
+      "false": 29,
+      "not_evaluated_or_none": 74
+     },
+     "valid_room_rule": {
+      "true": 69,
+      "false": 0,
+      "not_evaluated_or_none": 239
+     },
+     "valid_cuisine": {
+      "true": 51,
+      "false": 11,
+      "not_evaluated_or_none": 246
+     },
+     "valid_room_type": {
+      "true": 73,
+      "false": 0,
+      "not_evaluated_or_none": 235
+     },
+     "valid_transportation": {
+      "true": 51,
+      "false": 0,
+      "not_evaluated_or_none": 257
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 89,
+     "commonsense_macro": {
+      "passed": 79,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 71,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 70,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 90,
+     "commonsense_macro": {
+      "passed": 78,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 61,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 61,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 84,
+     "commonsense_macro": {
+      "passed": 75,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 62,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 62,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-fixed-nc-initial": {
+   "merged_export_sha256": "01ca95b4525d99dbc2a5cb8429082aabc0817ad15e4bc13d39f4251631fa576c",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-fixed-nc.jsonl",
+     "sha256": "b2e6a10ebeaed2a92067cd592a70391379843713d5b0a4dab7e27ff167616653"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-fixed-nc-initial.jsonl",
+     "sha256": "b275fbcf801a1f9d96ae86b609f906ef25c2b9d971d144382ce3199db0619cee"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-fixed-nc-initial.jsonl",
+     "sha256": "708904be0ebb017211bea0b2adf5a86e21a0b1f825e0386fab7c8f0159608cd2"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.22,
+    "Commonsense Constraint Micro Pass Rate": 0.139625,
+    "Commonsense Constraint Macro Pass Rate": 0.0,
+    "Hard Constraint Micro Pass Rate": 0.003056768558951965,
+    "Hard Constraint Macro Pass Rate": 0.002,
+    "Final Pass Rate": 0.0
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 220,
+    "commonsense_micro": {
+     "passed": 1117,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 0,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 7,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 2,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 0,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 212,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 220,
+      "false": 0,
+      "none_or_absent": 88
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 220,
+      "false": 0,
+      "none_or_absent": 88
+     },
+     "is_reasonable_visiting_city": {
+      "true": 220,
+      "false": 0,
+      "none_or_absent": 88
+     },
+     "is_valid_restaurants": {
+      "true": 4,
+      "false": 216,
+      "none_or_absent": 88
+     },
+     "is_valid_transportation": {
+      "true": 215,
+      "false": 5,
+      "none_or_absent": 88
+     },
+     "is_valid_attractions": {
+      "true": 10,
+      "false": 210,
+      "none_or_absent": 88
+     },
+     "is_valid_accommodation": {
+      "true": 220,
+      "false": 0,
+      "none_or_absent": 88
+     },
+     "is_not_absent": {
+      "true": 8,
+      "false": 212,
+      "none_or_absent": 88
+     },
+     "valid_cost": {
+      "true": 2,
+      "false": 6,
+      "not_evaluated_or_none": 300
+     },
+     "valid_room_rule": {
+      "true": 1,
+      "false": 0,
+      "not_evaluated_or_none": 307
+     },
+     "valid_cuisine": {
+      "true": 2,
+      "false": 0,
+      "not_evaluated_or_none": 306
+     },
+     "valid_room_type": {
+      "true": 1,
+      "false": 0,
+      "not_evaluated_or_none": 307
+     },
+     "valid_transportation": {
+      "true": 1,
+      "false": 0,
+      "not_evaluated_or_none": 307
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 77,
+     "commonsense_macro": {
+      "passed": 0,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 1,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 74,
+     "commonsense_macro": {
+      "passed": 0,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 0,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 69,
+     "commonsense_macro": {
+      "passed": 0,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 1,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-nc-initial": {
+   "merged_export_sha256": "3d98df227b27ae502cf1c6ffc9e6371bb541e62632c11ee0f2bcb39d88269263",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain-nc.jsonl",
+     "sha256": "1c80dd91c4db76d2e68bbbf66b8330b75403d96744e9f9e06873f68516809a1e"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-nc-initial.jsonl",
+     "sha256": "dfcd885a4934ef80c9d1e9f24e11108e120764542621049e0a584e28f0c70728"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-nc-initial.jsonl",
+     "sha256": "907104730e127bdc202cebdb8d6c075dcb72b66890026a6b465a91fe77eedc5e"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.227,
+    "Commonsense Constraint Micro Pass Rate": 0.191125,
+    "Commonsense Constraint Macro Pass Rate": 0.007,
+    "Hard Constraint Micro Pass Rate": 0.003930131004366812,
+    "Hard Constraint Macro Pass Rate": 0.003,
+    "Final Pass Rate": 0.002
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 227,
+    "commonsense_micro": {
+     "passed": 1529,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 7,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 9,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 3,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 2,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 216,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 227,
+      "false": 0,
+      "none_or_absent": 81
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 227,
+      "false": 0,
+      "none_or_absent": 81
+     },
+     "is_reasonable_visiting_city": {
+      "true": 227,
+      "false": 0,
+      "none_or_absent": 81
+     },
+     "is_valid_restaurants": {
+      "true": 173,
+      "false": 54,
+      "none_or_absent": 81
+     },
+     "is_valid_transportation": {
+      "true": 222,
+      "false": 5,
+      "none_or_absent": 81
+     },
+     "is_valid_attractions": {
+      "true": 215,
+      "false": 12,
+      "none_or_absent": 81
+     },
+     "is_valid_accommodation": {
+      "true": 227,
+      "false": 0,
+      "none_or_absent": 81
+     },
+     "is_not_absent": {
+      "true": 11,
+      "false": 216,
+      "none_or_absent": 81
+     },
+     "valid_cost": {
+      "true": 3,
+      "false": 8,
+      "not_evaluated_or_none": 297
+     },
+     "valid_room_rule": {
+      "true": 1,
+      "false": 0,
+      "not_evaluated_or_none": 307
+     },
+     "valid_cuisine": {
+      "true": 3,
+      "false": 0,
+      "not_evaluated_or_none": 305
+     },
+     "valid_room_type": {
+      "true": 1,
+      "false": 0,
+      "not_evaluated_or_none": 307
+     },
+     "valid_transportation": {
+      "true": 1,
+      "false": 0,
+      "not_evaluated_or_none": 307
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 77,
+     "commonsense_macro": {
+      "passed": 2,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 1,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 78,
+     "commonsense_macro": {
+      "passed": 2,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 0,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 0,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 72,
+     "commonsense_macro": {
+      "passed": 3,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 2,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 2,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-R1": {
+   "merged_export_sha256": "25810179f226920f568021c265887ff9cdb73bf563dfa916c98e2ecdc68e5ab5",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain-R1.jsonl",
+     "sha256": "54e5b4b6aa69d4e02154b9f8c9d3e63a4fef088613e551665881a9f813efb0c5"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-R1.jsonl",
+     "sha256": "84cba435c267684abfde05a897029a887a2d4d92ad1fed6964ab7bd48595a8d0"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-R1.jsonl",
+     "sha256": "58185f4db2ee602eddc1d35c13dc1002231573e70c6be4cf9ec2bedc4fd56723"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.267,
+    "Commonsense Constraint Macro Pass Rate": 0.267,
+    "Hard Constraint Micro Pass Rate": 0.24541484716157205,
+    "Hard Constraint Macro Pass Rate": 0.249,
+    "Final Pass Rate": 0.249
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 2136,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 267,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 562,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 249,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 249,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 253,
+      "false": 14,
+      "not_evaluated_or_none": 41
+     },
+     "valid_room_rule": {
+      "true": 97,
+      "false": 0,
+      "not_evaluated_or_none": 211
+     },
+     "valid_cuisine": {
+      "true": 63,
+      "false": 4,
+      "not_evaluated_or_none": 241
+     },
+     "valid_room_type": {
+      "true": 84,
+      "false": 0,
+      "not_evaluated_or_none": 224
+     },
+     "valid_transportation": {
+      "true": 65,
+      "false": 0,
+      "not_evaluated_or_none": 243
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 86,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 86,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 81,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 81,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 85,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 82,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 82,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-R2": {
+   "merged_export_sha256": "62d34d57f6b3f8584eaaf690fbab991aba66f59a3af4a1554be39b0edd543bc5",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain-R2.jsonl",
+     "sha256": "eabb7c6b190c5f260ab8198c14221d4ca102a569630219deb895b6fb3ef65346"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-R2.jsonl",
+     "sha256": "0722f7b66eeb9a5ee13b43a3767f158fa64fee32ad2eba6ac1e05795b0c17d37"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-R2.jsonl",
+     "sha256": "84116ed3b93ad84aef733db55dd331ae4496108d7cf5f9affbc07e8eabcfa80d"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.267,
+    "Commonsense Constraint Macro Pass Rate": 0.267,
+    "Hard Constraint Micro Pass Rate": 0.24497816593886462,
+    "Hard Constraint Macro Pass Rate": 0.248,
+    "Final Pass Rate": 0.248
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 2136,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 267,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 561,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 248,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 248,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 253,
+      "false": 14,
+      "not_evaluated_or_none": 41
+     },
+     "valid_room_rule": {
+      "true": 97,
+      "false": 0,
+      "not_evaluated_or_none": 211
+     },
+     "valid_cuisine": {
+      "true": 62,
+      "false": 5,
+      "not_evaluated_or_none": 241
+     },
+     "valid_room_type": {
+      "true": 84,
+      "false": 0,
+      "not_evaluated_or_none": 224
+     },
+     "valid_transportation": {
+      "true": 65,
+      "false": 0,
+      "not_evaluated_or_none": 243
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 87,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 87,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 80,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 80,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 85,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 81,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 81,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-R4": {
+   "merged_export_sha256": "5cc8fccfde6857905cc89cf2c1974ea2cf8f5552e72dfd418ed0d08e7525ab07",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain-R4.jsonl",
+     "sha256": "ef5e99baa4a9c28fe4a89147df0df2ef32920aec64f6739585022c42da78b0e5"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-R4.jsonl",
+     "sha256": "c6da81e2b157e629a6e845552eb9b8f8b54512a85a9810c57d1672f16417087b"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-R4.jsonl",
+     "sha256": "4862880007966413df18865c4988be8fffbe5b96b63584c566981e5f6897cb9e"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.267,
+    "Commonsense Constraint Macro Pass Rate": 0.267,
+    "Hard Constraint Micro Pass Rate": 0.2462882096069869,
+    "Hard Constraint Macro Pass Rate": 0.251,
+    "Final Pass Rate": 0.251
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 2136,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 267,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 564,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 251,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 251,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 255,
+      "false": 12,
+      "not_evaluated_or_none": 41
+     },
+     "valid_room_rule": {
+      "true": 97,
+      "false": 0,
+      "not_evaluated_or_none": 211
+     },
+     "valid_cuisine": {
+      "true": 63,
+      "false": 4,
+      "not_evaluated_or_none": 241
+     },
+     "valid_room_type": {
+      "true": 84,
+      "false": 0,
+      "not_evaluated_or_none": 224
+     },
+     "valid_transportation": {
+      "true": 65,
+      "false": 0,
+      "not_evaluated_or_none": 243
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 87,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 87,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 82,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 82,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 85,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 82,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 82,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-R5": {
+   "merged_export_sha256": "51c2fa5f9ed28d04431bb1c0b477ba999d56377c261c73f65771d03ab23a23b5",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain-R5.jsonl",
+     "sha256": "25c2c46d15a2b7edae22734e333e3b7f5726bdfd5ab04a3beedb3cba6965469d"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-R5.jsonl",
+     "sha256": "69eeadc8c314a663cdca8dd2e99d810315ab16b682b61031bcbd50d99423687f"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-R5.jsonl",
+     "sha256": "4c97e4c15facabcd1269a52db95be2961e5a7883dfdc64590401c753f398f464"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.267,
+    "Commonsense Constraint Macro Pass Rate": 0.267,
+    "Hard Constraint Micro Pass Rate": 0.24672489082969432,
+    "Hard Constraint Macro Pass Rate": 0.252,
+    "Final Pass Rate": 0.252
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 2136,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 267,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 565,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 252,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 252,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 253,
+      "false": 14,
+      "not_evaluated_or_none": 41
+     },
+     "valid_room_rule": {
+      "true": 97,
+      "false": 0,
+      "not_evaluated_or_none": 211
+     },
+     "valid_cuisine": {
+      "true": 66,
+      "false": 1,
+      "not_evaluated_or_none": 241
+     },
+     "valid_room_type": {
+      "true": 84,
+      "false": 0,
+      "not_evaluated_or_none": 224
+     },
+     "valid_transportation": {
+      "true": 65,
+      "false": 0,
+      "not_evaluated_or_none": 243
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 87,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 87,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 91,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 85,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 82,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 82,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-chain-global": {
+   "merged_export_sha256": "ed9667cc1b8095f7fc0aa5c906a4a4385511303c6056927a5a46bfd66c401def",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-chain-global.jsonl",
+     "sha256": "afd0867c6493a079265d0a5791919a1db798c39061a0ed3b59bfa66a293202c9"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-chain-global.jsonl",
+     "sha256": "fc6c88fb40d69e7c2758525bfbc936c64249871040e025a3cbd86f322796b80a"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-chain-global.jsonl",
+     "sha256": "e10c39874194b699b0c9ae15005d7c68211692983716154e3b4d171d4a4a1985"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.267,
+    "Commonsense Constraint Micro Pass Rate": 0.26325,
+    "Commonsense Constraint Macro Pass Rate": 0.237,
+    "Hard Constraint Micro Pass Rate": 0.20131004366812227,
+    "Hard Constraint Macro Pass Rate": 0.205,
+    "Final Pass Rate": 0.203
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 267,
+    "commonsense_micro": {
+     "passed": 2106,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 237,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 461,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 205,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 203,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 28,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_reasonable_visiting_city": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_restaurants": {
+      "true": 265,
+      "false": 2,
+      "none_or_absent": 41
+     },
+     "is_valid_transportation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_attractions": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_valid_accommodation": {
+      "true": 267,
+      "false": 0,
+      "none_or_absent": 41
+     },
+     "is_not_absent": {
+      "true": 239,
+      "false": 28,
+      "none_or_absent": 41
+     },
+     "valid_cost": {
+      "true": 210,
+      "false": 29,
+      "not_evaluated_or_none": 69
+     },
+     "valid_room_rule": {
+      "true": 65,
+      "false": 5,
+      "not_evaluated_or_none": 238
+     },
+     "valid_cuisine": {
+      "true": 60,
+      "false": 0,
+      "not_evaluated_or_none": 248
+     },
+     "valid_room_type": {
+      "true": 75,
+      "false": 0,
+      "not_evaluated_or_none": 233
+     },
+     "valid_transportation": {
+      "true": 51,
+      "false": 0,
+      "not_evaluated_or_none": 257
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 80,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 71,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 71,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 91,
+     "commonsense_macro": {
+      "passed": 79,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 65,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 65,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 85,
+     "commonsense_macro": {
+      "passed": 78,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 69,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 67,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-auto-R1": {
+   "merged_export_sha256": "1b7ff9a3107dbfaf9916d1988f8fa02a853e62b411f14ffd295d35d3c3c67287",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-auto-R1.jsonl",
+     "sha256": "e5a52149753ff752234d7f6dba0e4f6edff66e3aa71a36fa4394847ecbee241e"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-auto-R1.jsonl",
+     "sha256": "76f97163633d5b030b669a34b4a1427fe7306457d08399570c89213ece61564a"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-auto-R1.jsonl",
+     "sha256": "a7666b5b11f9b8bb27a739f8234dd116d44727cd185abffc6e85d77e8ef5c1d1"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.263,
+    "Commonsense Constraint Micro Pass Rate": 0.262875,
+    "Commonsense Constraint Macro Pass Rate": 0.262,
+    "Hard Constraint Micro Pass Rate": 0.24017467248908297,
+    "Hard Constraint Macro Pass Rate": 0.246,
+    "Final Pass Rate": 0.246
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 263,
+    "commonsense_micro": {
+     "passed": 2103,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 262,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 550,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 246,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 246,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_reasonable_visiting_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_restaurants": {
+      "true": 262,
+      "false": 1,
+      "none_or_absent": 45
+     },
+     "is_valid_transportation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_attractions": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_accommodation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_not_absent": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "valid_cost": {
+      "true": 253,
+      "false": 10,
+      "not_evaluated_or_none": 45
+     },
+     "valid_room_rule": {
+      "true": 95,
+      "false": 0,
+      "not_evaluated_or_none": 213
+     },
+     "valid_cuisine": {
+      "true": 59,
+      "false": 7,
+      "not_evaluated_or_none": 242
+     },
+     "valid_room_type": {
+      "true": 81,
+      "false": 0,
+      "not_evaluated_or_none": 227
+     },
+     "valid_transportation": {
+      "true": 62,
+      "false": 0,
+      "not_evaluated_or_none": 246
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 89,
+     "commonsense_macro": {
+      "passed": 89,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 90,
+     "commonsense_macro": {
+      "passed": 90,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 84,
+     "commonsense_macro": {
+      "passed": 83,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 80,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 80,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-auto-R2": {
+   "merged_export_sha256": "4b025ad1e4b1aec260ab54afe64029b5fb67f8723383e593434283a734edd3cf",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-auto-R2.jsonl",
+     "sha256": "c5b09353f6f86c74be661f72e52b3f2d07311401bd4acbb8800ee44401c4590c"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-auto-R2.jsonl",
+     "sha256": "0d924bd4fc76acfded6f08c2879f76f677da8c528e41e61305463d08cc3d4907"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-auto-R2.jsonl",
+     "sha256": "091d842f62ef1a11954e160e5aa41edf32d170454cc77aaabd6870c5c97cdc44"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.263,
+    "Commonsense Constraint Micro Pass Rate": 0.263,
+    "Commonsense Constraint Macro Pass Rate": 0.263,
+    "Hard Constraint Micro Pass Rate": 0.24017467248908297,
+    "Hard Constraint Macro Pass Rate": 0.246,
+    "Final Pass Rate": 0.246
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 263,
+    "commonsense_micro": {
+     "passed": 2104,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 263,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 550,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 246,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 246,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_reasonable_visiting_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_restaurants": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_transportation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_attractions": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_accommodation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_not_absent": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "valid_cost": {
+      "true": 252,
+      "false": 11,
+      "not_evaluated_or_none": 45
+     },
+     "valid_room_rule": {
+      "true": 95,
+      "false": 0,
+      "not_evaluated_or_none": 213
+     },
+     "valid_cuisine": {
+      "true": 60,
+      "false": 6,
+      "not_evaluated_or_none": 242
+     },
+     "valid_room_type": {
+      "true": 81,
+      "false": 0,
+      "not_evaluated_or_none": 227
+     },
+     "valid_transportation": {
+      "true": 62,
+      "false": 0,
+      "not_evaluated_or_none": 246
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 89,
+     "commonsense_macro": {
+      "passed": 89,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 84,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 84,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 90,
+     "commonsense_macro": {
+      "passed": 90,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 84,
+     "commonsense_macro": {
+      "passed": 84,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 79,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 79,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-auto-R4": {
+   "merged_export_sha256": "c7defbe0ab1ceb193c79cf843ea72ea50a2a87db05d21856ae035b814568e38d",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-auto-R4.jsonl",
+     "sha256": "e7845f8ee0c2d99df54c5950000e632d826476283e0ff9be23907704d610af37"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-auto-R4.jsonl",
+     "sha256": "cd1f84fde9904cdbf2e2159278a3b7bb8f9519ed6c802695e395313e816e315f"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-auto-R4.jsonl",
+     "sha256": "a70a673bd97e9299c0d0f90916942e103725017a5b4b4bc6266ec4645c01767c"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.263,
+    "Commonsense Constraint Micro Pass Rate": 0.262875,
+    "Commonsense Constraint Macro Pass Rate": 0.262,
+    "Hard Constraint Micro Pass Rate": 0.24017467248908297,
+    "Hard Constraint Macro Pass Rate": 0.246,
+    "Final Pass Rate": 0.246
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 263,
+    "commonsense_micro": {
+     "passed": 2103,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 262,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 550,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 246,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 246,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_reasonable_visiting_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_restaurants": {
+      "true": 262,
+      "false": 1,
+      "none_or_absent": 45
+     },
+     "is_valid_transportation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_attractions": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_accommodation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_not_absent": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "valid_cost": {
+      "true": 253,
+      "false": 10,
+      "not_evaluated_or_none": 45
+     },
+     "valid_room_rule": {
+      "true": 95,
+      "false": 0,
+      "not_evaluated_or_none": 213
+     },
+     "valid_cuisine": {
+      "true": 59,
+      "false": 7,
+      "not_evaluated_or_none": 242
+     },
+     "valid_room_type": {
+      "true": 81,
+      "false": 0,
+      "not_evaluated_or_none": 227
+     },
+     "valid_transportation": {
+      "true": 62,
+      "false": 0,
+      "not_evaluated_or_none": 246
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 89,
+     "commonsense_macro": {
+      "passed": 89,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 90,
+     "commonsense_macro": {
+      "passed": 90,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 84,
+     "commonsense_macro": {
+      "passed": 83,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 80,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 80,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-auto-R5": {
+   "merged_export_sha256": "ad5fdd40a7c7c4beb90935908981e489dfbdeebaa5e388cfb5b8104649f90319",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-auto-R5.jsonl",
+     "sha256": "9b33271c601e314a04be5a40a035bd585535d4f4743aed5f5a1fbea5727d6605"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-auto-R5.jsonl",
+     "sha256": "bc6e279b2f338c9db7b23e8fc268316f544ccf7d46f1d3b4d2d9bb620b5c7385"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-auto-R5.jsonl",
+     "sha256": "57ac8fdaac6837eaf18a60f2865c916893040a92ca4756fb03ff1215ac564ddf"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.263,
+    "Commonsense Constraint Micro Pass Rate": 0.263,
+    "Commonsense Constraint Macro Pass Rate": 0.263,
+    "Hard Constraint Micro Pass Rate": 0.2388646288209607,
+    "Hard Constraint Macro Pass Rate": 0.243,
+    "Final Pass Rate": 0.243
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 263,
+    "commonsense_micro": {
+     "passed": 2104,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 263,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 547,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 243,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 243,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 0,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_reasonable_visiting_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_restaurants": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_transportation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_attractions": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_accommodation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_not_absent": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "valid_cost": {
+      "true": 251,
+      "false": 12,
+      "not_evaluated_or_none": 45
+     },
+     "valid_room_rule": {
+      "true": 95,
+      "false": 0,
+      "not_evaluated_or_none": 213
+     },
+     "valid_cuisine": {
+      "true": 58,
+      "false": 8,
+      "not_evaluated_or_none": 242
+     },
+     "valid_room_type": {
+      "true": 81,
+      "false": 0,
+      "not_evaluated_or_none": 227
+     },
+     "valid_transportation": {
+      "true": 62,
+      "false": 0,
+      "not_evaluated_or_none": 246
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 89,
+     "commonsense_macro": {
+      "passed": 89,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 83,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 90,
+     "commonsense_macro": {
+      "passed": 90,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 81,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 81,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 84,
+     "commonsense_macro": {
+      "passed": 84,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 79,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 79,
+      "total": 102
+     }
+    }
+   }
+  },
+  "D-auto-global": {
+   "merged_export_sha256": "3f39e5754b99e2193fa06ce462f124012432c08cf455da49a1a893c8131926ee",
+   "sources": {
+    "block1": {
+     "path": "results/rq0/final_test/6cad1012b50b0b97ef5bbe19eee5a6c880f4440973711180fc20f248293627db-supervision/offline-analysis/D-auto-global.jsonl",
+     "sha256": "31e713453b306348fe7b9b06037226f1c605f5f361a5d2f47d31728d6739813a"
+    },
+    "block2": {
+     "path": "results/rq0/final_test/7d57b66c7b24ce5cd9a376c3e1791cc4072023081cd83afd2e7a09865f3db43b-supervision/offline-analysis/exports/D-auto-global.jsonl",
+     "sha256": "6bd12948beb2981b7f0753683c95d820f6906b50da1d6934a012bf5c704c9e17"
+    },
+    "block3": {
+     "path": "results/rq0/final_test/d1a0fb2158bfcf2150151cd08f8a5ccf38763ac3bc8cb67eeb3d68d348ab044e-supervision/offline-analysis/exports/D-auto-global.jsonl",
+     "sha256": "2cb043b1ab1f7babf41b0e7587b0884acdd0e562ceef51e45ed9bd323c1a5e6d"
+    }
+   },
+   "official_full_test": {
+    "Delivery Rate": 0.263,
+    "Commonsense Constraint Micro Pass Rate": 0.2605,
+    "Commonsense Constraint Macro Pass Rate": 0.243,
+    "Hard Constraint Micro Pass Rate": 0.20480349344978166,
+    "Hard Constraint Macro Pass Rate": 0.201,
+    "Final Pass Rate": 0.199
+   },
+   "subset_308": {
+    "n": 308,
+    "delivered": 263,
+    "commonsense_micro": {
+     "passed": 2084,
+     "total": 2464
+    },
+    "commonsense_macro": {
+     "passed": 243,
+     "total": 308
+    },
+    "hard_micro": {
+     "passed": 469,
+     "total": 658
+    },
+    "hard_macro": {
+     "passed": 201,
+     "total": 308
+    },
+    "final_pass": {
+     "passed": 199,
+     "total": 308
+    },
+    "hard_gated_after_commonsense": 17,
+    "per_rule": {
+     "is_valid_information_in_current_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_information_in_sandbox": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_reasonable_visiting_city": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_restaurants": {
+      "true": 260,
+      "false": 3,
+      "none_or_absent": 45
+     },
+     "is_valid_transportation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_attractions": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_valid_accommodation": {
+      "true": 263,
+      "false": 0,
+      "none_or_absent": 45
+     },
+     "is_not_absent": {
+      "true": 246,
+      "false": 17,
+      "none_or_absent": 45
+     },
+     "valid_cost": {
+      "true": 215,
+      "false": 31,
+      "not_evaluated_or_none": 62
+     },
+     "valid_room_rule": {
+      "true": 76,
+      "false": 3,
+      "not_evaluated_or_none": 229
+     },
+     "valid_cuisine": {
+      "true": 51,
+      "false": 12,
+      "not_evaluated_or_none": 245
+     },
+     "valid_room_type": {
+      "true": 74,
+      "false": 0,
+      "not_evaluated_or_none": 234
+     },
+     "valid_transportation": {
+      "true": 53,
+      "false": 0,
+      "not_evaluated_or_none": 255
+     }
+    }
+   },
+   "per_block": {
+    "block1": {
+     "n": 103,
+     "delivered": 89,
+     "commonsense_macro": {
+      "passed": 82,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 72,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 71,
+      "total": 103
+     }
+    },
+    "block2": {
+     "n": 103,
+     "delivered": 90,
+     "commonsense_macro": {
+      "passed": 83,
+      "total": 103
+     },
+     "hard_macro": {
+      "passed": 64,
+      "total": 103
+     },
+     "final_pass": {
+      "passed": 64,
+      "total": 103
+     }
+    },
+    "block3": {
+     "n": 102,
+     "delivered": 84,
+     "commonsense_macro": {
+      "passed": 78,
+      "total": 102
+     },
+     "hard_macro": {
+      "passed": 65,
+      "total": 102
+     },
+     "final_pass": {
+      "passed": 64,
+      "total": 102
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "B0-initial": {
+   "delivered": 305,
+   "operational_recovered": 0,
+   "official_commonsense_macro": 158,
+   "official_hard_macro": 133,
+   "official_final_pass": 68,
+   "official_commonsense_micro": {
+    "passed": 2248,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 387,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.068,
+   "per_block_final_pass": {
+    "block1": 15,
+    "block2": 29,
+    "block3": 24
+   }
+  },
+  "D-fixed-initial": {
+   "delivered": 267,
+   "operational_recovered": 0,
+   "official_commonsense_macro": 0,
+   "official_hard_macro": 196,
+   "official_final_pass": 0,
+   "official_commonsense_micro": {
+    "passed": 1562,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 432,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.0,
+   "per_block_final_pass": {
+    "block1": 0,
+    "block2": 0,
+    "block3": 0
+   }
+  },
+  "D-chain-initial": {
+   "delivered": 267,
+   "operational_recovered": 196,
+   "official_commonsense_macro": 223,
+   "official_hard_macro": 197,
+   "official_final_pass": 196,
+   "official_commonsense_micro": {
+    "passed": 2092,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 428,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.196,
+   "per_block_final_pass": {
+    "block1": 69,
+    "block2": 62,
+    "block3": 65
+   }
+  },
+  "D-auto-initial": {
+   "delivered": 263,
+   "operational_recovered": 193,
+   "official_commonsense_macro": 232,
+   "official_hard_macro": 194,
+   "official_final_pass": 193,
+   "official_commonsense_micro": {
+    "passed": 2072,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 449,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.193,
+   "per_block_final_pass": {
+    "block1": 70,
+    "block2": 61,
+    "block3": 62
+   }
+  },
+  "D-fixed-nc-initial": {
+   "delivered": 220,
+   "operational_recovered": 0,
+   "official_commonsense_macro": 0,
+   "official_hard_macro": 2,
+   "official_final_pass": 0,
+   "official_commonsense_micro": {
+    "passed": 1117,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 7,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.0,
+   "per_block_final_pass": {
+    "block1": 0,
+    "block2": 0,
+    "block3": 0
+   }
+  },
+  "D-chain-nc-initial": {
+   "delivered": 227,
+   "operational_recovered": 2,
+   "official_commonsense_macro": 7,
+   "official_hard_macro": 3,
+   "official_final_pass": 2,
+   "official_commonsense_micro": {
+    "passed": 1529,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 9,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.002,
+   "per_block_final_pass": {
+    "block1": 0,
+    "block2": 0,
+    "block3": 2
+   }
+  },
+  "D-chain-R1": {
+   "delivered": 267,
+   "operational_recovered": 249,
+   "official_commonsense_macro": 267,
+   "official_hard_macro": 249,
+   "official_final_pass": 249,
+   "official_commonsense_micro": {
+    "passed": 2136,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 562,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.249,
+   "per_block_final_pass": {
+    "block1": 86,
+    "block2": 81,
+    "block3": 82
+   }
+  },
+  "D-chain-R2": {
+   "delivered": 267,
+   "operational_recovered": 248,
+   "official_commonsense_macro": 267,
+   "official_hard_macro": 248,
+   "official_final_pass": 248,
+   "official_commonsense_micro": {
+    "passed": 2136,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 561,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.248,
+   "per_block_final_pass": {
+    "block1": 87,
+    "block2": 80,
+    "block3": 81
+   }
+  },
+  "D-chain-R4": {
+   "delivered": 267,
+   "operational_recovered": 251,
+   "official_commonsense_macro": 267,
+   "official_hard_macro": 251,
+   "official_final_pass": 251,
+   "official_commonsense_micro": {
+    "passed": 2136,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 564,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.251,
+   "per_block_final_pass": {
+    "block1": 87,
+    "block2": 82,
+    "block3": 82
+   }
+  },
+  "D-chain-R5": {
+   "delivered": 267,
+   "operational_recovered": 252,
+   "official_commonsense_macro": 267,
+   "official_hard_macro": 252,
+   "official_final_pass": 252,
+   "official_commonsense_micro": {
+    "passed": 2136,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 565,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.252,
+   "per_block_final_pass": {
+    "block1": 87,
+    "block2": 83,
+    "block3": 82
+   }
+  },
+  "D-chain-global": {
+   "delivered": 267,
+   "operational_recovered": 197,
+   "official_commonsense_macro": 237,
+   "official_hard_macro": 205,
+   "official_final_pass": 203,
+   "official_commonsense_micro": {
+    "passed": 2106,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 461,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.203,
+   "per_block_final_pass": {
+    "block1": 71,
+    "block2": 65,
+    "block3": 67
+   }
+  },
+  "D-auto-R1": {
+   "delivered": 263,
+   "operational_recovered": 246,
+   "official_commonsense_macro": 262,
+   "official_hard_macro": 246,
+   "official_final_pass": 246,
+   "official_commonsense_micro": {
+    "passed": 2103,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 550,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.246,
+   "per_block_final_pass": {
+    "block1": 83,
+    "block2": 83,
+    "block3": 80
+   }
+  },
+  "D-auto-R2": {
+   "delivered": 263,
+   "operational_recovered": 246,
+   "official_commonsense_macro": 263,
+   "official_hard_macro": 246,
+   "official_final_pass": 246,
+   "official_commonsense_micro": {
+    "passed": 2104,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 550,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.246,
+   "per_block_final_pass": {
+    "block1": 84,
+    "block2": 83,
+    "block3": 79
+   }
+  },
+  "D-auto-R4": {
+   "delivered": 263,
+   "operational_recovered": 246,
+   "official_commonsense_macro": 262,
+   "official_hard_macro": 246,
+   "official_final_pass": 246,
+   "official_commonsense_micro": {
+    "passed": 2103,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 550,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.246,
+   "per_block_final_pass": {
+    "block1": 83,
+    "block2": 83,
+    "block3": 80
+   }
+  },
+  "D-auto-R5": {
+   "delivered": 263,
+   "operational_recovered": 243,
+   "official_commonsense_macro": 263,
+   "official_hard_macro": 243,
+   "official_final_pass": 243,
+   "official_commonsense_micro": {
+    "passed": 2104,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 547,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.243,
+   "per_block_final_pass": {
+    "block1": 83,
+    "block2": 81,
+    "block3": 79
+   }
+  },
+  "D-auto-global": {
+   "delivered": 263,
+   "operational_recovered": 193,
+   "official_commonsense_macro": 243,
+   "official_hard_macro": 201,
+   "official_final_pass": 199,
+   "official_commonsense_micro": {
+    "passed": 2084,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 469,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.199,
+   "per_block_final_pass": {
+    "block1": 71,
+    "block2": 64,
+    "block3": 64
+   }
+  }
+ },
+ "local_vs_official": {
+  "B0-initial": {
+   "local_recovered_official_pass": 0,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 68,
+   "local_not_recovered_official_fail": 240,
+   "agreement": 0.7792207792207793,
+   "official_pass_given_local_recovered": null,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": [
+    {
+     "position": 1,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 2,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 4,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 6,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 9,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 11,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 13,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 14,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 19,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 20,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 21,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 25,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 27,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 28,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 32,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 35,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 36,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 39,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 42,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 43,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 46,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 49,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 54,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 60,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 62,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 63,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 68,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 74,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 78,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 80,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 81,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 84,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 85,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 88,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 89,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 90,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 91,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 92,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 94,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 97,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 101,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 102,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 104,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 109,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 110,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 114,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 117,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 364,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 367,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 377,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 382,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 396,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 399,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 413,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 417,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 421,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 422,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 426,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 437,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 439,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 441,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 682,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 685,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 714,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 733,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 745,
+     "local": null,
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 747,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 756,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    }
+   ]
+  },
+  "D-fixed-initial": {
+   "local_recovered_official_pass": 0,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 308,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": null,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-initial": {
+   "local_recovered_official_pass": 196,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 112,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-auto-initial": {
+   "local_recovered_official_pass": 193,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 115,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-fixed-nc-initial": {
+   "local_recovered_official_pass": 0,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 308,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": null,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-nc-initial": {
+   "local_recovered_official_pass": 2,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 306,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-R1": {
+   "local_recovered_official_pass": 249,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 59,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-R2": {
+   "local_recovered_official_pass": 248,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 60,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-R4": {
+   "local_recovered_official_pass": 251,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 57,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-R5": {
+   "local_recovered_official_pass": 252,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 56,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-chain-global": {
+   "local_recovered_official_pass": 197,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 6,
+   "local_not_recovered_official_fail": 105,
+   "agreement": 0.9805194805194806,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": [
+    {
+     "position": 350,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 372,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 403,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 411,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 416,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 688,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    }
+   ]
+  },
+  "D-auto-R1": {
+   "local_recovered_official_pass": 246,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 62,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-auto-R2": {
+   "local_recovered_official_pass": 246,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 62,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-auto-R4": {
+   "local_recovered_official_pass": 246,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 62,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-auto-R5": {
+   "local_recovered_official_pass": 243,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 65,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": []
+  },
+  "D-auto-global": {
+   "local_recovered_official_pass": 193,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 6,
+   "local_not_recovered_official_fail": 109,
+   "agreement": 0.9805194805194806,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreements": [
+    {
+     "position": 40,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 49,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 350,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 372,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 403,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    },
+    {
+     "position": 435,
+     "local": "FAIL",
+     "official_final": true,
+     "official_failed_rules": [],
+     "hard_evaluated": true
+    }
+   ]
+  }
+ },
+ "paired_contrasts_on_308": {
+  "D-auto-R5_vs_D-auto-global": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 44,
+    "losses": 0,
+    "ties": 264,
+    "difference": 0.14285714285714285,
+    "exact_two_sided_p": 1.1368683772161603e-13,
+    "bootstrap_95": [
+     0.1038961038961039,
+     0.18181818181818182
+    ],
+    "bonferroni_wilson_95": [
+     0.0878394304664098,
+     0.1932892753069905
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 20,
+    "losses": 0,
+    "ties": 288,
+    "difference": 0.06493506493506493,
+    "exact_two_sided_p": 1.9073486328125e-06,
+    "bootstrap_95": [
+     0.03896103896103896,
+     0.09090909090909091
+    ],
+    "bonferroni_wilson_95": [
+     0.023879688284892005,
+     0.10390608706665358
+    ]
+   }
+  },
+  "D-chain-R5_vs_D-chain-global": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 49,
+    "losses": 0,
+    "ties": 259,
+    "difference": 0.1590909090909091,
+    "exact_two_sided_p": 3.552713678800501e-15,
+    "bootstrap_95": [
+     0.12012987012987013,
+     0.2012987012987013
+    ],
+    "bonferroni_wilson_95": [
+     0.1018538497241101,
+     0.2112212998871766
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 30,
+    "losses": 0,
+    "ties": 278,
+    "difference": 0.09740259740259741,
+    "exact_two_sided_p": 1.862645149230957e-09,
+    "bootstrap_95": [
+     0.06493506493506493,
+     0.1331168831168831
+    ],
+    "bonferroni_wilson_95": [
+     0.049699599735973723,
+     0.1419790632913447
+    ]
+   }
+  },
+  "D-auto-R5_vs_D-auto-R4": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 3,
+    "losses": 6,
+    "ties": 299,
+    "difference": -0.00974025974025974,
+    "exact_two_sided_p": 0.5078125,
+    "bootstrap_95": [
+     -0.02922077922077922,
+     0.006493506493506494
+    ],
+    "bonferroni_wilson_95": [
+     -0.0434373696322243,
+     0.024269503329492462
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 1,
+    "losses": 0,
+    "ties": 307,
+    "difference": 0.003246753246753247,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0.00974025974025974
+    ],
+    "bonferroni_wilson_95": [
+     -0.015577349112471878,
+     0.021966637880049156
+    ]
+   }
+  },
+  "D-chain-R5_vs_D-chain-R4": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 5,
+    "losses": 4,
+    "ties": 299,
+    "difference": 0.003246753246753247,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     -0.016233766233766232,
+     0.022727272727272728
+    ],
+    "bonferroni_wilson_95": [
+     -0.03093328457604372,
+     0.03732257334362099
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   }
+  },
+  "D-auto-R4_vs_D-auto-R1": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 2,
+    "losses": 2,
+    "ties": 304,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     -0.012987012987012988,
+     0.012987012987012988
+    ],
+    "bonferroni_wilson_95": [
+     -0.025789614571076723,
+     0.025789614571076723
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   }
+  },
+  "D-chain-R4_vs_D-chain-R1": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 5,
+    "losses": 3,
+    "ties": 300,
+    "difference": 0.006493506493506494,
+    "exact_two_sided_p": 0.7265625,
+    "bootstrap_95": [
+     -0.012987012987012988,
+     0.025974025974025976
+    ],
+    "bonferroni_wilson_95": [
+     -0.02612519270482398,
+     0.038903770239978534
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   }
+  },
+  "D-auto-R5_vs_D-auto-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 50,
+    "losses": 0,
+    "ties": 258,
+    "difference": 0.16233766233766234,
+    "exact_two_sided_p": 1.7763568394002505e-15,
+    "bootstrap_95": [
+     0.12337662337662338,
+     0.20454545454545456
+    ],
+    "bonferroni_wilson_95": [
+     0.10467713804469278,
+     0.2147873003341712
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 31,
+    "losses": 0,
+    "ties": 277,
+    "difference": 0.10064935064935066,
+    "exact_two_sided_p": 9.313225746154785e-10,
+    "bootstrap_95": [
+     0.06818181818181818,
+     0.13636363636363635
+    ],
+    "bonferroni_wilson_95": [
+     0.052358614445415286,
+     0.1457093373494804
+    ]
+   }
+  },
+  "D-chain-R5_vs_D-chain-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 56,
+    "losses": 0,
+    "ties": 252,
+    "difference": 0.18181818181818182,
+    "exact_two_sided_p": 2.7755575615628914e-17,
+    "bootstrap_95": [
+     0.1396103896103896,
+     0.22727272727272727
+    ],
+    "bonferroni_wilson_95": [
+     0.12174680116402234,
+     0.23605336982030534
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 44,
+    "losses": 0,
+    "ties": 264,
+    "difference": 0.14285714285714285,
+    "exact_two_sided_p": 1.1368683772161603e-13,
+    "bootstrap_95": [
+     0.1038961038961039,
+     0.18181818181818182
+    ],
+    "bonferroni_wilson_95": [
+     0.0878394304664098,
+     0.1932892753069905
+    ]
+   }
+  },
+  "D-chain-initial_vs_D-fixed-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 196,
+    "losses": 0,
+    "ties": 112,
+    "difference": 0.6363636363636364,
+    "exact_two_sided_p": 1.9913648889155653e-59,
+    "bootstrap_95": [
+     0.5811688311688312,
+     0.6883116883116883
+    ],
+    "bonferroni_wilson_95": [
+     0.5571441385807823,
+     0.6951564598643646
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 223,
+    "losses": 0,
+    "ties": 85,
+    "difference": 0.724025974025974,
+    "exact_two_sided_p": 1.4836824602749686e-67,
+    "bootstrap_95": [
+     0.672077922077922,
+     0.7727272727272727
+    ],
+    "bonferroni_wilson_95": [
+     0.6476374557447024,
+     0.7771739394250311
+    ]
+   }
+  },
+  "D-auto-initial_vs_D-chain-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 18,
+    "losses": 21,
+    "ties": 269,
+    "difference": -0.00974025974025974,
+    "exact_two_sided_p": 0.7492586247608415,
+    "bootstrap_95": [
+     -0.048701298701298704,
+     0.02922077922077922
+    ],
+    "bonferroni_wilson_95": [
+     -0.07281077086191844,
+     0.05364290455918659
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 20,
+    "losses": 11,
+    "ties": 277,
+    "difference": 0.02922077922077922,
+    "exact_two_sided_p": 0.14961278438568115,
+    "bootstrap_95": [
+     -0.006493506493506494,
+     0.06493506493506493
+    ],
+    "bonferroni_wilson_95": [
+     -0.02789940070761783,
+     0.08540299961581334
+    ]
+   }
+  },
+  "D-chain-initial_vs_B0-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 144,
+    "losses": 16,
+    "ties": 148,
+    "difference": 0.4155844155844156,
+    "exact_two_sided_p": 6.2384783492815616e-27,
+    "bootstrap_95": [
+     0.3474025974025974,
+     0.4805194805194805
+    ],
+    "bonferroni_wilson_95": [
+     0.3166829786793276,
+     0.5011459835705642
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 114,
+    "losses": 49,
+    "ties": 145,
+    "difference": 0.21103896103896103,
+    "exact_two_sided_p": 3.805308541556185e-07,
+    "bootstrap_95": [
+     0.1331168831168831,
+     0.2857142857142857
+    ],
+    "bonferroni_wilson_95": [
+     0.09978809170039996,
+     0.31551567819212323
+    ]
+   }
+  },
+  "D-auto-R5_vs_B0-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 188,
+    "losses": 13,
+    "ties": 107,
+    "difference": 0.5681818181818182,
+    "exact_two_sided_p": 6.307958333734223e-41,
+    "bootstrap_95": [
+     0.5032467532467533,
+     0.6298701298701299
+    ],
+    "bonferroni_wilson_95": [
+     0.4707465728638887,
+     0.6473789614621354
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 128,
+    "losses": 23,
+    "ties": 157,
+    "difference": 0.3409090909090909,
+    "exact_two_sided_p": 7.361930185727889e-19,
+    "bootstrap_95": [
+     0.2727272727272727,
+     0.4090909090909091
+    ],
+    "bonferroni_wilson_95": [
+     0.238994725988622,
+     0.4318805946069924
+    ]
+   }
+  },
+  "D-chain-R5_vs_B0-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 197,
+    "losses": 13,
+    "ties": 98,
+    "difference": 0.5974025974025974,
+    "exact_two_sided_p": 2.208074011630703e-43,
+    "bootstrap_95": [
+     0.5324675324675324,
+     0.6590909090909091
+    ],
+    "bonferroni_wilson_95": [
+     0.5004388003816432,
+     0.6751903328525763
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 131,
+    "losses": 22,
+    "ties": 155,
+    "difference": 0.3538961038961039,
+    "exact_two_sided_p": 4.419848068512723e-20,
+    "bootstrap_95": [
+     0.2857142857142857,
+     0.42207792207792205
+    ],
+    "bonferroni_wilson_95": [
+     0.25222785407557613,
+     0.4442046215903474
+    ]
+   }
+  }
+ },
+ "local_artifacts": [
+  {
+   "path": "results/evaluation/qwen308_official_20261120/official-evaluation.json",
+   "sha256": "7eb895f5ba6e4f46c2cdfda6bf923022de9f468dfbddaba3056c6acc2b900474"
+  },
+  {
+   "path": "results/evaluation/qwen308_official_20261120/local-vs-official.json",
+   "sha256": "88d93663365b44a07c7379e815a5ba4901eac2f17a56b3e6da64f9b779b22f3e"
+  }
+ ],
+ "caveats": [
+  "Post hoc scoring of plans frozen before the annotations were downloaded; no score was used for generation or repair.",
+  "Official annotations used only by the evaluator; planning used LLM-extracted constraints.",
+  "Subset results restricted to the 308 three-day queries are not official TravelPlanner results.",
+  "Test rows were observed after method development; descriptive only.",
+  "Two repair substrates of the same query are not independent units."
+ ]
+}

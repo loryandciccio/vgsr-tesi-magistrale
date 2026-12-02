@@ -1,0 +1,25 @@
+% Generato da scripts/thesis_figures/tabelle_tesi.py: non modificare a mano.
+% Fonte: thesis_tables_20261127.metrics.json, trip_a3_pooled.paired_sign_tests (v1.3 + v1.4, 120 record)
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Primo & Secondo & Solo 1\textsuperscript{o} & Solo 2\textsuperscript{o} & Entrambi & Nessuno & $p$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Struttura contro il modello da solo}} \\
+\quad Backtracking & LLM da solo & 51 & 3 & 44 & 22 & $2{,}9\cdot 10^{-12}$ \\
+\quad Backtracking + RG & LLM da solo & 51 & 1 & 46 & 22 & $2{,}4\cdot 10^{-14}$ \\
+\quad Backtracking + RG & LLM da solo + RG & 46 & 2 & 51 & 21 & $8{,}4\cdot 10^{-12}$ \\
+\multicolumn{7}{@{}l}{\emph{Altre scelte di costruzione}} \\
+\quad Ricerca deterministica & Backtracking & 25 & 0 & 95 & 0 & $6{,}0\cdot 10^{-8}$ \\
+\quad GV & GC & 0 & 0 & 95 & 25 & 1 \\
+\multicolumn{7}{@{}l}{\emph{Riparazione sulla costruzione greedy}} \\
+\quad RG & RBC & 30 & 0 & 20 & 70 & $1{,}9\cdot 10^{-9}$ \\
+\quad RG & RB & 29 & 0 & 21 & 70 & $3{,}7\cdot 10^{-9}$ \\
+\quad RG, con GC & RBC, con GC & 23 & 0 & 25 & 72 & $2{,}4\cdot 10^{-7}$ \\
+\quad RG, con GC & RB, con GC & 23 & 0 & 25 & 72 & $2{,}4\cdot 10^{-7}$ \\
+\multicolumn{7}{@{}l}{\emph{Riparazione sulla costruzione con backtracking}} \\
+\quad RG & RBC & 2 & 0 & 95 & 23 & 0,500 \\
+\quad RG & RB & 2 & 0 & 95 & 23 & 0,500 \\
+\bottomrule
+\end{tabular}

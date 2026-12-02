@@ -1,0 +1,104 @@
+{
+ "name": "toy_blocksworld",
+ "spec": "domains.blocksworld:SPEC",
+ "catalogs": "direct",
+ "data": {
+  "path": "data.jsonl",
+  "id": "id",
+  "query": "query",
+  "context": "context",
+  "constants": "problem",
+  "gold": "gold"
+ },
+ "ground": {
+  "catalog": "actions",
+  "objects": "objects",
+  "schemas": [
+   {
+    "name": "pick-up {x}",
+    "params": [
+     "x"
+    ],
+    "pre": [
+     "clear {x}",
+     "ontable {x}",
+     "handempty"
+    ],
+    "add": [
+     "holding {x}"
+    ],
+    "del": [
+     "clear {x}",
+     "ontable {x}",
+     "handempty"
+    ]
+   },
+   {
+    "name": "stack {x} {y}",
+    "params": [
+     "x",
+     "y"
+    ],
+    "pre": [
+     "holding {x}",
+     "clear {y}"
+    ],
+    "add": [
+     "on {x} {y}",
+     "clear {x}",
+     "handempty"
+    ],
+    "del": [
+     "holding {x}",
+     "clear {y}"
+    ]
+   },
+   {
+    "name": "put-down {x}",
+    "params": [
+     "x"
+    ],
+    "pre": [
+     "holding {x}"
+    ],
+    "add": [
+     "ontable {x}",
+     "clear {x}",
+     "handempty"
+    ],
+    "del": [
+     "holding {x}"
+    ]
+   },
+   {
+    "name": "unstack {x} {y}",
+    "params": [
+     "x",
+     "y"
+    ],
+    "pre": [
+     "on {x} {y}",
+     "clear {x}",
+     "handempty"
+    ],
+    "add": [
+     "holding {x}",
+     "clear {y}"
+    ],
+    "del": [
+     "on {x} {y}",
+     "clear {x}",
+     "handempty"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "format": "text",
+  "per": "step",
+  "separator": "\n",
+  "block": "({action})",
+  "skip_empty": true,
+  "footer": "\n"
+ }
+}

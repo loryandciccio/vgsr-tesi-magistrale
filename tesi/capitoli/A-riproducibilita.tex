@@ -1,0 +1,32 @@
+% Appendice A. Riproducibilità.
+
+Questa appendice raccoglie ciò che serve per ripetere gli esperimenti della tesi e per ricostruire tabelle e figure dai dati salvati. Il ciclo di ogni esecuzione e le regole sulle chiamate sono descritti nella Sezione~\ref{sec:protocollo}; qui si indicano gli elementi che lo rendono ripetibile.
+
+\section{Dati e modelli}\label{sec:app-dati}
+
+I due benchmark sono pubblici. Per TravelPlanner si usano l'impostazione \emph{sole-planning} e il valutatore ufficiale distribuiti dagli autori~\cite{xie2024travelplanner}; per Trip il dataset e la valutazione per corrispondenza esatta di NATURAL PLAN~\cite{zheng2024naturalplan}. Su TravelPlanner gli esperimenti usano tutte le richieste di tre giorni della validation (60) e del test (308), senza campionamento, più 22 richieste del training set per lo sviluppo: 12 per le prime prove dell'LLM da solo e 14 per lo sviluppo dei grafi, con 4 in comune. Su Trip i record di test sono estratti con un generatore pseudocasuale a seme fisso, che esclude i record già usati nelle prove precedenti; il seme e le esclusioni sono fissati nel protocollo di ciascuna run.
+
+I modelli, Qwen3.8-Flash-Next e GLM-5.3-Flash, sono stati usati in forma quantizzata attraverso un servizio con interfaccia di chat; le loro caratteristiche e i parametri delle chiamate sono nella Tabella~\ref{tab:impostazioni}, le informazioni disponibili sul servizio nella Sezione~\ref{sec:modelli}. L'hardware e il software di inferenza non sono stati comunicati dal laboratorio. Tutte le chiamate usano temperatura zero e, con Qwen, il ragionamento esteso disattivato. La temperatura zero non rende il modello deterministico (Sezione~\ref{sec:minacce}): ripetere le chiamate produce risultati vicini ma non identici a quelli riportati.
+
+\section{Che cosa è salvato per ogni esecuzione}\label{sec:app-salvato}
+
+Per ogni esecuzione con il modello restano su disco:
+\begin{itemize}
+  \item il protocollo congelato, con i dati, le configurazioni, i budget di chiamate, le ipotesi, i test statistici e l'impronta crittografica dei file di codice e dei dati;
+  \item l'autorizzazione all'esecuzione, riferita all'impronta del protocollo;
+  \item il registro delle richieste al modello, scritto prima di ogni invio, con la risposta ricevuta, i token riportati dal servizio e il tempo di attesa;
+  \item gli artefatti prodotti a ogni passo: i valori dei nodi, i rapporti del verificatore con i controlli, il loro esito e le celle lette, i tentativi di riparazione;
+  \item i piani esportati nel formato del benchmark e, a esecuzione conclusa, gli esiti del valutatore ufficiale.
+\end{itemize}
+
+Poiché il registro contiene ogni risposta del modello, un'esecuzione si può rigiocare senza nuove chiamate: il sistema riceve dal registro le stesse risposte nello stesso ordine e deve produrre gli stessi artefatti. Su Trip ogni run è stata rigiocata così al termine, con risultati identici a meno dei tempi; su TravelPlanner il rigioco è servito al controllo a posteriori della prova preregistrata sulla riparazione (Sezione~\ref{sec:tp-validation}). Il rigioco è il modo per riprodurre esattamente i numeri della tesi; una nuova esecuzione con il modello ne verifica invece la stabilità.
+
+\section{Dai dati salvati alla tesi}\label{sec:app-analisi}
+
+Le tabelle e le figure dei capitoli sperimentali sono prodotte da programmi deterministici, a partire dai file salvati delle esecuzioni o da valori trascritti dai rapporti delle run, come gli esiti dei test preregistrati; nessuna tabella è modificata a mano dopo la generazione. Per una parte dei valori trascritti la generazione controlla automaticamente che coincidano con i dati salvati. I test statistici, gli intervalli e le stime post hoc, come la ricostruzione del limite di chiamate su Trip o la stima della cache, sono calcolati dagli stessi programmi sui dati salvati, senza nuove chiamate al modello.
+
+Il codice del sistema, dei protocolli e delle analisi è conservato in un repository privato.
+
+\section{Limiti della riproducibilità}\label{sec:app-limiti}
+
+Tre elementi non dipendono dal lavoro svolto e limitano la riproducibilità. Il servizio che ospita i modelli può cambiare versione o quantizzazione, e il protocollo registra l'identificativo del modello dichiarato dal servizio, non i suoi pesi. Il modello non è deterministico a temperatura zero, per cui una nuova esecuzione può dare risultati diversi. Su TravelPlanner, infine, i token di ragionamento di GLM non sono riportati dal servizio, e il suo costo in token di output è sottostimato (Sezione~\ref{sec:metriche}).

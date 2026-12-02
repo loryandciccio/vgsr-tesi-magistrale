@@ -1,0 +1,27 @@
+% Generato da scripts/thesis_figures/analisi_aggiuntive.py: non modificare a mano.
+% Fonte: cifre pubblicate lette sulle fonti il 29/11/2026 (vedi commento in analisi_aggiuntive.py e bibliografia.bib); cifre della tesi da structure_full_20261127.metrics.json e dai report delle run Trip
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}rr>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Metodo & Modello & Richieste & Successo & Chiamate & Verifica nel ciclo \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{TravelPlanner, \emph{sole-planning}: \emph{Final Pass} (\%)}} \\
+LLM da solo~\cite{xie2024travelplanner} & GPT-4-Turbo & test (1.000) & 4,4 & 1 & nessuna \\
+LLM da solo~\cite{hao2024formal} & o1-preview & validation (180) & 10,0 & 1 & nessuna \\
+LLM-Modulo~\cite{gundawar2024robust} & GPT-4-Turbo & validation (180) & 20,6 & $\le$ 10 cicli & critici dei vincoli \\
+Vincoli SMT~\cite{hao2024formal} & Claude-3 & test (1.000) & 93,9 & n.d. & risolutore SMT \\
+Mind Evolution~\cite{lee2025evolving} & Gemini 1.5 Flash & test (1.000) & 95,2 & 167 & derivata dal valutatore ufficiale \\
+LLM da solo (tesi) & Qwen & test, 3 giorni (308) & 22,1 & 1,0 & nessuna \\
+VGSR, GC + RBC & Qwen & test, 3 giorni (308) & 81,8 & 8,2 & verificatore proprio \\
+VGSR, GC + RBC & GLM & test, 3 giorni (308) & 76,6 & 7,3 & verificatore proprio \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Trip: \emph{exact match} (\%)}} \\
+LLM da solo~\cite{zheng2024naturalplan} & Gemini 1.5 Pro & 1.600 & 34,8 & 1 & nessuna \\
+LLM da solo~\cite{zheng2024naturalplan} & GPT-4 & 1.600 & 31,1 & 1 & nessuna \\
+Mind Evolution~\cite{lee2025evolving} & Gemini 1.5 Flash & test (1.280) & 94,1 & 196 & funzione di valutazione \\
+LLM da solo (tesi) & Qwen & 120 & 39,2 & 2,0 & nessuna \\
+VGSR, backtracking & Qwen & 120 & 78,3 & 12,7 & verificatore proprio \\
+VGSR, ricerca & Qwen & 120 & 97,5 & 1,0 & verificatore proprio, senza modello \\
+\bottomrule
+\end{tabular}

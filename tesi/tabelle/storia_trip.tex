@@ -1,0 +1,22 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.STORIA_TRIP (mappa_tesi.md, sezione 1)
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Problema & Cosa cambia & Effetto \\
+\midrule
+Un sistema non legato a TravelPlanner & Nucleo generico: linguaggio dei vincoli a tre valori, grafo ricavato dai vincoli, benchmark descritto come dati & La descrizione di TravelPlanner concorda con il verificatore sul 94,1\% delle coppie \\
+Secondo benchmark & Descrizione di Trip, corretta sui dati reali (voli a senso unico, finestre di date) & 1.600 soluzioni ufficiali su 1.600 accettate \\
+Primi piloti su Trip & Correzioni generiche al linguaggio e ai controlli & Primo segnale: salva la riparazione globale, non la selettiva \\
+Fidarsi del verdetto & Nucleo di verifica: confronti tipizzati, numeri esatti, ogni valore estratto dichiarato come ipotesi & 556 risposte di Gemini corrette per il valutatore ufficiale, tutte accettate anche dal verificatore \\
+Prove su 2 record di sviluppo & Candidati vincolanti, costruzione con backtracking, ricerca deterministica di riferimento & Il viaggio da 8 città si risolve solo con il backtracking \\
+Run pilota & 30 record: backtracking, costruzione greedy, ricerca deterministica & Validi: 28, 3 e 30 su 30 \\
+Secondo modello su Trip & La run pilota con GLM & Interrotta per lentezza, nessun risultato \\
+Rafforzare la selettiva & Le correzioni della riparazione di TravelPlanner portate in RB e RBC & Usate nelle due run successive \\
+Run principale & 60 record nuovi, ipotesi fissate prima del lancio & Struttura contro LLM da solo 23 a 1; con la costruzione greedy RB e RBC 0 su 53, RG 16 \\
+Adattare la selettiva & Scambio di due tappe e riapertura del suffisso del viaggio & Usati nella replica \\
+Replica & 60 record nuovi, stessa configurazione con le due mosse nuove e limiti di risposta doppi & Struttura contro LLM da solo 28 a 2; RB e RBC salvano 1--2 su 48, RG 14--15 \\
+Capire la differenza & Analisi offline: località degli errori, categorie, criterio dalla descrizione & Ipotesi: la selettiva funziona quando il vincolo violato legge anche la causa \\
+\bottomrule
+\end{tabular}

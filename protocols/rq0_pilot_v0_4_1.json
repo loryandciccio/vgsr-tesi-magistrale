@@ -1,0 +1,123 @@
+{
+  "protocol_id": "rq0-v0.4.1-train1-mock-preflight",
+  "version": "0.4.1",
+  "status": "mock_only_not_authorized_for_inference",
+  "base_commit": "b5ada80d09fc806f7d12fbfeed33ecdf74b1482a",
+  "dataset_revision": "8736504ecfc31b7f8b7e40122873c337e83fff7c",
+  "dataset_sha256": "2c02c4a31bf08599ea84013565a05d9a1a0a1b0c7613ded0ca932fb964780da1",
+  "split": "train",
+  "row_index": 1,
+  "planner_input_sha256": "1d18a1c4cd47e906489efad90da412751d393e981db6a43a2e57d7bd24005501",
+  "allowed_information": [
+    "original query",
+    "original reference_information",
+    "recorded producer artifacts only"
+  ],
+  "excluded_information": [
+    "annotated plans",
+    "official judgments",
+    "structured labels",
+    "B0 decision provenance reconstruction",
+    "validation/test"
+  ],
+  "producer_kinds": [
+    "segments",
+    "transport",
+    "choice",
+    "stay",
+    "meals",
+    "activities",
+    "calendar"
+  ],
+  "schema_sha256": "8dab7e4444b7023464b98272d3a248cf69e32e5306b99fee6cac5bae1013fd91",
+  "prompt_path": "src/autonomous_llm_planning/prompts/rq0_v4/producer_v1.txt",
+  "prompt_version": "rq0-producer-v0.4-v1",
+  "prompt_sha256": "2eaced6a014374637ff6847ac338a624c522714fcee9af4a5e22426839dfb085",
+  "mock_execution": {
+    "model": "lab-qwen38",
+    "temperature": 0.0,
+    "reasoning_mode": "off",
+    "max_output_tokens": 2048,
+    "max_input_units": 65000,
+    "max_episode_input_units": 1235000,
+    "max_episode_output_reserved": 38912,
+    "max_dispatches": 19,
+    "node_timeout_seconds": 180.0,
+    "episode_seconds": 3540.0,
+    "mock_context_window": 200000,
+    "safety_margin": 512
+  },
+  "mock_context_notice": "200000 context units is simulator-only, NOT a lab window claim. UTF-8 byte admission estimator with opt-in, not exact tokens or a guaranteed upper bound. No live transport exists.",
+  "construction": {
+    "specification": "Deterministic anchored query parser, explicit common round-trip convention; unrecognized or residual clauses block admission",
+    "decomposition": "One separately recorded completion yields contiguous dated segments, origin/return/destination continuity checked; no gold plan. Mock groups destination stay plus return, from query length and names.",
+    "topology": "After validated decomposition, freeze graph.json: window, transport, choice, stay, meals, activities, calendar, boundary per segment. At most days segments; mock train1 has 2 segments, 18 artifacts, 13 simulated completions.",
+    "dependencies": "Each window reads specification and entire segment decision plus prior boundary; all actual supplied inputs recorded. Global budget/query through specification. Choice reads window/transport, stay reads choice/transport, meals reads stay/transport, activities reads meals/stay/transport, calendar reads all assignments. Boundary reads window/transport/stay/calendar. Full references supplied to every generative producer, so source drift can be broad.",
+    "boundary": "Previous endpoint/date/lodging and unresolved temporal state provided explicitly; no claim of independence or verified arrival time.",
+    "initial_cost": "All decomposition/detail completions, deterministic execution, verification and overhead included, one common instrumented initial state for later repair arms."
+  },
+  "output": "Strict JSON envelope identity/version/status/unknowns/data; exact schema subset, no coercion. stop required; unknown outputs accepted as explicit incomplete knowledge, not operational recovery. Bad identity/schema/model/incomplete response stops; no automatic repair.",
+  "ledger": "Fixed episode directory, pinned configuration/input/initial snapshot and source code hashes; fsynced sending event with exact request before every mock dispatch, immutable graph; consumed node/phase/version never resent. Completed artifacts can be read and validated without regeneration; uncertain/failed nodes stop. No reset/resume workaround.",
+  "costs": "Measured offline wall/producer/verification seconds and zero API calls separate from modeled response latency and simulated usage. All actual server usage null; reasoning absent stays null, not zero. Failed/uncertain sends charged full reservation, known simulated usage subtotals plus unknown counts. Construction, verification, repair and reexecution tagged separately.",
+  "phase_definitions": {
+    "construction": "First instrumented plan; current preflight exercises only this phase",
+    "symptomatic_repair": "Future one candidate from mapped operational FAIL scopes of frozen common initial snapshot, no gold feedback",
+    "upstream_repair": "Future direct informational parent candidate, no causal interpretation or success assumption",
+    "global_replanning": "Future invalidate all generative decisions and dependent deterministic artifacts; same contracts/settings/actions/budgets",
+    "reexecution": "Mock-only runner can execute a requested conservative closure with append-only versions; not a policy efficacy experiment",
+    "verification": "rq0-operational-v0.4-budget-coverage-v1; all v0.2 non-budget rules preserved. Listed ledger and mandatory meal/lodging/movement cost coverage reported separately; partial ledger never yields itinerary budget PASS.",
+    "official_scoring": "NOT_EVALUATED; future independent scoring after freezing final plans, never operational oracle"
+  },
+  "repair_design": {
+    "selection": "Existing v0.2 candidate contract: all mapped FAIL scopes, singles/pairs, incidence count then fewer targets then lexical identities; one selected intervention, no best-of, no cost-aware policy",
+    "comparability": "Identical backbone/reasoning, query/references, producer contracts, prompt renderer, action space, verifier/catalogue, common initial versioned snapshot, budgets/deadlines. Only target/closure changes. No inter-arm feedback; source/config drift blocks paired comparison.",
+    "budget_proposal": "Before live freeze common maximum generative calls from admitted topology, per-node output/input caps and episode reservations including construction. Current mock cap 19 dispatches is an envelope for 3 day-segments, not permission for 19 Qwen calls.",
+    "outcomes": "Resolved constraint != partial improvement != complete operational recovery (every mandatory PASS and contracts valid). UNKNOWN retained; official success NOT_EVALUATED. All failures/unknowns retained."
+  },
+  "failure_states": [
+    "unsupported_query",
+    "missing_or_ambiguous_reference",
+    "schema_or_identity_error",
+    "incomplete_response",
+    "model_or_usage_mismatch",
+    "local_budget_or_context_block",
+    "deadline_before_dispatch",
+    "timeout_or_interrupt_after_sending_uncertain",
+    "node_attempt_consumed",
+    "configuration_or_source_drift",
+    "damaged_ledger",
+    "invalid_assembly",
+    "operational_FAIL_or_UNKNOWN"
+  ],
+  "stop": "One attempt per node; stop first blocking/error, preserve WAL and partial outputs, no retries or automatic replacement. Interrupted/uncertain node never resent. Completed node replay is read-only reuse of execution record, not a new completion.",
+  "freeze_gates": [
+    "review query specification and round-trip convention on train:1",
+    "review all node contracts, temporal boundaries and strict schemas; preserve UNKNOWN where evidence absent",
+    "freeze decomposition design (deterministic topology before first call or separate bounded decomposition stage); freeze paired topology before repair",
+    "freeze exact prompt bodies, action catalogue, N and common budgets/deadlines before dispatch",
+    "verify current lab total/input/output limits and counting/admission policy; no assumed 131072 window or JSON-schema capability",
+    "implement/review an explicitly authorized server adapter with cancellation/timeout, safe credentials/TLS and server usage/model handling; current runner rejects all non-mock transports",
+    "test durable live interruption/restart and uncertain-send recovery without retry",
+    "sufficient independent operational coverage for any claimed recovery; no catalogue reduction after outcomes",
+    "explicit owner authorization and new execution-ready protocol; current status cannot enable live"
+  ],
+  "methodological_limits": [
+    "Single development train case, exploratory, no representative efficacy comparison",
+    "Mock row-order choices may violate minimum stay and budget, deliberately no outcome optimization",
+    "Public road durations available but flights absent; no activity/meal duration or opening-hours witness",
+    "Unchanged verifier grammar/ledger/timing limits; no real-world availability/cost guarantee",
+    "LLM supplied-input provenance is not pure-function determinism, cognition or causality; outputs require validation",
+    "B0 provenance not retroactively completed; no B0 or previous RQ0 artifact modified"
+  ],
+  "prompt_metadata_sha256": "ac47cf3f924a9261552c3998b12dca3630c001fcea9532ab8fbee25b4f650366",
+  "previous_protocol": "protocols/rq0_pilot_v0_4.json",
+  "previous_protocol_sha256": "aead7b145ffc65d4dc9affe5d82eb8f843512441b0d81680c7622f8a95a3a023",
+  "budget_policy": {
+    "id": "mandatory-listed-meals-overnights-transfers-v1",
+    "required_slots": "Three meals per day, required nights, every explicit movement; no omitted-slot exemptions inferred. Existing public price/capacity conventions retained.",
+    "lower_bound": "Listed lower bound greater than ceiling remains FAIL even with missing costs.",
+    "upper_bound": "Only full mandatory-slot coverage plus fully priced public ledger permits budget PASS; otherwise UNKNOWN and upper=null.",
+    "scope": "Contractual enumerated costs, not taxes/attraction fees/unlisted costs or all-in real-world budget.",
+    "legacy": "operational_verifier_v2.py unchanged, previous report and protocol retained."
+  }
+}

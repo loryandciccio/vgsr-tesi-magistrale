@@ -1,0 +1,22 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: structure_full_20261127.metrics.json spec_dependencies (n=8 per Trip, n=3 per TravelPlanner)
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.1cm}lrr@{}}
+\toprule
+Vincolo & Classe & Posizioni lette & Passaggi di calcolo \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Trip, viaggio di 8 tappe}} \\
+Città nella lista ammessa & locale & 1 & 0 \\
+Volo diretto fra tappe consecutive & vicinato & 2 & 1 \\
+Città tutte diverse & aggregato & 8 & 0 \\
+\textbf{Evento dentro la finestra di date} & \textbf{a catena} & 8 & 15 \\
+\textbf{Durata totale del viaggio} & \textbf{a catena} & 8 & 16 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{TravelPlanner, viaggio di 3 giorni}} \\
+Trasporto, pasti, attività, alloggio, presenze (10 vincoli) & locale & 1 & 0 \\
+Budget, ristoranti e attrazioni diversi, soggiorno minimo, mezzi di trasporto (5 vincoli) & aggregato & tutte & 0 \\
+\midrule
+\multicolumn{3}{@{}l}{Posizioni raggiunte da una decisione attraverso valori calcolati} &  \\
+\quad Trip &  &  & 50\% \\
+\quad TravelPlanner &  &  & 0\% \\
+\bottomrule
+\end{tabular}

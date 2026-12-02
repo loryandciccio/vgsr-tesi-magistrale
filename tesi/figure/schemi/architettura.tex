@@ -1,0 +1,27 @@
+% Schema 1: architettura di VGSR. Il valutatore ufficiale resta fuori dal ciclo.
+\begin{tikzpicture}[schema]
+  \node[dato, text width=2.1cm] (richiesta) at (1.25,0) {Richiesta in linguaggio naturale};
+  \node[modello, text width=3.1cm] (lettura) at (4.7,0) {Lettura della richiesta\\[1pt]\textit{citazioni letterali controllate dal codice}};
+  \node[codice, text width=3.1cm] (vincoli) at (8.6,0) {Vincoli e dati del problema\\[1pt]\textit{dalla descrizione del benchmark}};
+  \node[codice, text width=2.9cm] (grafo) at (12.45,0) {Grafo del piano\\[1pt]\textit{GI, GC o GM; GV su Trip}};
+  \node[modello, text width=2.9cm] (costruzione) at (12.45,-2.3) {Costruzione nodo per nodo\\[1pt]\textit{il modello sceglie, il codice passa contesto e candidati}};
+  \node[codice, text width=3.1cm] (verifica) at (8.6,-2.3) {Verificatore deterministico\\[1pt]\textit{quali vincoli falliscono e quali decisioni leggono}};
+  \node[dato, text width=1.9cm] (piano) at (4.7,-2.3) {Piano valido};
+  \node[modello, text width=3.1cm] (riparazione) at (8.6,-5.3) {Riparazione\\[1pt]\textit{selettiva (RS, RV, RB, RBC) o globale (RG), entro un budget di chiamate}};
+  \node[esterno, text width=3.1cm] (valutatore) at (4.7,-5.3) {Valutatore ufficiale\\[1pt]\textit{solo alla fine, mai nel ciclo}};
+
+  \draw[freccia] (richiesta) -- (lettura);
+  \draw[freccia] (lettura) -- (vincoli);
+  \draw[freccia] (vincoli) -- (grafo);
+  \draw[freccia] (grafo) -- (costruzione);
+  \draw[freccia] (costruzione) -- (verifica);
+  \draw[freccia, draw=valido] (verifica) -- node[above, piccola, text=valido] {valido} (piano);
+  \draw[ritorno] ([xshift=-7mm]verifica.south) -- node[left, piccola, text=violazione, align=right] {non valido:\\dove sbaglia} ([xshift=-7mm]riparazione.north);
+  \draw[freccia] ([xshift=7mm]riparazione.north) -- node[right, piccola, align=left] {piano\\riparato} ([xshift=7mm]verifica.south);
+  \draw[freccia, dashed] (piano) -- (valutatore);
+
+  \node[modello, minimum width=5mm, minimum height=3mm] (lm) at (0.45,-2.05) {};
+  \node[etichetta, anchor=west] at (0.8,-2.05) {passo del modello};
+  \node[codice, minimum width=5mm, minimum height=3mm] (lc) at (0.45,-2.55) {};
+  \node[etichetta, anchor=west] at (0.8,-2.55) {passo del codice};
+\end{tikzpicture}

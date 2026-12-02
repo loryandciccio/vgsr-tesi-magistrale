@@ -1,0 +1,24 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.IMPOSTAZIONI (limiti di token dichiarati dal servizio, non verificati)
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+ & TravelPlanner & Trip \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Modelli}} \\
+Qwen & \multicolumn{2}{>{\raggedright\arraybackslash}p{9.5cm}@{}}{Qwen3.8-Flash-Next, quantizzato in formato GGUF (Q4\_K\_M). \emph{Mixture of experts} con 125 miliardi di parametri nel modello linguistico, circa 6 miliardi attivi per token, più 51 miliardi per gli \emph{embedding} n-gram. Usato su TravelPlanner e Trip.} \\
+GLM & \multicolumn{2}{>{\raggedright\arraybackslash}p{9.5cm}@{}}{GLM-5.3-Flash, quantizzato (IQ4\_XS). \emph{Mixture of experts} con 320 miliardi di parametri, 18 miliardi attivi per token. Usato solo su TravelPlanner.} \\
+Temperatura & 0 & 0 \\
+Ragionamento & Qwen: richiesto spento; GLM: predefinito del servizio (profilo veloce) & richiesto spento \\
+Richieste contemporanee & 1 & 1 \\
+Limiti di token dichiarati (input / output) & Qwen 131.072 / 16.384; GLM 307.200 / 16.384 & 131.072 / 16.384 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Budget di chiamate}} \\
+Costruzione & una chiamata per nodo & backtracking: al più 40 chiamate per record \\
+Riparazione selettiva & al più 12 chiamate per piano & al più 12 chiamate per piano \\
+Riparazione globale & al più 6 chiamate per piano & al più 12 tentativi per piano \\
+Token di risposta in riparazione & 24.576 per piano & per chiamata: 1.024 per una decisione, 4.096 per una riscrittura; doppi nella replica \\
+Tetto di chiamate per run & fissato nel protocollo di ogni parte della campagna & 20.000 \\
+\bottomrule
+\end{tabular}

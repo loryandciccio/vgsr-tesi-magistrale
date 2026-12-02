@@ -1,0 +1,1569 @@
+{
+ "scope": "GLM 308 three-day test queries; operational verifier vs official evaluator; descriptive",
+ "input_setting": "LLM-extracted constraints from the natural-language query; official structured annotations not used for planning or repair",
+ "annotations": {
+  "path": "build/travelplanner-test-c0edcef/test.csv",
+  "sha256": "841ad5d3d447b673ca208c2c620c9c1600267ca43c1aff135ffa1d92f1da06ea",
+  "hf_revision": "c0edcef5486863c597a7a070c0fa1860430c6343",
+  "used_as_planning_or_repair_input": false
+ },
+ "evaluator": {
+  "eval_py_commit": "98f73a461676cec96ee24eaf28476e6a0e5bf91e",
+  "eval_py_sha256": "8439d0f04716bbb60a1f2ae7f14e5e1fc365ba9a8b7e3f079fcc416632826040",
+  "constraint_runtime_commit": "e52c87f4ac348a3410c46dc3553c519db5ec5e23",
+  "pinned_sources": {
+   "commonsense_constraint.py": "13cfda27b03d3c638a3a597a8a5f9cbb21ab49fe482745f13db435c9b0c88a6d",
+   "hard_constraint.py": "18ffc300e9b61b87bcaf27fd54c5aa09c1319a4f403f308b53df3b696e5185b5",
+   "eval.py": "89dbb9e51c951e700f0a4a39798315f9c8fb4658b30f5bdb72727498c4676fb2"
+  },
+  "substitution": "load_dataset -> local csv builder on the verified annotations",
+  "datasets_version": "5.1.0"
+ },
+ "population": {
+  "n": 308,
+  "identical_to_qwen308": true,
+  "parts": {
+   "block1": 52,
+   "block2": 52,
+   "block3": 51,
+   "block4": 51,
+   "block5": 51,
+   "block6a": 16,
+   "block6b": 35
+  }
+ },
+ "summary": {
+  "B0-initial": {
+   "delivered": 297,
+   "operational_recovered": 0,
+   "official_commonsense_macro": 169,
+   "official_hard_macro": 118,
+   "official_final_pass": 78,
+   "official_commonsense_micro": {
+    "passed": 2234,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 399,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.078,
+   "per_block_final_pass": {
+    "block1": 14,
+    "block2": 15,
+    "block3": 13,
+    "block4": 10,
+    "block5": 14,
+    "block6a": 1,
+    "block6b": 11,
+    "block6": 12
+   }
+  },
+  "D-fixed-initial": {
+   "delivered": 165,
+   "operational_recovered": 0,
+   "official_commonsense_macro": 1,
+   "official_hard_macro": 149,
+   "official_final_pass": 0,
+   "official_commonsense_micro": {
+    "passed": 1011,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 301,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.0,
+   "per_block_final_pass": {
+    "block1": 0,
+    "block2": 0,
+    "block3": 0,
+    "block4": 0,
+    "block5": 0,
+    "block6a": 0,
+    "block6b": 0,
+    "block6": 0
+   }
+  },
+  "D-chain-initial": {
+   "delivered": 244,
+   "operational_recovered": 210,
+   "official_commonsense_macro": 241,
+   "official_hard_macro": 209,
+   "official_final_pass": 209,
+   "official_commonsense_micro": {
+    "passed": 1949,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 504,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.209,
+   "per_block_final_pass": {
+    "block1": 40,
+    "block2": 37,
+    "block3": 35,
+    "block4": 28,
+    "block5": 30,
+    "block6a": 13,
+    "block6b": 26,
+    "block6": 39
+   }
+  },
+  "D-auto-initial": {
+   "delivered": 233,
+   "operational_recovered": 204,
+   "official_commonsense_macro": 224,
+   "official_hard_macro": 204,
+   "official_final_pass": 203,
+   "official_commonsense_micro": {
+    "passed": 1855,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 468,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.203,
+   "per_block_final_pass": {
+    "block1": 40,
+    "block2": 35,
+    "block3": 36,
+    "block4": 27,
+    "block5": 29,
+    "block6a": 12,
+    "block6b": 24,
+    "block6": 36
+   }
+  },
+  "D-fixed-nc-initial": {
+   "delivered": 140,
+   "operational_recovered": 0,
+   "official_commonsense_macro": 1,
+   "official_hard_macro": 33,
+   "official_final_pass": 0,
+   "official_commonsense_micro": {
+    "passed": 849,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 140,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.0,
+   "per_block_final_pass": {
+    "block1": 0,
+    "block2": 0,
+    "block3": 0,
+    "block4": 0,
+    "block5": 0,
+    "block6a": 0,
+    "block6b": 0,
+    "block6": 0
+   }
+  },
+  "D-chain-nc-initial": {
+   "delivered": 185,
+   "operational_recovered": 34,
+   "official_commonsense_macro": 148,
+   "official_hard_macro": 34,
+   "official_final_pass": 34,
+   "official_commonsense_micro": {
+    "passed": 1443,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 188,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.034,
+   "per_block_final_pass": {
+    "block1": 6,
+    "block2": 6,
+    "block3": 7,
+    "block4": 3,
+    "block5": 7,
+    "block6a": 0,
+    "block6b": 5,
+    "block6": 5
+   }
+  },
+  "D-chain-R1": {
+   "delivered": 244,
+   "operational_recovered": 231,
+   "official_commonsense_macro": 244,
+   "official_hard_macro": 230,
+   "official_final_pass": 230,
+   "official_commonsense_micro": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 530,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.23,
+   "per_block_final_pass": {
+    "block1": 43,
+    "block2": 39,
+    "block3": 40,
+    "block4": 35,
+    "block5": 31,
+    "block6a": 15,
+    "block6b": 27,
+    "block6": 42
+   }
+  },
+  "D-chain-R2": {
+   "delivered": 244,
+   "operational_recovered": 238,
+   "official_commonsense_macro": 244,
+   "official_hard_macro": 237,
+   "official_final_pass": 237,
+   "official_commonsense_micro": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 537,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.237,
+   "per_block_final_pass": {
+    "block1": 44,
+    "block2": 40,
+    "block3": 41,
+    "block4": 37,
+    "block5": 33,
+    "block6a": 15,
+    "block6b": 27,
+    "block6": 42
+   }
+  },
+  "D-chain-R4": {
+   "delivered": 244,
+   "operational_recovered": 236,
+   "official_commonsense_macro": 244,
+   "official_hard_macro": 235,
+   "official_final_pass": 235,
+   "official_commonsense_micro": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 535,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.235,
+   "per_block_final_pass": {
+    "block1": 43,
+    "block2": 40,
+    "block3": 41,
+    "block4": 36,
+    "block5": 33,
+    "block6a": 15,
+    "block6b": 27,
+    "block6": 42
+   }
+  },
+  "D-chain-R5": {
+   "delivered": 244,
+   "operational_recovered": 237,
+   "official_commonsense_macro": 244,
+   "official_hard_macro": 236,
+   "official_final_pass": 236,
+   "official_commonsense_micro": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 536,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.236,
+   "per_block_final_pass": {
+    "block1": 44,
+    "block2": 40,
+    "block3": 41,
+    "block4": 36,
+    "block5": 33,
+    "block6a": 15,
+    "block6b": 27,
+    "block6": 42
+   }
+  },
+  "D-chain-global": {
+   "delivered": 244,
+   "operational_recovered": 210,
+   "official_commonsense_macro": 240,
+   "official_hard_macro": 213,
+   "official_final_pass": 211,
+   "official_commonsense_micro": {
+    "passed": 1948,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 510,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.211,
+   "per_block_final_pass": {
+    "block1": 40,
+    "block2": 38,
+    "block3": 35,
+    "block4": 28,
+    "block5": 31,
+    "block6a": 13,
+    "block6b": 26,
+    "block6": 39
+   }
+  },
+  "D-auto-R1": {
+   "delivered": 233,
+   "operational_recovered": 224,
+   "official_commonsense_macro": 232,
+   "official_hard_macro": 224,
+   "official_final_pass": 223,
+   "official_commonsense_micro": {
+    "passed": 1863,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 504,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.223,
+   "per_block_final_pass": {
+    "block1": 42,
+    "block2": 36,
+    "block3": 40,
+    "block4": 33,
+    "block5": 31,
+    "block6a": 14,
+    "block6b": 27,
+    "block6": 41
+   }
+  },
+  "D-auto-R2": {
+   "delivered": 233,
+   "operational_recovered": 226,
+   "official_commonsense_macro": 233,
+   "official_hard_macro": 225,
+   "official_final_pass": 225,
+   "official_commonsense_micro": {
+    "passed": 1864,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 505,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.225,
+   "per_block_final_pass": {
+    "block1": 44,
+    "block2": 36,
+    "block3": 39,
+    "block4": 33,
+    "block5": 31,
+    "block6a": 15,
+    "block6b": 27,
+    "block6": 42
+   }
+  },
+  "D-auto-R4": {
+   "delivered": 233,
+   "operational_recovered": 226,
+   "official_commonsense_macro": 233,
+   "official_hard_macro": 225,
+   "official_final_pass": 225,
+   "official_commonsense_micro": {
+    "passed": 1864,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 505,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.225,
+   "per_block_final_pass": {
+    "block1": 42,
+    "block2": 36,
+    "block3": 40,
+    "block4": 33,
+    "block5": 32,
+    "block6a": 15,
+    "block6b": 27,
+    "block6": 42
+   }
+  },
+  "D-auto-R5": {
+   "delivered": 233,
+   "operational_recovered": 222,
+   "official_commonsense_macro": 232,
+   "official_hard_macro": 222,
+   "official_final_pass": 221,
+   "official_commonsense_micro": {
+    "passed": 1863,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 502,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.221,
+   "per_block_final_pass": {
+    "block1": 41,
+    "block2": 36,
+    "block3": 39,
+    "block4": 33,
+    "block5": 31,
+    "block6a": 14,
+    "block6b": 27,
+    "block6": 41
+   }
+  },
+  "D-auto-global": {
+   "delivered": 233,
+   "operational_recovered": 205,
+   "official_commonsense_macro": 226,
+   "official_hard_macro": 206,
+   "official_final_pass": 205,
+   "official_commonsense_micro": {
+    "passed": 1857,
+    "total": 2464
+   },
+   "official_hard_micro": {
+    "passed": 472,
+    "total": 658
+   },
+   "official_full_test_final_pass_rate": 0.205,
+   "per_block_final_pass": {
+    "block1": 40,
+    "block2": 35,
+    "block3": 37,
+    "block4": 27,
+    "block5": 29,
+    "block6a": 12,
+    "block6b": 25,
+    "block6": 37
+   }
+  }
+ },
+ "per_rule_false": {
+  "B0-initial": {
+   "is_valid_information_in_current_city": 1,
+   "is_valid_information_in_sandbox": 53,
+   "is_reasonable_visiting_city": 5,
+   "is_valid_restaurants": 11,
+   "is_valid_transportation": 12,
+   "is_valid_accommodation": 60,
+   "valid_cost": 112,
+   "valid_room_rule": 17,
+   "valid_cuisine": 15
+  },
+  "D-fixed-initial": {
+   "is_valid_restaurants": 162,
+   "is_valid_attractions": 147,
+   "valid_cost": 13,
+   "valid_cuisine": 3
+  },
+  "D-chain-initial": {
+   "is_not_absent": 3,
+   "valid_cost": 31,
+   "valid_cuisine": 3
+  },
+  "D-auto-initial": {
+   "is_valid_restaurants": 1,
+   "is_not_absent": 8,
+   "valid_cost": 18,
+   "valid_cuisine": 3
+  },
+  "D-fixed-nc-initial": {
+   "is_valid_information_in_sandbox": 1,
+   "is_valid_restaurants": 138,
+   "is_valid_attractions": 113,
+   "is_not_absent": 19,
+   "valid_cost": 87,
+   "valid_room_rule": 1,
+   "valid_cuisine": 7
+  },
+  "D-chain-nc-initial": {
+   "is_valid_restaurants": 1,
+   "is_not_absent": 36,
+   "valid_cost": 112,
+   "valid_room_rule": 2,
+   "valid_cuisine": 9,
+   "valid_room_type": 1
+  },
+  "D-chain-R1": {
+   "valid_cost": 8,
+   "valid_cuisine": 6
+  },
+  "D-chain-R2": {
+   "valid_cost": 6,
+   "valid_cuisine": 1
+  },
+  "D-chain-R4": {
+   "valid_cost": 7,
+   "valid_cuisine": 2
+  },
+  "D-chain-R5": {
+   "valid_cost": 6,
+   "valid_cuisine": 2
+  },
+  "D-chain-global": {
+   "is_valid_restaurants": 2,
+   "is_not_absent": 2,
+   "valid_cost": 27,
+   "valid_cuisine": 3
+  },
+  "D-auto-R1": {
+   "is_valid_transportation": 1,
+   "valid_cost": 5,
+   "valid_cuisine": 4
+  },
+  "D-auto-R2": {
+   "valid_cost": 5,
+   "valid_cuisine": 3
+  },
+  "D-auto-R4": {
+   "valid_cost": 4,
+   "valid_cuisine": 4
+  },
+  "D-auto-R5": {
+   "is_valid_transportation": 1,
+   "valid_cost": 7,
+   "valid_cuisine": 4
+  },
+  "D-auto-global": {
+   "is_valid_restaurants": 1,
+   "is_not_absent": 6,
+   "valid_cost": 18,
+   "valid_cuisine": 3
+  }
+ },
+ "micro": {
+  "B0-initial": {
+   "commonsense": {
+    "passed": 2234,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 399,
+    "total": 658
+   }
+  },
+  "D-fixed-initial": {
+   "commonsense": {
+    "passed": 1011,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 301,
+    "total": 658
+   }
+  },
+  "D-chain-initial": {
+   "commonsense": {
+    "passed": 1949,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 504,
+    "total": 658
+   }
+  },
+  "D-auto-initial": {
+   "commonsense": {
+    "passed": 1855,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 468,
+    "total": 658
+   }
+  },
+  "D-fixed-nc-initial": {
+   "commonsense": {
+    "passed": 849,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 140,
+    "total": 658
+   }
+  },
+  "D-chain-nc-initial": {
+   "commonsense": {
+    "passed": 1443,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 188,
+    "total": 658
+   }
+  },
+  "D-chain-R1": {
+   "commonsense": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 530,
+    "total": 658
+   }
+  },
+  "D-chain-R2": {
+   "commonsense": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 537,
+    "total": 658
+   }
+  },
+  "D-chain-R4": {
+   "commonsense": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 535,
+    "total": 658
+   }
+  },
+  "D-chain-R5": {
+   "commonsense": {
+    "passed": 1952,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 536,
+    "total": 658
+   }
+  },
+  "D-chain-global": {
+   "commonsense": {
+    "passed": 1948,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 510,
+    "total": 658
+   }
+  },
+  "D-auto-R1": {
+   "commonsense": {
+    "passed": 1863,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 504,
+    "total": 658
+   }
+  },
+  "D-auto-R2": {
+   "commonsense": {
+    "passed": 1864,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 505,
+    "total": 658
+   }
+  },
+  "D-auto-R4": {
+   "commonsense": {
+    "passed": 1864,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 505,
+    "total": 658
+   }
+  },
+  "D-auto-R5": {
+   "commonsense": {
+    "passed": 1863,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 502,
+    "total": 658
+   }
+  },
+  "D-auto-global": {
+   "commonsense": {
+    "passed": 1857,
+    "total": 2464
+   },
+   "hard": {
+    "passed": 472,
+    "total": 658
+   }
+  }
+ },
+ "local_vs_official": {
+  "B0-initial": {
+   "local_recovered_official_pass": 0,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 78,
+   "local_not_recovered_official_fail": 230,
+   "agreement": 0.7467532467532467,
+   "official_pass_given_local_recovered": null,
+   "failed_rules_when_local_recovered": {},
+   "disagreement_positions": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    19,
+    25,
+    27,
+    28,
+    36,
+    38,
+    43,
+    46,
+    51,
+    52,
+    54,
+    55,
+    57,
+    59,
+    60,
+    62,
+    63,
+    65,
+    69,
+    71,
+    79,
+    81,
+    84,
+    85,
+    88,
+    91,
+    94,
+    95,
+    100,
+    102,
+    104,
+    105,
+    109,
+    110,
+    113,
+    114,
+    115,
+    358,
+    367,
+    370,
+    372,
+    373,
+    382,
+    384,
+    386,
+    394,
+    415,
+    417,
+    422,
+    426,
+    434,
+    437,
+    439,
+    441,
+    683,
+    686,
+    688,
+    694,
+    704,
+    713,
+    714,
+    717,
+    722,
+    729,
+    733,
+    738,
+    747,
+    751,
+    754
+   ]
+  },
+  "D-fixed-initial": {
+   "local_recovered_official_pass": 0,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 308,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": null,
+   "failed_rules_when_local_recovered": {},
+   "disagreement_positions": []
+  },
+  "D-chain-initial": {
+   "local_recovered_official_pass": 209,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 98,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9952380952380953,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-auto-initial": {
+   "local_recovered_official_pass": 203,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 104,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9950980392156863,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-fixed-nc-initial": {
+   "local_recovered_official_pass": 0,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 308,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": null,
+   "failed_rules_when_local_recovered": {},
+   "disagreement_positions": []
+  },
+  "D-chain-nc-initial": {
+   "local_recovered_official_pass": 34,
+   "local_recovered_official_fail": 0,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 274,
+   "agreement": 1.0,
+   "official_pass_given_local_recovered": 1.0,
+   "failed_rules_when_local_recovered": {},
+   "disagreement_positions": []
+  },
+  "D-chain-R1": {
+   "local_recovered_official_pass": 230,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 77,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9956709956709957,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-chain-R2": {
+   "local_recovered_official_pass": 237,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 70,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9957983193277311,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-chain-R4": {
+   "local_recovered_official_pass": 235,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 72,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9957627118644068,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-chain-R5": {
+   "local_recovered_official_pass": 236,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 71,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9957805907172996,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-chain-global": {
+   "local_recovered_official_pass": 209,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 2,
+   "local_not_recovered_official_fail": 96,
+   "agreement": 0.9902597402597403,
+   "official_pass_given_local_recovered": 0.9952380952380953,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371,
+    410,
+    696
+   ]
+  },
+  "D-auto-R1": {
+   "local_recovered_official_pass": 223,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 84,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9955357142857143,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-auto-R2": {
+   "local_recovered_official_pass": 225,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 82,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.995575221238938,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-auto-R4": {
+   "local_recovered_official_pass": 225,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 82,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.995575221238938,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-auto-R5": {
+   "local_recovered_official_pass": 221,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 0,
+   "local_not_recovered_official_fail": 86,
+   "agreement": 0.9967532467532467,
+   "official_pass_given_local_recovered": 0.9954954954954955,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371
+   ]
+  },
+  "D-auto-global": {
+   "local_recovered_official_pass": 204,
+   "local_recovered_official_fail": 1,
+   "local_not_recovered_official_pass": 1,
+   "local_not_recovered_official_fail": 102,
+   "agreement": 0.9935064935064936,
+   "official_pass_given_local_recovered": 0.9951219512195122,
+   "failed_rules_when_local_recovered": {
+    "valid_cuisine": 1
+   },
+   "disagreement_positions": [
+    371,
+    384
+   ]
+  }
+ },
+ "false_positive": {
+  "position": 371,
+  "failed_rule": "valid_cuisine",
+  "official_cuisine": [
+   "American",
+   "Indian"
+  ],
+  "extracted_cuisine": [
+   "Indian"
+  ],
+  "cause": "LLM extraction dropped \"native American\" cuisine; the local verifier checked the incomplete extracted constraint"
+ },
+ "paired_contrasts_on_308": {
+  "D-auto-R5_vs_D-auto-global": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 16,
+    "losses": 0,
+    "ties": 292,
+    "difference": 0.05194805194805195,
+    "exact_two_sided_p": 3.0517578125e-05,
+    "bootstrap_95": [
+     0.02922077922077922,
+     0.07792207792207792
+    ],
+    "bonferroni_wilson_95": [
+     0.014069873333827091,
+     0.08815874694740938
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 7,
+    "losses": 1,
+    "ties": 300,
+    "difference": 0.01948051948051948,
+    "exact_two_sided_p": 0.0703125,
+    "bootstrap_95": [
+     0.003246753246753247,
+     0.03896103896103896
+    ],
+    "bonferroni_wilson_95": [
+     -0.011954534397414,
+     0.050290267002877684
+    ]
+   }
+  },
+  "D-chain-R5_vs_D-chain-global": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 25,
+    "losses": 0,
+    "ties": 283,
+    "difference": 0.08116883116883117,
+    "exact_two_sided_p": 5.960464477539063e-08,
+    "bootstrap_95": [
+     0.05194805194805195,
+     0.11363636363636363
+    ],
+    "bonferroni_wilson_95": [
+     0.03659695432133496,
+     0.12313526486809703
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 4,
+    "losses": 0,
+    "ties": 304,
+    "difference": 0.012987012987012988,
+    "exact_two_sided_p": 0.125,
+    "bootstrap_95": [
+     0.003246753246753247,
+     0.025974025974025976
+    ],
+    "bonferroni_wilson_95": [
+     -0.011580920414803804,
+     0.03713807548511293
+    ]
+   }
+  },
+  "D-auto-R5_vs_D-auto-R4": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 0,
+    "losses": 4,
+    "ties": 304,
+    "difference": -0.012987012987012988,
+    "exact_two_sided_p": 0.125,
+    "bootstrap_95": [
+     -0.025974025974025976,
+     -0.003246753246753247
+    ],
+    "bonferroni_wilson_95": [
+     -0.03713807548511293,
+     0.011580920414803804
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 0,
+    "losses": 1,
+    "ties": 307,
+    "difference": -0.003246753246753247,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     -0.00974025974025974,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.021966637880049156,
+     0.015577349112471878
+    ]
+   }
+  },
+  "D-chain-R5_vs_D-chain-R4": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 1,
+    "losses": 0,
+    "ties": 307,
+    "difference": 0.003246753246753247,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0.012987012987012988
+    ],
+    "bonferroni_wilson_95": [
+     -0.015577349112471878,
+     0.021966637880049156
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   }
+  },
+  "D-auto-R4_vs_D-auto-R1": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 2,
+    "losses": 0,
+    "ties": 306,
+    "difference": 0.006493506493506494,
+    "exact_two_sided_p": 0.5,
+    "bootstrap_95": [
+     0,
+     0.016233766233766232
+    ],
+    "bonferroni_wilson_95": [
+     -0.014530283414510506,
+     0.027308860949665066
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 1,
+    "losses": 0,
+    "ties": 307,
+    "difference": 0.003246753246753247,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0.00974025974025974
+    ],
+    "bonferroni_wilson_95": [
+     -0.015577349112471878,
+     0.021966637880049156
+    ]
+   }
+  },
+  "D-chain-R4_vs_D-chain-R1": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 6,
+    "losses": 1,
+    "ties": 301,
+    "difference": 0.016233766233766232,
+    "exact_two_sided_p": 0.125,
+    "bootstrap_95": [
+     0,
+     0.032467532467532464
+    ],
+    "bonferroni_wilson_95": [
+     -0.013906157595648432,
+     0.04585260143353483
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 0,
+    "losses": 0,
+    "ties": 308,
+    "difference": 0.0,
+    "exact_two_sided_p": 1.0,
+    "bootstrap_95": [
+     0,
+     0
+    ],
+    "bonferroni_wilson_95": [
+     -0.016049529793098847,
+     0.016049529793098847
+    ]
+   }
+  },
+  "D-auto-R5_vs_D-auto-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 18,
+    "losses": 0,
+    "ties": 290,
+    "difference": 0.05844155844155844,
+    "exact_two_sided_p": 7.62939453125e-06,
+    "bootstrap_95": [
+     0.032467532467532464,
+     0.08441558441558442
+    ],
+    "bonferroni_wilson_95": [
+     0.018927786128901346,
+     0.0960794116874897
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 9,
+    "losses": 1,
+    "ties": 298,
+    "difference": 0.025974025974025976,
+    "exact_two_sided_p": 0.021484375,
+    "bootstrap_95": [
+     0.006493506493506494,
+     0.048701298701298704
+    ],
+    "bonferroni_wilson_95": [
+     -0.007825570020289514,
+     0.05893988016090775
+    ]
+   }
+  },
+  "D-chain-R5_vs_D-chain-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 27,
+    "losses": 0,
+    "ties": 281,
+    "difference": 0.08766233766233766,
+    "exact_two_sided_p": 1.4901161193847656e-08,
+    "bootstrap_95": [
+     0.05844155844155844,
+     0.12012987012987013
+    ],
+    "bonferroni_wilson_95": [
+     0.04179714162541606,
+     0.13071365509917052
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 3,
+    "losses": 0,
+    "ties": 305,
+    "difference": 0.00974025974025974,
+    "exact_two_sided_p": 0.25,
+    "bootstrap_95": [
+     0,
+     0.022727272727272728
+    ],
+    "bonferroni_wilson_95": [
+     -0.013162117311161342,
+     0.032329983613893186
+    ]
+   }
+  },
+  "D-chain-initial_vs_D-fixed-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 209,
+    "losses": 0,
+    "ties": 99,
+    "difference": 0.6785714285714286,
+    "exact_two_sided_p": 2.4308653429145085e-63,
+    "bootstrap_95": [
+     0.6266233766233766,
+     0.7305194805194806
+    ],
+    "bonferroni_wilson_95": [
+     0.6004206780763683,
+     0.7349406743472834
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 240,
+    "losses": 0,
+    "ties": 68,
+    "difference": 0.7792207792207793,
+    "exact_two_sided_p": 1.131959884853339e-72,
+    "bootstrap_95": [
+     0.7305194805194806,
+     0.8246753246753247
+    ],
+    "bonferroni_wilson_95": [
+     0.7059530347663966,
+     0.8274762694521507
+    ]
+   }
+  },
+  "D-auto-initial_vs_D-chain-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 23,
+    "losses": 29,
+    "ties": 256,
+    "difference": -0.01948051948051948,
+    "exact_two_sided_p": 0.48845566937989204,
+    "bootstrap_95": [
+     -0.06493506493506493,
+     0.025974025974025976
+    ],
+    "bonferroni_wilson_95": [
+     -0.09072929888921044,
+     0.05239356628374675
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 11,
+    "losses": 28,
+    "ties": 269,
+    "difference": -0.05519480519480519,
+    "exact_two_sided_p": 0.009475304279476404,
+    "bootstrap_95": [
+     -0.09415584415584416,
+     -0.016233766233766232
+    ],
+    "bonferroni_wilson_95": [
+     -0.11597869327987752,
+     0.0073607842310637606
+    ]
+   }
+  },
+  "D-chain-initial_vs_B0-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 152,
+    "losses": 21,
+    "ties": 135,
+    "difference": 0.4253246753246753,
+    "exact_two_sided_p": 1.0657968879181118e-25,
+    "bootstrap_95": [
+     0.3538961038961039,
+     0.4967532467532468
+    ],
+    "bonferroni_wilson_95": [
+     0.32248451134802525,
+     0.5145123172045984
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 105,
+    "losses": 33,
+    "ties": 170,
+    "difference": 0.23376623376623376,
+    "exact_two_sided_p": 6.093645485136751e-10,
+    "bootstrap_95": [
+     0.16558441558441558,
+     0.30194805194805197
+    ],
+    "bonferroni_wilson_95": [
+     0.130221140822158,
+     0.329807650443406
+    ]
+   }
+  },
+  "D-auto-R5_vs_B0-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 162,
+    "losses": 19,
+    "ties": 127,
+    "difference": 0.4642857142857143,
+    "exact_two_sided_p": 1.793704328333836e-29,
+    "bootstrap_95": [
+     0.39285714285714285,
+     0.5324675324675324
+    ],
+    "bonferroni_wilson_95": [
+     0.36229427062932146,
+     0.5513740231342296
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 102,
+    "losses": 39,
+    "ties": 167,
+    "difference": 0.20454545454545456,
+    "exact_two_sided_p": 1.1042203333800999e-07,
+    "bootstrap_95": [
+     0.1331168831168831,
+     0.2792207792207792
+    ],
+    "bonferroni_wilson_95": [
+     0.09902420992886815,
+     0.30350098242850054
+    ]
+   }
+  },
+  "D-chain-R5_vs_B0-initial": {
+   "official_final_pass": {
+    "n": 308,
+    "wins": 178,
+    "losses": 20,
+    "ties": 110,
+    "difference": 0.512987012987013,
+    "exact_two_sided_p": 7.31490029577238e-33,
+    "bootstrap_95": [
+     0.4383116883116883,
+     0.5811688311688312
+    ],
+    "bonferroni_wilson_95": [
+     0.4101834627109844,
+     0.5993241625662259
+    ]
+   },
+   "official_commonsense_macro": {
+    "n": 308,
+    "wins": 107,
+    "losses": 32,
+    "ties": 169,
+    "difference": 0.2435064935064935,
+    "exact_two_sided_p": 1.2069281353323776e-10,
+    "bootstrap_95": [
+     0.17207792207792208,
+     0.3116883116883117
+    ],
+    "bonferroni_wilson_95": [
+     0.1400527222700334,
+     0.33914393529826253
+    ]
+   }
+  }
+ },
+ "qwen_comparison": {
+  "B0-initial": {
+   "qwen_final": 68,
+   "qwen_delivered": 305,
+   "glm_final": 78,
+   "glm_delivered": 297
+  },
+  "D-fixed-initial": {
+   "qwen_final": 0,
+   "qwen_delivered": 267,
+   "glm_final": 0,
+   "glm_delivered": 165
+  },
+  "D-chain-initial": {
+   "qwen_final": 196,
+   "qwen_delivered": 267,
+   "glm_final": 209,
+   "glm_delivered": 244
+  },
+  "D-auto-initial": {
+   "qwen_final": 193,
+   "qwen_delivered": 263,
+   "glm_final": 203,
+   "glm_delivered": 233
+  },
+  "D-fixed-nc-initial": {
+   "qwen_final": 0,
+   "qwen_delivered": 220,
+   "glm_final": 0,
+   "glm_delivered": 140
+  },
+  "D-chain-nc-initial": {
+   "qwen_final": 2,
+   "qwen_delivered": 227,
+   "glm_final": 34,
+   "glm_delivered": 185
+  },
+  "D-chain-R1": {
+   "qwen_final": 249,
+   "qwen_delivered": 267,
+   "glm_final": 230,
+   "glm_delivered": 244
+  },
+  "D-chain-R2": {
+   "qwen_final": 248,
+   "qwen_delivered": 267,
+   "glm_final": 237,
+   "glm_delivered": 244
+  },
+  "D-chain-R4": {
+   "qwen_final": 251,
+   "qwen_delivered": 267,
+   "glm_final": 235,
+   "glm_delivered": 244
+  },
+  "D-chain-R5": {
+   "qwen_final": 252,
+   "qwen_delivered": 267,
+   "glm_final": 236,
+   "glm_delivered": 244
+  },
+  "D-chain-global": {
+   "qwen_final": 203,
+   "qwen_delivered": 267,
+   "glm_final": 211,
+   "glm_delivered": 244
+  },
+  "D-auto-R1": {
+   "qwen_final": 246,
+   "qwen_delivered": 263,
+   "glm_final": 223,
+   "glm_delivered": 233
+  },
+  "D-auto-R2": {
+   "qwen_final": 246,
+   "qwen_delivered": 263,
+   "glm_final": 225,
+   "glm_delivered": 233
+  },
+  "D-auto-R4": {
+   "qwen_final": 246,
+   "qwen_delivered": 263,
+   "glm_final": 225,
+   "glm_delivered": 233
+  },
+  "D-auto-R5": {
+   "qwen_final": 243,
+   "qwen_delivered": 263,
+   "glm_final": 221,
+   "glm_delivered": 233
+  },
+  "D-auto-global": {
+   "qwen_final": 199,
+   "qwen_delivered": 263,
+   "glm_final": 205,
+   "glm_delivered": 233
+  }
+ },
+ "local_artifacts": {
+  "official-evaluation.json": "dfc390b8bece31f5325235b9597ad412cfb4c93f28b0cdbc70700d742194aa06",
+  "local-vs-official.json": "f5508cd6b9acc705c5e73c41d651ecb6649992ae77f6ec1d81cd915567160545"
+ },
+ "scripts": {
+  "scripts/evaluate_glm308_official.py": "b0fb99c58646c617b7084eccfb0532d8ab88474f8d9952e624f28f566411b95b",
+  "scripts/compare_glm308_local_official.py": "d454e532c5135a34bc55eccc7f5475c080ec26024243b7cf68ac335b887a57f9",
+  "scripts/glm_offline/block6_combined/export_first16.py": "228c050bae8c72bdec9f34163caa7b86b1e7fe70b7626eeb8ad30988e581a0cc"
+ },
+ "caveats": [
+  "post-test development; not held-out evidence",
+  "block 6 composed of two runs (rows 1-16 from 160ccb47, 17-51 from fa31f736)",
+  "single sample per query",
+  "official scores never used for generation or repair"
+ ]
+}

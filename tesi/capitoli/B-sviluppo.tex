@@ -1,0 +1,35 @@
+% Appendice B. Tabelle storia\_travelplanner e storia\_trip, comprese le prove non riuscite.
+
+Questa appendice raccoglie il percorso di sviluppo del sistema, comprese le prove non riuscite, che nei capitoli sperimentali è solo riassunto.
+
+\section{TravelPlanner}\label{sec:app-sviluppo-tp}
+
+La Tabella~\ref{tab:storia-tp} elenca le tappe dello sviluppo su TravelPlanner nell'ordine in cui sono state introdotte, con il problema che ciascuna affrontava e il suo effetto. Il percorso è commentato nella Sezione~\ref{sec:tp-percorso}.
+
+\begin{table}[t]
+  \centering
+  \caption[Il percorso di sviluppo su TravelPlanner]{Il percorso di sviluppo su TravelPlanner, nell'ordine in cui le modifiche sono state introdotte. Le righe con «sviluppo» si riferiscono alle 14 richieste del training set usate per sviluppare il metodo; le prove sulla validation usano richieste escluse dallo sviluppo, mentre la campagna finale è descrittiva perché il metodo è stato corretto dopo aver visto una parte del test.}
+  \label{tab:storia-tp}
+  \input{tabelle/storia_travelplanner.tex}
+\end{table}
+
+La Tabella~\ref{tab:tp-pilot-rip} riporta il confronto fra i bracci di riparazione selettiva sulle richieste di sviluppo, prima e dopo le correzioni seguite al controllo della prova preregistrata sulla validation (Sezione~\ref{sec:tp-validation}). È una prova descrittiva: le correzioni sono state sviluppate e misurate sulle stesse richieste.
+
+\begin{table}[t]
+  \centering
+  \caption[Riparazione sulle richieste di sviluppo dopo la correzione]{Riparazione sulle richieste di sviluppo, prima e dopo le correzioni (Qwen, descrittivo). Ogni riga aggiunge una correzione alla precedente; le ultime due righe usano i 22 piani non validi della versione corretta della costruzione. «Entro 4»: piani salvati entro 4 chiamate.}
+  \label{tab:tp-pilot-rip}
+  \input{tabelle/tp_pilot_riparazione.tex}
+\end{table}
+
+\clearpage
+\section{Trip}\label{sec:app-sviluppo-trip}
+
+La Tabella~\ref{tab:storia-trip} elenca le tappe dello sviluppo del nucleo generico e della sua applicazione a Trip, dalla separazione del motore dal dominio alla replica. Il percorso è commentato nella Sezione~\ref{sec:trip-run}.
+
+\begin{table}[!h]
+  \centering
+  \caption[Il percorso di sviluppo su Trip]{Il percorso di sviluppo del nucleo generico e degli esperimenti su Trip, nell'ordine in cui le modifiche sono state introdotte.}
+  \label{tab:storia-trip}
+  \input{tabelle/storia_trip.tex}
+\end{table}

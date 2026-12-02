@@ -1,0 +1,15 @@
+{
+ "name": "toy_car",
+ "spec": "domains.car:SPEC",
+ "catalogs": "direct",
+ "data": {
+  "path": "data.jsonl",
+  "id": "id",
+  "query": "query",
+  "context": "context",
+  "gold": "gold"
+ },
+ "export": {
+  "format": "json"
+ }
+}

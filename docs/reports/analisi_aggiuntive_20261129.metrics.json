@@ -1,0 +1,835 @@
+{
+ "cost_per_phase": {
+  "tp": {
+   "glm": {
+    "B0-initial": {
+     "costruzione": {
+      "calls": 1.0,
+      "http_seconds": 14.72,
+      "input_tokens": 3747.09
+     },
+     "lettura": {
+      "calls": 0.0,
+      "http_seconds": 0.0,
+      "input_tokens": 0.0
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 0.0,
+      "http_seconds": 0.0,
+      "input_tokens": 0.0
+     }
+    },
+    "D-chain-R5": {
+     "costruzione": {
+      "calls": 4.91,
+      "http_seconds": 39.13,
+      "input_tokens": 32613.48
+     },
+     "lettura": {
+      "calls": 1.83,
+      "http_seconds": 16.75,
+      "input_tokens": 4823.02
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 0.61,
+      "http_seconds": 10.94,
+      "input_tokens": 4985.36
+     }
+    },
+    "D-chain-global": {
+     "costruzione": {
+      "calls": 4.91,
+      "http_seconds": 39.13,
+      "input_tokens": 32613.48
+     },
+     "lettura": {
+      "calls": 1.83,
+      "http_seconds": 16.75,
+      "input_tokens": 4823.02
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 0.66,
+      "http_seconds": 14.37,
+      "input_tokens": 2914.13
+     }
+    },
+    "D-chain-initial": {
+     "costruzione": {
+      "calls": 4.91,
+      "http_seconds": 39.13,
+      "input_tokens": 32613.48
+     },
+     "lettura": {
+      "calls": 1.83,
+      "http_seconds": 16.75,
+      "input_tokens": 4823.02
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 0.0,
+      "http_seconds": 0.0,
+      "input_tokens": 0.0
+     }
+    }
+   },
+   "qwen": {
+    "B0-initial": {
+     "costruzione": {
+      "calls": 1.0,
+      "http_seconds": 7.23,
+      "input_tokens": 4238.01
+     },
+     "lettura": {
+      "calls": 0.0,
+      "http_seconds": 0.0,
+      "input_tokens": 0.0
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 0.0,
+      "http_seconds": 0.0,
+      "input_tokens": 0.0
+     }
+    },
+    "D-chain-R5": {
+     "costruzione": {
+      "calls": 5.22,
+      "http_seconds": 26.73,
+      "input_tokens": 38544.43
+     },
+     "lettura": {
+      "calls": 1.88,
+      "http_seconds": 10.95,
+      "input_tokens": 5576.32
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 1.14,
+      "http_seconds": 7.4,
+      "input_tokens": 9994.24
+     }
+    },
+    "D-chain-global": {
+     "costruzione": {
+      "calls": 5.22,
+      "http_seconds": 26.73,
+      "input_tokens": 38544.43
+     },
+     "lettura": {
+      "calls": 1.88,
+      "http_seconds": 10.95,
+      "input_tokens": 5576.32
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 1.37,
+      "http_seconds": 19.27,
+      "input_tokens": 6829.79
+     }
+    },
+    "D-chain-initial": {
+     "costruzione": {
+      "calls": 5.22,
+      "http_seconds": 26.73,
+      "input_tokens": 38544.43
+     },
+     "lettura": {
+      "calls": 1.88,
+      "http_seconds": 10.95,
+      "input_tokens": 5576.32
+     },
+     "n": 308,
+     "riparazione": {
+      "calls": 0.0,
+      "http_seconds": 0.0,
+      "input_tokens": 0.0
+     }
+    }
+   }
+  },
+  "trip": {
+   "A_greedy/guards/global": {
+    "costruzione": {
+     "calls": 4.41,
+     "http_seconds": 4.39,
+     "input_tokens": 2687.91
+    },
+    "lettura": {
+     "calls": 1.0,
+     "http_seconds": 1.7,
+     "input_tokens": 392.27
+    },
+    "n": 120,
+    "riparazione": {
+     "calls": 1.57,
+     "http_seconds": 4.23,
+     "input_tokens": 2637.81
+    }
+   },
+   "S_search/guards/S0": {
+    "costruzione": {
+     "calls": 0.0,
+     "http_seconds": 0.0,
+     "input_tokens": 0.0
+    },
+    "lettura": {
+     "calls": 1.0,
+     "http_seconds": 1.75,
+     "input_tokens": 392.27
+    },
+    "n": 120,
+    "riparazione": {
+     "calls": 0.0,
+     "http_seconds": 0.0,
+     "input_tokens": 0.0
+    }
+   },
+   "main/direct/S0": {
+    "costruzione": {
+     "calls": 1.0,
+     "http_seconds": 2.37,
+     "input_tokens": 1177.81
+    },
+    "lettura": {
+     "calls": 1.0,
+     "http_seconds": 1.7,
+     "input_tokens": 392.27
+    },
+    "n": 120,
+    "riparazione": {
+     "calls": 0.0,
+     "http_seconds": 0.0,
+     "input_tokens": 0.0
+    }
+   },
+   "main/guards/S0": {
+    "costruzione": {
+     "calls": 11.72,
+     "http_seconds": 12.04,
+     "input_tokens": 8175.55
+    },
+    "lettura": {
+     "calls": 1.0,
+     "http_seconds": 1.7,
+     "input_tokens": 392.27
+    },
+    "n": 120,
+    "riparazione": {
+     "calls": 0.0,
+     "http_seconds": 0.0,
+     "input_tokens": 0.0
+    }
+   },
+   "main/guards/global": {
+    "costruzione": {
+     "calls": 11.72,
+     "http_seconds": 12.04,
+     "input_tokens": 8175.55
+    },
+    "lettura": {
+     "calls": 1.0,
+     "http_seconds": 1.7,
+     "input_tokens": 392.27
+    },
+    "n": 120,
+    "riparazione": {
+     "calls": 0.43,
+     "http_seconds": 1.37,
+     "input_tokens": 900.98
+    }
+   }
+  }
+ },
+ "effect_sizes": {
+  "tp": {
+   "Archi fra i giorni": {
+    "glm": {
+     "ci95": [
+      62.31,
+      72.83
+     ],
+     "diff_points": 67.86,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      57.99,
+      68.81
+     ],
+     "diff_points": 63.64,
+     "n": 308
+    }
+   },
+   "Contesto, in GC": {
+    "glm": {
+     "ci95": [
+      50.77,
+      62.1
+     ],
+     "diff_points": 56.82,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      57.32,
+      68.15
+     ],
+     "diff_points": 62.99,
+     "n": 308
+    }
+   },
+   "Contesto, in GI": {
+    "glm": {
+     "ci95": [
+      -1.23,
+      1.23
+     ],
+     "diff_points": 0.0,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      -1.23,
+      1.23
+     ],
+     "diff_points": 0.0,
+     "n": 308
+    }
+   },
+   "GM al posto di GC": {
+    "glm": {
+     "ci95": [
+      -6.52,
+      2.63
+     ],
+     "diff_points": -1.95,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      -4.93,
+      2.99
+     ],
+     "diff_points": -0.97,
+     "n": 308
+    }
+   },
+   "RBC al posto di RB": {
+    "glm": {
+     "ci95": [
+      -0.57,
+      1.25
+     ],
+     "diff_points": 0.32,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      -1.72,
+      2.39
+     ],
+     "diff_points": 0.32,
+     "n": 308
+    }
+   },
+   "RBC al posto di RG": {
+    "glm": {
+     "ci95": [
+      5.08,
+      11.24
+     ],
+     "diff_points": 8.12,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      11.84,
+      20.05
+     ],
+     "diff_points": 15.91,
+     "n": 308
+    }
+   },
+   "RBC al posto di RS": {
+    "glm": {
+     "ci95": [
+      0.1,
+      3.87
+     ],
+     "diff_points": 1.95,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      -1.04,
+      3.05
+     ],
+     "diff_points": 0.97,
+     "n": 308
+    }
+   },
+   "Riparazione RBC": {
+    "glm": {
+     "ci95": [
+      5.62,
+      11.99
+     ],
+     "diff_points": 8.77,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      13.88,
+      22.51
+     ],
+     "diff_points": 18.18,
+     "n": 308
+    }
+   },
+   "Riparazione RG": {
+    "glm": {
+     "ci95": [
+      -0.34,
+      1.66
+     ],
+     "diff_points": 0.65,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      0.59,
+      3.98
+     ],
+     "diff_points": 2.27,
+     "n": 308
+    }
+   },
+   "Sistema intero": {
+    "glm": {
+     "ci95": [
+      43.99,
+      57.7
+     ],
+     "diff_points": 51.3,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      52.87,
+      65.57
+     ],
+     "diff_points": 59.74,
+     "n": 308
+    }
+   },
+   "Struttura": {
+    "glm": {
+     "ci95": [
+      35.32,
+      49.04
+     ],
+     "diff_points": 42.53,
+     "n": 308
+    },
+    "qwen": {
+     "ci95": [
+      34.69,
+      47.78
+     ],
+     "diff_points": 41.56,
+     "n": 308
+    }
+   }
+  },
+  "trip": {
+   "Candidati vincolanti e backtracking": {
+    "ci95": [
+     53.54,
+     70.7
+    ],
+    "diff_points": 63.33,
+    "n": 120
+   },
+   "GV al posto di GC": {
+    "ci95": [
+     -1.81,
+     1.81
+    ],
+    "diff_points": 0.0,
+    "n": 120
+   },
+   "RBC sulla costruzione con backtracking": {
+    "ci95": [
+     -1.81,
+     1.81
+    ],
+    "diff_points": 0.0,
+    "n": 120
+   },
+   "RBC sulla costruzione greedy": {
+    "ci95": [
+     -1.7,
+     3.57
+    ],
+    "diff_points": 0.83,
+    "n": 120
+   },
+   "RG al posto di RBC (costruzione greedy)": {
+    "ci95": [
+     17.16,
+     32.64
+    ],
+    "diff_points": 25.0,
+    "n": 120
+   },
+   "RG sull'LLM da solo": {
+    "ci95": [
+     1.11,
+     8.86
+    ],
+    "diff_points": 5.0,
+    "n": 120
+   },
+   "RG sulla costruzione con backtracking": {
+    "ci95": [
+     -1.13,
+     4.71
+    ],
+    "diff_points": 1.67,
+    "n": 120
+   },
+   "RG sulla costruzione greedy": {
+    "ci95": [
+     17.9,
+     33.56
+    ],
+    "diff_points": 25.83,
+    "n": 120
+   },
+   "Ricerca al posto dell'LLM": {
+    "ci95": [
+     13.81,
+     28.95
+    ],
+    "diff_points": 20.83,
+    "n": 120
+   },
+   "Sistema intero": {
+    "ci95": [
+     31.98,
+     50.04
+    ],
+    "diff_points": 41.67,
+    "n": 120
+   },
+   "Struttura (LLM da solo → costruzione)": {
+    "ci95": [
+     29.79,
+     48.85
+    ],
+    "diff_points": 40.0,
+    "n": 120
+   }
+  }
+ },
+ "newcombe_coverage": [
+  {
+   "coverage": 0.9455,
+   "n": 308,
+   "p_both": 0.2,
+   "p_only_first": 0.05,
+   "p_only_second": 0.45,
+   "reps": 4000
+  },
+  {
+   "coverage": 0.9395,
+   "n": 120,
+   "p_both": 0.6,
+   "p_only_first": 0.02,
+   "p_only_second": 0.2,
+   "reps": 4000
+  },
+  {
+   "coverage": 0.9507,
+   "n": 308,
+   "p_both": 0.75,
+   "p_only_first": 0.03,
+   "p_only_second": 0.04,
+   "reps": 4000
+  },
+  {
+   "coverage": 0.9715,
+   "n": 120,
+   "p_both": 0.1,
+   "p_only_first": 0.0,
+   "p_only_second": 0.05,
+   "reps": 4000
+  }
+ ],
+ "note": "Analisi offline del 29/11: nessuna chiamata a modelli, nessun uso del valutatore ufficiale. Solo aggregati.",
+ "trip_call_limit": {
+  "by_limit": {
+   "10": {
+    "calls_per_valid": 9.37,
+    "construction_calls": 703,
+    "valid": 75
+   },
+   "15": {
+    "calls_per_valid": 10.29,
+    "construction_calls": 875,
+    "valid": 85
+   },
+   "20": {
+    "calls_per_valid": 11.55,
+    "construction_calls": 1016,
+    "valid": 88
+   },
+   "25": {
+    "calls_per_valid": 12.19,
+    "construction_calls": 1134,
+    "valid": 93
+   },
+   "30": {
+    "calls_per_valid": 12.92,
+    "construction_calls": 1227,
+    "valid": 95
+   },
+   "35": {
+    "calls_per_valid": 13.86,
+    "construction_calls": 1317,
+    "valid": 95
+   },
+   "40": {
+    "calls_per_valid": 14.81,
+    "construction_calls": 1407,
+    "valid": 95
+   }
+  },
+  "by_size": {
+   "3--5 città": {
+    "curve_valid": [
+     0,
+     16,
+     30,
+     36,
+     43,
+     45,
+     45,
+     46,
+     46,
+     46,
+     46,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48
+    ],
+    "n": 50
+   },
+   "6--7 città": {
+    "curve_valid": [
+     0,
+     0,
+     0,
+     3,
+     3,
+     7,
+     11,
+     12,
+     14,
+     15,
+     17,
+     18,
+     19,
+     19,
+     19,
+     20,
+     20,
+     20,
+     21,
+     21,
+     21,
+     21,
+     21,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22
+    ],
+    "n": 23
+   },
+   "8--10 città": {
+    "curve_valid": [
+     0,
+     0,
+     0,
+     0,
+     2,
+     5,
+     7,
+     9,
+     10,
+     10,
+     12,
+     13,
+     14,
+     16,
+     17,
+     17,
+     17,
+     17,
+     17,
+     19,
+     19,
+     19,
+     21,
+     21,
+     22,
+     23,
+     24,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25,
+     25
+    ],
+    "n": 47
+   }
+  },
+  "curve_valid": [
+   0,
+   16,
+   30,
+   39,
+   48,
+   57,
+   63,
+   67,
+   70,
+   71,
+   75,
+   79,
+   81,
+   83,
+   84,
+   85,
+   85,
+   85,
+   86,
+   88,
+   88,
+   88,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95,
+   95
+  ],
+  "failed_calls": [
+   2,
+   2,
+   2,
+   2,
+   6,
+   14,
+   22,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40
+  ],
+  "limit": 40,
+  "n": 120,
+  "valid": 95,
+  "valid_calls": {
+   "dist": {
+    "mean": 6.71,
+    "median": 4,
+    "n": 95,
+    "p90": 18,
+    "total": 637
+   },
+   "max": 27
+  }
+ }
+}

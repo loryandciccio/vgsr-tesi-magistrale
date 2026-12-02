@@ -1,0 +1,106 @@
+% Capitolo 4. Metodologia sperimentale. Fonti: protocolli e rapporti delle campagne, tabelle generate in tabelle/.
+
+Questo capitolo descrive come sono stati condotti gli esperimenti dei Capitoli~\ref{cap:capitoli/05-travelplanner} e~\ref{cap:capitoli/06-trip}: i dati, i modelli, le configurazioni confrontate, il protocollo che regola ogni esecuzione, le metriche e l'analisi statistica. L'ultima sezione elenca i limiti che condizionano la lettura dei risultati.
+
+\section{Benchmark e dati}\label{sec:dati}
+
+\paragraph{TravelPlanner.} Il benchmark contiene 1.225 richieste di viaggio divise in un training set di 45 richieste con il piano di riferimento, una validation di 180 e un test di 1.000~\cite{xie2024travelplanner}. Le richieste sono raggruppate per durata del viaggio (tre, cinque o sette giorni) e per numero di vincoli espliciti. Gli esperimenti usano l'impostazione \emph{sole-planning} definita dagli autori, in cui il modello non deve raccogliere le informazioni con strumenti esterni: le città di destinazione sono fissate e le informazioni necessarie (voli, ristoranti, alloggi, attrazioni) sono fornite insieme alla richiesta~\cite{xie2024travelplanner}. La tesi considera solo i viaggi di tre giorni, che hanno un'unica città di destinazione: 60 richieste nella validation e 308 nel test. I viaggi di cinque e sette giorni visitano più città e richiederebbero una fase di percorso fra città che il sistema non implementa.
+
+Lo sviluppo del sistema è stato guidato da 14 richieste del training set. Le prove preregistrate sulla struttura del grafo e sulla riparazione usano le 60 richieste di tre giorni della validation. La campagna principale usa tutte le 308 richieste di tre giorni del test. Le annotazioni del test, necessarie al valutatore ufficiale, sono state rese pubbliche dagli autori del benchmark dopo che tutti i piani della campagna erano già stati prodotti e congelati; il valutatore ufficiale è stato quindi eseguito una sola volta, a posteriori.
+
+\paragraph{Trip.} Il compito Trip di NATURAL PLAN contiene 1.600 esempi; ogni richiesta chiede di visitare da tre a dieci città europee rispettando la durata di ogni soggiorno, i voli diretti disponibili e gli eventi a date fisse~\cite{zheng2024naturalplan}. Un insieme di 40 record di sviluppo è servito a qualificare la specifica del problema. I record di test sono stati estratti con un generatore pseudocasuale a seme fisso, escludendo ogni volta i record già usati nelle prove preliminari e nelle run precedenti: 30 record per la run pilota, 60 per la run principale e 60 per la replica, disgiunti fra loro. La Tabella~\ref{tab:benchmark} riassume le differenze fra i due benchmark che contano per l'interpretazione dei risultati.
+
+\begin{table}[t]
+  \centering
+  \caption[Caratteristiche dei due benchmark]{Caratteristiche dei due benchmark rilevanti per il metodo.}
+  \label{tab:benchmark}
+  \input{tabelle/caratteristiche_benchmark.tex}
+\end{table}
+
+\section{Modelli e parametri}\label{sec:modelli}
+
+Gli esperimenti usano due modelli linguistici in forma quantizzata, messi a disposizione dal laboratorio di intelligenza artificiale dell'Università Roma Tre tramite un servizio con interfaccia di chat: Qwen3.8-Flash-Next, usato in entrambi i benchmark, e GLM-5.3-Flash, usato solo su TravelPlanner. Le loro caratteristiche e i parametri delle chiamate sono riportati nella Tabella~\ref{tab:impostazioni}. Il servizio è gestito dal laboratorio, espone un'interfaccia compatibile con quella di OpenAI ed è condiviso con altri utenti. I modelli sono serviti in forma quantizzata, in formato GGUF, e il laboratorio ha consentito fino a quattro richieste contemporanee per Qwen e una per GLM; negli esperimenti se ne è usata sempre una. Il tipo e la quantità delle GPU, la memoria e il software di inferenza con la sua versione non sono stati comunicati, e non sono quindi riportati. Per lo stesso motivo i tempi misurati negli esperimenti dipendono anche dal carico del servizio al momento dell'esecuzione e sono soltanto indicativi.
+
+\begin{table}[t]
+  \centering
+  \caption[Modelli e parametri degli esperimenti]{Modelli e parametri degli esperimenti. I limiti di token sono quelli dichiarati dal servizio e non sono stati verificati in modo indipendente.}
+  \label{tab:impostazioni}
+  \input{tabelle/impostazioni_esperimenti.tex}
+\end{table}
+
+Tutte le chiamate usano temperatura zero e una sola richiesta alla volta. Per Qwen è stato richiesto di disattivare il ragionamento esplicito; l'assenza di ragionamento nelle risposte non esclude un'elaborazione interna, che il servizio non rende osservabile. Per GLM è stato usato il comportamento predefinito del servizio, un profilo di ragionamento veloce, e i token di ragionamento non sono riportati. C'è poi una differenza nelle richieste. Su TravelPlanner, per GLM, la richiesta del nodo che fissa il percorso del viaggio ha una formulazione diversa da quella usata con Qwen. La variante è stata introdotta dopo un pilota su cinque richieste del training set, perché con la formulazione originale GLM dichiarava incompleto il percorso per motivi estranei a quel nodo. Il confronto fra i due modelli include quindi anche questa differenza.
+
+\section{Configurazioni confrontate}\label{sec:configurazioni}
+
+Una \emph{configurazione} è una combinazione di modo di costruzione e di riparazione. Su TravelPlanner sono state eseguite sei costruzioni per ogni richiesta: l'LLM da solo, i grafi GI, GC e GM descritti nella Sezione~\ref{sec:grafo}, e GI e GC senza contesto. I piani non validi costruiti con GC e con GM sono stati riparati con cinque bracci: RS, RV, RB, RBC e RG. Su Trip sono state eseguite l'LLM da solo, la costruzione con backtracking, la costruzione greedy e la ricerca deterministica, ciascuna delle ultime tre sia con il grafo GV sia con GC; i piani non validi sono stati riparati con RB, RBC e RG.
+
+Tutti i bracci di riparazione di una stessa richiesta partono dallo stesso piano iniziale e hanno un budget fissato in anticipo, indicato nella Tabella~\ref{tab:impostazioni}: su Trip dodici chiamate per ogni braccio; su TravelPlanner dodici chiamate per i bracci selettivi e sei tentativi per la riparazione globale, con lo stesso totale di \emph{token} di risposta. Su TravelPlanner la lettura della richiesta e il percorso giorno per giorno sono prodotti una sola volta per richiesta e condivisi da tutte le costruzioni a grafo; su Trip l'estrazione dei requisiti è condivisa dalle condizioni che usano lo stesso modo di costruzione. Le configurazioni di una richiesta differiscono quindi solo per il componente che si vuole confrontare.
+
+\section{Protocollo e riproducibilità}\label{sec:protocollo}
+
+Ogni esecuzione con il modello segue lo stesso ciclo, mostrato nella Figura~\ref{fig:ciclo-run}. Prima dell'esecuzione si scrive un \emph{protocollo} che fissa i dati, le configurazioni, i budget, il tetto complessivo di chiamate e le ipotesi da verificare, e che contiene l'impronta crittografica di tutti i file di codice coinvolti. Il protocollo viene congelato e l'esecuzione richiede un'autorizzazione esplicita riferita a quella impronta: se un file di codice cambia, il protocollo non corrisponde più e l'esecuzione non parte.
+
+\begin{figure}[t]
+  \centering
+  \input{figure/schemi/ciclo_run.tex}
+  \caption[Il ciclo di una run sperimentale]{Il ciclo di una run sperimentale. Codice e configurazione vengono congelati e autorizzati prima di inviare richieste al modello; ogni richiesta è registrata prima dell'invio; il valutatore ufficiale interviene solo a run conclusa.}
+  \label{fig:ciclo-run}
+\end{figure}
+
+Durante l'esecuzione ogni richiesta al modello viene registrata su disco prima dell'invio, insieme alla risposta e agli artefatti che ne derivano. Una richiesta il cui esito è incerto, per esempio interrotta da un timeout dopo l'invio, non viene ripetuta: potrebbe essere già stata elaborata dal servizio, e ripeterla renderebbe ambiguo il conteggio delle chiamate. Una richiesta si ripete solo se è certo che il servizio non l'ha elaborata: se la connessione fallisce prima dell'invio e, su Trip, se il servizio la rifiuta (errori HTTP 429, 502 e 503), fino a dieci volte. Un errore che non rientra in questi casi ferma l'esecuzione. Al termine di ogni run di Trip l'intera esecuzione è stata rigiocata a partire dal registro, senza chiamate al modello, e ha prodotto risultati identici a meno dei tempi. Le analisi successive sono script deterministici che leggono i file salvati.
+
+Le ipotesi delle prove sulla validation di TravelPlanner e delle tre run di Trip sono state scritte nel protocollo prima dell'esecuzione, con l'indicazione delle ipotesi primarie e del test statistico. Le analisi fatte dopo aver osservato i risultati sono indicate come tali nei capitoli sperimentali.
+
+\section{Esecuzione}\label{sec:esecuzione}
+
+Su TravelPlanner gli esperimenti si sono svolti in tre fasi. Le prove preregistrate sulla validation hanno confrontato i tre grafi, il ruolo di archi e contesto e l'ordinamento della riparazione. Delle 60 richieste di tre giorni, 43 sono state lette in modo completo e sono state pianificate; le altre 17, escluse dalla lettura per regole del benchmark o per un'interpretazione incompleta, contano come non consegnate in ogni configurazione. Le prove sulla riparazione hanno usato i 75 piani non validi prodotti da quelle costruzioni. Una prima campagna sul test, su un campione di 154 richieste, si è interrotta dopo 114 richieste complete, quando una chiamata è scaduta senza che si potesse sapere se il servizio l'avesse elaborata; l'analisi di quella campagna ha portato a correzioni del metodo, descritte nel Capitolo~\ref{cap:capitoli/05-travelplanner}, e la campagna è stata poi rieseguita sull'intero insieme di 308 richieste. Con Qwen la campagna completa è stata eseguita in tre blocchi, per circa 25 ore di esecuzione; con GLM in sette parti, perché un blocco si è fermato per ripetuti rifiuti del servizio e le richieste rimanenti sono state rilanciate con protocolli separati. Le parti coprono tutte le 308 richieste senza duplicati.
+
+Su Trip sono state eseguite tre run con Qwen: la run pilota su 30 record, la run principale su 60 e la replica su 60, ciascuna con il proprio protocollo e con ipotesi fissate prima del lancio. La replica usa la configurazione della run principale con l'aggiunta di due mosse di riparazione (Sezione~\ref{sec:riparazione}) e con limiti di risposta doppi; le due run sono durate circa 3 ore e 20 minuti ciascuna. Una run su GLM è stata interrotta per lentezza del servizio senza risultati salvati e non è usata. La Tabella~\ref{tab:robustezza} riporta il numero di chiamate e di ripetizioni delle campagne principali: nelle esecuzioni confluite nei risultati nessuna chiamata è rimasta senza risposta e nessuna richiesta è stata persa.
+
+\begin{table}[t]
+  \centering
+  \caption[Esecuzione delle campagne]{Chiamate al modello, ripetizioni dopo un errore del servizio e chiamate rimaste senza risposta nelle campagne principali.}
+  \label{tab:robustezza}
+  \input{tabelle/robustezza.tex}
+\end{table}
+
+\section{Metriche}\label{sec:metriche}
+
+\paragraph{TravelPlanner.} Il risultato principale è misurato con il valutatore ufficiale del benchmark, eseguito con il codice originale sui piani consegnati, con le annotazioni caricate da una copia locale. Le metriche ufficiali sono quattro~\cite{xie2024travelplanner}. Il \emph{Delivery Rate} è la quota di richieste per cui il sistema consegna un piano. Il \emph{Commonsense Constraint Pass Rate} misura il rispetto dei vincoli \emph{commonsense}, che il benchmark considera impliciti in ogni viaggio: per esempio non ripetere un ristorante o rispettare il soggiorno minimo di un alloggio. Lo \emph{Hard Constraint Pass Rate} misura il rispetto dei vincoli \emph{hard} espressi nella richiesta, come il budget, il tipo di stanza, la cucina o i mezzi di trasporto. Ciascuno dei due è calcolato in versione \emph{micro}, come quota dei vincoli soddisfatti sul totale dei vincoli applicabili, e in versione \emph{macro}, come quota dei piani che soddisfano tutti i vincoli del gruppo. Il \emph{Final Pass Rate} è la quota di piani che soddisfano tutti i vincoli e costituisce la misura di successo. Un piano è quindi \emph{valido} per il valutatore ufficiale se supera tutti i controlli.
+
+Le metriche sono calcolate in due modi. Sulle 308 richieste di tre giorni, che sono le richieste effettivamente pianificate, una richiesta non consegnata conta come fallita. Sull'intero test di 1.000 richieste, le 692 richieste non pianificate sono valutate con un piano vuoto e contano come fallite: è il valore confrontabile con i risultati pubblicati sul benchmark, ma sottostima il sistema per costruzione. La misura principale della tesi resta però il confronto con l'LLM da solo a parità di modello. I lavori pubblicati, nel Capitolo~\ref{cap:capitoli/07-confronto}, servono solo a collocare i risultati: i modelli, gli insiemi di richieste valutate e il numero di chiamate consentite sono diversi da un lavoro all'altro.
+
+\paragraph{Trip.} La metrica ufficiale del compito è la corrispondenza esatta (\emph{exact match}) fra il piano prodotto e la soluzione di riferimento: il valutatore ricava dal testo del piano la sequenza delle città con i giorni dei voli e la confronta con quella della soluzione~\cite{zheng2024naturalplan}. Negli esperimenti di Trip il successo di un piano è definito dal nucleo di verifica: un piano è valido se supera tutti i vincoli obbligatori e se il testo esportato, riletto nel formato usato dal valutatore ufficiale, restituisce lo stesso piano. La corrispondenza esatta con la soluzione ufficiale è stata calcolata a posteriori per controllare che le due misure coincidano; la loro concordanza è riportata nel Capitolo~\ref{cap:capitoli/06-trip}.
+
+\paragraph{Costo.} Per ogni configurazione si misurano il numero di chiamate al modello, i token di input e di output riportati dal servizio e il tempo di attesa delle risposte. I token di ragionamento di GLM non sono riportati dal servizio, per cui il suo output è sottostimato. Per confrontare configurazioni che costano e riescono in misura diversa si usa il numero di chiamate per piano valido, cioè il totale delle chiamate spese su tutte le richieste diviso il numero di piani validi ottenuti. Chiamate e tempi sono riportati anche per fase: lettura della richiesta, costruzione del piano e riparazione.
+
+Su Trip la costruzione con backtracking si ferma dopo 40 chiamate. Le richieste al modello non dipendono dalle chiamate rimaste, con una sola eccezione: la seconda richiesta dopo una risposta fuori lista è consentita solo se restano almeno due chiamate. La ricerca, inoltre, si ferma al primo piano valido. Con un limite di $k < 40$ chiamate, quindi, un record risolto entro $k$ chiamate avrebbe seguito la stessa esecuzione, e un record che ne ha richieste di più non sarebbe stato risolto. Questo permette di ricostruire dai dati salvati la quota di piani validi per ogni limite inferiore a 40, senza nuove chiamate; nulla si può dire, invece, su limiti più alti.
+
+\section{Analisi statistica}\label{sec:statistica}
+
+I confronti fra configurazioni sono appaiati: due configurazioni vengono eseguite sulle stesse richieste, e il confronto conta le richieste risolte solo dalla prima e quelle risolte solo dalla seconda. Le richieste risolte da entrambe o da nessuna non contribuiscono alla differenza. Sulle coppie discordanti si applica il test dei segni esatto a due code, cioè la forma esatta del test di McNemar per proporzioni appaiate~\cite{mcnemar1947note}: sotto l'ipotesi nulla di nessuna differenza, una richiesta discordante ha la stessa probabilità di favorire l'una o l'altra configurazione. L'unità di analisi è la richiesta, salvo nella prova sulla riparazione della validation, dove è il piano da riparare: i 75 piani vengono da 42 richieste e non sono tutti indipendenti. I bracci di riparazione che partono dallo stesso piano iniziale non sono campioni indipendenti e vengono sempre confrontati sullo stesso piano.
+
+Il valore $p$ misura quanto una differenza sarebbe improbabile se le due configurazioni fossero equivalenti, non quanto è grande. Per questo i confronti appaiati delle tabelle degli effetti riportano anche la differenza fra le due quote di successo, in punti percentuali, con un intervallo di confidenza al 95\%. L'intervallo è calcolato con il metodo di Newcombe per proporzioni appaiate, che combina gli intervalli di Wilson delle due quote tenendo conto della correlazione fra i risultati sulle stesse richieste~\cite{newcombe1998improved}. In quattro scenari simulati con 120 e 308 richieste la copertura effettiva è stata fra il 94\% e il 97\%; gli intervalli descrivono la variabilità fra richieste, non fra esecuzioni ripetute.
+
+Quando un protocollo dichiara più ipotesi primarie, i valori $p$ sono corretti con il metodo di Holm~\cite{holm1979simple}, che controlla la probabilità di almeno un falso rifiuto nell'insieme delle ipotesi. I confronti secondari sono corretti con Holm solo dove il protocollo lo prevede; gli altri, e quelli fatti a posteriori, hanno valore solo descrittivo. Le quote di successo aggregate sono accompagnate dall'intervallo di confidenza di Wilson al 95\%~\cite{wilson1927probable}. Ogni configurazione è stata eseguita una sola volta per richiesta, quindi non è disponibile una stima della variabilità fra ripetizioni.
+
+\section{Minacce alla validità}\label{sec:minacce}
+
+La Tabella~\ref{tab:minacce} elenca i limiti principali del disegno sperimentale e il modo in cui sono trattati. Alcuni meritano un commento.
+
+\begin{table}[t]
+  \centering
+  \caption[Minacce alla validità]{Limiti del disegno sperimentale, dove pesano e come sono trattati nell'analisi.}
+  \label{tab:minacce}
+  \input{tabelle/minacce_validita.tex}
+\end{table}
+
+\paragraph{Validità interna.} La temperatura zero non rende il modello deterministico: con Qwen, nella prova sulla riparazione della validation, in 68 coppie di richieste identiche su 822 il modello ha restituito risposte diverse; con GLM la variabilità non è stata misurata. Una differenza piccola fra due configurazioni può quindi dipendere dalla variabilità del modello più che dalla configurazione. La campagna sulle 308 richieste di TravelPlanner è stata eseguita con un metodo corretto dopo aver osservato 114 richieste di una campagna precedente sullo stesso test; anche se le correzioni non hanno usato il valutatore ufficiale, le cui annotazioni non erano ancora disponibili, quella campagna va considerata descrittiva. Le evidenze confermative su TravelPlanner sono le prove preregistrate sulla validation.
+
+\paragraph{Validità di costrutto.} La riparazione è guidata dal verificatore interno e non dal valutatore ufficiale, per cui il successo misurato dipende anche dalla concordanza fra i due. Su TravelPlanner il verificatore interno legge correttamente i piani costruiti dal grafo, ma non quelli scritti per intero dal modello in formato libero: fra i piani validi dell'LLM da solo non ne accetta nessuno, 68 con Qwen e 78 con GLM, e respinge anche alcuni piani validi della riparazione globale (Sezione~\ref{sec:tp-blocchi}). Sull'LLM da solo il difetto non pesa, perché i suoi piani non passano dal verificatore e sono misurati con il valutatore ufficiale. Pesa invece sulla riparazione globale, che accetta o scarta i propri tentativi proprio con questo verificatore. Per questo i risultati sono riportati anche con il valutatore ufficiale. Per la stessa ragione, su TravelPlanner un confronto con l'LLM da solo seguito da verificatore e riparazione, che su Trip c'è, non sarebbe stato informativo.
+
+Sullo stesso confronto fra le due riparazioni pesano altri due fattori, entrambi a favore della riparazione selettiva: l'alloggio scelto dal codice durante la riparazione (Sezione~\ref{sec:riparazione}) e un budget della riparazione globale fissato in sei tentativi invece che in dodici chiamate. Nessuno dei tre fattori riguarda Trip.
+
+\paragraph{Validità esterna.} I risultati riguardano due benchmark, viaggi di tre giorni nel caso di TravelPlanner, e due modelli quantizzati di dimensione media eseguiti su un unico servizio. Non è possibile escludere che i benchmark, pubblici, facciano parte dei dati di addestramento dei modelli; una contaminazione, se presente, non riguarderebbe necessariamente tutte le configurazioni allo stesso modo, perché l'LLM da solo usa il \emph{prompt} ufficiale del benchmark, mentre la struttura chiede una decisione alla volta. Non ci sono elementi per dire in quale direzione sposterebbe i risultati. Su Trip la specifica del problema è stata scritta a mano e qualificata sui record di sviluppo.
+
+\paragraph{Validità delle conclusioni.} Le analisi del Capitolo~\ref{cap:capitoli/07-confronto} sulla località degli errori e sul criterio per scegliere la riparazione sono state costruite dopo aver visto i risultati dei due benchmark. Sono presentate come spiegazioni compatibili con i dati e come ipotesi da verificare su un terzo dominio, non come risultati confermati.

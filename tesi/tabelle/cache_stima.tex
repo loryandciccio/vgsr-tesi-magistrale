@@ -1,0 +1,19 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: thesis_extra_20261127.metrics.json cache_qwen (media sulle 308 richieste, Qwen)
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Token di input & Ripetibili & Non ripetibili \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Per configurazione}} \\
+LLM da solo & 4.238 & 0\% & 4.238 \\
+GC & 44.121 & 14\% & 38.051 \\
+GC + RBC & 54.115 & 19\% & 43.670 \\
+GC + RG & 50.951 & 23\% & 39.244 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Per fase, con GC}} \\
+Lettura della richiesta & 5.576 & 11\% & 4.942 \\
+Costruzione & 38.544 & 14\% & 33.109 \\
+Riparazione RBC & 9.994 & 44\% & 5.619 \\
+Riparazione RG & 6.830 & 82\% & 1.194 \\
+\bottomrule
+\end{tabular}

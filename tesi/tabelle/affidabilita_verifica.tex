@@ -1,0 +1,18 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.VERIFICA
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.0cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Controllo & Esito \\
+\midrule
+TravelPlanner: verificatore contro valutatore ufficiale, richieste di sviluppo & 110 piani su 110 d'accordo \\
+TravelPlanner: piani accettati dal verificatore e non validi, 308 richieste & Qwen 0 su 2.762; GLM 12 su 2.703, tutti dalla stessa richiesta \\
+TravelPlanner: regole pubbliche riscritte nel linguaggio del nucleo generico, contro il verificatore, coppie di piano e controllo su 516 piani di Qwen & 14.077 su 14.964 d'accordo (94,1\%); disaccordi non esaminati \\
+TravelPlanner: stessi 516 piani, validi per la riscrittura e respinti dal verificatore & 16 \\
+TravelPlanner: stessi 516 piani, nucleo di verifica contro la prima verifica generica del nucleo & 516 su 516 uguali \\
+Trip: soluzioni ufficiali accettate dal nucleo di verifica & 1.600 su 1.600 \\
+Trip: risposte di Gemini contenute nel benchmark e accettate dal valutatore ufficiale & 556 su 556 accettate anche dal nucleo \\
+Trip: piani uguali alla soluzione ufficiale ma rifiutati dal verificatore, due run & 0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,88 @@
+% Tesi di Laurea Magistrale, Università degli Studi Roma Tre.
+% Classe TesiDiaUniroma3 (template del corso). Motore pdfLaTeX con BibTeX.
+\documentclass{TesiDiaUniroma3}
+% Il PDF non registra i percorsi dei file inclusi (figure).
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[bottom]{footmisc}
+
+\titolo{\textbf{VGSR: un sistema di pianificazione\linebreak basato su LLM con grafi di dipendenza,\linebreak verifica deterministica\linebreak e riparazione selettiva}}
+\autore{Lorenzo Cozzolino}
+\matricola{559571}
+\relatore{Prof. Fabio Gasparetti}
+\annoAccademico{2025/2026}
+
+% --- Pacchetti
+\usepackage[plainpages=false,hidelinks]{hyperref}
+\usepackage[all]{hypcap}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[width=.75\textwidth]{caption}
+\usepackage{booktabs}
+\usepackage[ruled,vlined,linesnumbered,italiano,onelanguage]{algorithm2e}  % pseudocodice, come nel template
+% La traduzione italiana del pacchetto stampa «allora» anche per il ramo «altrimenti»: parole chiave ridefinite.
+\SetKwIF{If}{ElseIf}{Else}{se}{allora}{altrimenti se}{altrimenti}{fine}
+\usepackage[autostyle]{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\input{figure/schemi/stile_schemi.tex}
+\setpnumwidth{2.5em}  % numeri romani dell'indice senza sforare il margine
+% Intestazione corretta sulle pagine dell'indice (la classe lascia quella del capitolo precedente),
+% in maiuscolo come quelle dei capitoli.
+\renewcommand{\generaIndice}{\newpage\markboth{INDICE}{INDICE}\tableofcontents\clearpage}
+\renewcommand{\generaIndiceFigure}{\newpage\markboth{ELENCO DELLE FIGURE}{ELENCO DELLE FIGURE}\listoffigures}
+\renewcommand{\generaIndiceTabelle}{\newpage\markboth{ELENCO DELLE TABELLE}{ELENCO DELLE TABELLE}\listoftables}
+
+\hypersetup{pdftitle={VGSR: un sistema di pianificazione basato su LLM con grafi di dipendenza, verifica deterministica e riparazione selettiva},
+  pdfauthor={Lorenzo Cozzolino}}
+
+% Riquadro per i casi di studio dei capitoli sperimentali (filetti sopra e sotto, leggibile anche in stampa).
+\newenvironment{casostudio}[1]{%
+  \par\bigskip\noindent\begin{minipage}{\textwidth}\small
+  \hrule\smallskip\noindent\textbf{Caso di studio: #1}\par\smallskip}%
+  {\par\smallskip\hrule\end{minipage}\par\medskip}
+
+% --- Ambienti per la formalizzazione (capitolo 3)
+\theoremstyle{definition}
+\newtheorem{definizione}{Definizione}[chapter]
+\theoremstyle{remark}
+\newtheorem{osservazione}{Osservazione}[chapter]
+
+\begin{document}
+% ----- Parte iniziale, numerata in romano
+\frontmatter
+\generaFrontespizio
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\input{capitoli/00-abstract}
+\introduzione{capitoli/introduzione}   % come nel template: prima del capitolo 1, non numerata
+\generaIndice
+\generaIndiceFigure
+\generaIndiceTabelle
+
+% ----- Capitoli, numerati in arabo
+\mainmatter
+\capitolo{Background e stato dell'arte}{capitoli/01-stato-dell-arte}
+\newpage\chapter[Problema, approccio e domande di ricerca][Problema, approccio e domande]{Problema, approccio e domande di ricerca}\label{cap:capitoli/02-problema}\input{capitoli/02-problema}
+\capitolo{Il sistema VGSR}{capitoli/03-sistema}
+\capitolo{Metodologia sperimentale}{capitoli/04-metodologia}
+\capitolo{Fase I: TravelPlanner}{capitoli/05-travelplanner}
+% Titolo breve nell'intestazione: quello completo va a capo (\chapter di memoir: [indice][intestazione]{titolo}).
+\newpage\chapter[Fase II: generalizzazione su NATURAL PLAN Trip][Fase II: NATURAL PLAN Trip]{Fase II: generalizzazione su NATURAL PLAN Trip}\label{cap:capitoli/06-trip}\input{capitoli/06-trip}
+\capitolo{Confronto fra i due benchmark}{capitoli/07-confronto}
+\capitolo{Conclusioni e sviluppi futuri}{capitoli/08-conclusioni}
+
+% ----- Appendici e bibliografia
+\appendix
+\capitolo{Riproducibilità}{capitoli/A-riproducibilita}
+\capitolo{Storia dello sviluppo}{capitoli/B-sviluppo}
+\capitolo{Protocolli e ipotesi preregistrate}{capitoli/C-protocolli}
+\capitolo{Prompt e formati}{capitoli/D-prompt}
+\capitolo{Tabelle complete}{capitoli/E-tabelle}
+
+\backmatter
+% Intestazione della bibliografia in maiuscolo, come quelle dei capitoli (la classe la scrive in minuscolo).
+\renewcommand*{\bibmark}{\markboth{BIBLIOGRAFIA}{BIBLIOGRAFIA}}
+\setlength{\bibitemsep}{0.7\bibitemsep}  % voci un po' più vicine: la bibliografia resta su sette pagine
+\bibliography{bibliografia}
+\end{document}

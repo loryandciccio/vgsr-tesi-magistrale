@@ -1,0 +1,40 @@
+% Schema 4: riparazione selettiva e globale sullo stesso errore, nei due benchmark.
+% Selettiva: il modello rigenera i nodi letti dal vincolo violato e quelli che ne dipendono; il resto resta.
+% Globale: il modello riscrive tutto il piano in una risposta.
+\begin{tikzpicture}[schema, x=1.6cm, y=1cm]
+  \node[anchor=west] at (-1.2,1.35) {(a) TravelPlanner con GC: un ristorante ripetuto fra il giorno 1 e il giorno 2};
+  \node[etichetta, anchor=east] at (-0.45,0) {selettiva};
+  \node[etichetta, anchor=east] at (-0.45,-0.8) {globale};
+  \foreach \i/\t in {0/andata,1/alloggio,2/giorno 1,3/giorno 2,4/giorno 3,5/ritorno} {
+    \ifnum\i=3 \node[rigenerato] (s\i) at (\i,0) {\t};
+    \else\ifnum\i=4 \node[rigenerato, dashed] (s\i) at (\i,0) {\t};
+    \else \node[nodo] (s\i) at (\i,0) {\t}; \fi\fi
+    \node[riscritto] (g\i) at (\i,-0.8) {\t};
+  }
+  \node[font=\footnotesize, text=violazione] (v) at (2.5,0.8) {violazione};
+  \draw[->, draw=violazione] (v) -- (s2.north);
+  \draw[->, draw=violazione] (v) -- (s3.north);
+  \begin{scope}[yshift=-2.9cm]
+    \node[anchor=west] at (-1.2,1.35) {(b) Trip: evento fuori finestra alla tappa 4, causato dalla tappa 2};
+    \node[etichetta, anchor=east] at (-0.45,0) {selettiva};
+    \node[etichetta, anchor=east] at (-0.45,-0.8) {globale};
+    \foreach \i in {0,...,5} {
+      \pgfmathtruncatemacro{\k}{\i+1}
+      \ifnum\i=3 \node[rigenerato] (t\i) at (\i,0) {tappa \k};
+      \else \node[nodo] (t\i) at (\i,0) {tappa \k}; \fi
+      \node[riscritto] (h\i) at (\i,-0.8) {tappa \k};
+    }
+    \node[font=\footnotesize, text=violazione] (w) at (3,0.8) {sintomo};
+    \draw[->, draw=violazione] (w) -- (t3.north);
+    \node[font=\footnotesize, text=globale] (c) at (1,0.8) {causa};
+    \draw[->, draw=globale] (c) -- (t1.north);
+  \end{scope}
+  \node[nodo, minimum width=5mm, minimum height=3mm] (k1) at (-0.9,-4.55) {};
+  \node[etichetta, right=1mm of k1] (t1) {mantenuto};
+  \node[rigenerato, minimum width=5mm, minimum height=3mm, right=5mm of t1] (k2) {};
+  \node[etichetta, right=1mm of k2] (t2) {rigenerato};
+  \node[rigenerato, dashed, minimum width=5mm, minimum height=3mm, right=5mm of t2] (k3) {};
+  \node[etichetta, right=1mm of k3] (t3) {rigenerato perché dipende};
+  \node[riscritto, minimum width=5mm, minimum height=3mm, right=5mm of t3] (k4) {};
+  \node[etichetta, right=1mm of k4] {riscritto};
+\end{tikzpicture}

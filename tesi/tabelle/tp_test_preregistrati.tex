@@ -1,0 +1,26 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.TEST_PREREGISTRATI (validation, ablazione, riparazione su validation)
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Confronto & Ipotesi & Vince--perde & $p$ & $p$ di Holm \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Grafo del piano, 60 richieste}} \\
+GC contro GI & primaria & 25--0 & $6{,}0\cdot 10^{-8}$ & $1{,}2\cdot 10^{-7}$ \\
+GM contro GI & primaria & 26--0 & $3{,}0\cdot 10^{-8}$ & $8{,}9\cdot 10^{-8}$ \\
+GM contro GC & primaria & 4--3 & 1 & 1 \\
+GC contro LLM da solo & secondaria & 16--6 & 0,052 & --- \\
+GM contro LLM da solo & secondaria & 17--6 & 0,035 & --- \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Archi e contesto, 60 richieste}} \\
+GC contro GC senza contesto & primaria & 25--0 & $6{,}0\cdot 10^{-8}$ & $1{,}2\cdot 10^{-7}$ \\
+GC senza contesto contro GI senza contesto & primaria & 0--0 & 1 & 1 \\
+GC senza contesto contro LLM da solo & secondaria & 0--15 & $6{,}0\cdot 10^{-5}$ & --- \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Ordine della riparazione, 75 piani da riparare}} \\
+RBC contro RB & primaria & 7--0 & 0,016 & --- \\
+RB contro RS & secondaria & 1--1 & 1 & 1 \\
+RS contro RG & secondaria & 0--0 & 1 & 1 \\
+RBC contro RG & secondaria & 7--0 & 0,016 & 0,047 \\
+\bottomrule
+\end{tabular}

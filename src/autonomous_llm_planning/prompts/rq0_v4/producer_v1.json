@@ -1,0 +1,8 @@
+{
+  "template_id": "rq0-producer-v0.4-v1",
+  "version": "1",
+  "family": "rq0_v4_producers",
+  "renderer": "canonical-node-json-suffix-v1",
+  "sha256": "2eaced6a014374637ff6847ac338a624c522714fcee9af4a5e22426839dfb085",
+  "rationale": "Structured node input and explicit output schema; independently versioned, not a Direct whole-plan template or B0 prompt-equivalent treatment."
+}

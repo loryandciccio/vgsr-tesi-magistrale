@@ -1,0 +1,6982 @@
+{
+  "manifest_sha256": "4811ea151af632347eae930046723bed03c393f72eae2de91c62001f9c5e4c58",
+  "version": "tp-glm308-scoped-block1-long-deadlines-v1",
+  "code_files_verified": 118,
+  "raw_files": 32209,
+  "raw_inventory_sha256": "4d1f48bd2af1a8ac36958c45eb8e9a0b638a8752f710793bb4d22075e839f06b",
+  "audit_checks": {
+    "raw_unchanged": true,
+    "saved_episode_summaries_match": true,
+    "source_hashes_match": true,
+    "dataset_hash_matches": true,
+    "all_repair_arms_share_s0": true,
+    "exports_validated": true
+  },
+  "coverage": {
+    "planned": 52,
+    "complete": 52,
+    "partial": 0,
+    "unstarted": 0,
+    "eligible_repair_states": 8,
+    "eligible_unique_queries": 8,
+    "usable_segments": 46,
+    "prefix_errors": {
+      "ineligible_single_destination:interpretation_incomplete": 3,
+      "ineligible_single_destination:explicit_terminal_conflicts_with_benchmark_closed_loop": 3
+    }
+  },
+  "physical": {
+    "logical_dispatches": 1822,
+    "physical_attempts": 1822,
+    "retry_attempts": 0,
+    "successful_responses": 1822,
+    "failed_attempts": 0,
+    "attested_not_sent": 0,
+    "uncertain_failures": 0,
+    "attempts_without_terminal_artifact": 0,
+    "http_seconds_known_subtotal": 19838.82021128505,
+    "http_seconds_unknown_attempts": 0,
+    "scope": "physical HTTPS connection attempts; pre-send retries consume no extra generation wallet",
+    "output_reserved": 2991104,
+    "tokens": {
+      "input_tokens": {
+        "known": 1822,
+        "total": 10942088,
+        "known_subtotal": 10942088
+      },
+      "output_tokens": {
+        "known": 1822,
+        "total": 307469,
+        "known_subtotal": 307469
+      },
+      "reasoning_tokens": {
+        "known": 0,
+        "total": null,
+        "known_subtotal": 0
+      }
+    },
+    "finish_reasons": {
+      "stop": 1821,
+      "length": 1
+    },
+    "visible_reasoning_responses": 1598,
+    "max_http_seconds": 73.63827358300114,
+    "ledger_event_counts": {
+      "claimed": 1822,
+      "sending": 1822,
+      "completed": 1822
+    }
+  },
+  "budgets": {
+    "max_calls": 7436,
+    "max_transport_attempts": 14872,
+    "max_output_reserved": 15654912
+  },
+  "construction": {
+    "B0": {
+      "delivered": 50,
+      "n": 52,
+      "recovered": 0,
+      "unassessed": 6
+    },
+    "D-auto": {
+      "delivered": 44,
+      "n": 52,
+      "recovered": 40,
+      "unassessed": 0
+    },
+    "D-chain": {
+      "delivered": 44,
+      "n": 52,
+      "recovered": 40,
+      "unassessed": 0
+    },
+    "D-chain-nc": {
+      "delivered": 36,
+      "n": 52,
+      "recovered": 6,
+      "unassessed": 0
+    },
+    "D-fixed": {
+      "delivered": 30,
+      "n": 52,
+      "recovered": 0,
+      "unassessed": 0
+    },
+    "D-fixed-nc": {
+      "delivered": 27,
+      "n": 52,
+      "recovered": 0,
+      "unassessed": 0
+    }
+  },
+  "by_condition": {
+    "D-fixed": {
+      "n": 52,
+      "delivered": 30,
+      "outcomes": {
+        "FAIL": 30,
+        "unassessed": 22
+      },
+      "finding_counts": {
+        "activity:01": {
+          "PASS": 30
+        },
+        "activity:02": {
+          "PASS": 30
+        },
+        "activity:03": {
+          "PASS": 30
+        },
+        "budget": {
+          "PASS": 29,
+          "FAIL": 1
+        },
+        "budget_cost_coverage": {
+          "UNKNOWN": 30
+        },
+        "destination_count": {
+          "PASS": 30
+        },
+        "destination_identity": {
+          "PASS": 30
+        },
+        "destination_region": {
+          "PASS": 30
+        },
+        "diverse_attractions": {
+          "PASS": 4,
+          "FAIL": 26
+        },
+        "diverse_restaurants": {
+          "FAIL": 30
+        },
+        "itinerary_contract": {
+          "PASS": 30
+        },
+        "lodging_identity:1": {
+          "PASS": 30
+        },
+        "meal:1:breakfast": {
+          "PASS": 30
+        },
+        "meal:1:dinner": {
+          "PASS": 30
+        },
+        "meal:1:lunch": {
+          "PASS": 30
+        },
+        "meal:2:breakfast": {
+          "PASS": 30
+        },
+        "meal:2:dinner": {
+          "PASS": 30
+        },
+        "meal:2:lunch": {
+          "PASS": 30
+        },
+        "meal:3:breakfast": {
+          "PASS": 30
+        },
+        "meal:3:dinner": {
+          "PASS": 30
+        },
+        "meal:3:lunch": {
+          "PASS": 30
+        },
+        "minimum_stay:1": {
+          "PASS": 30
+        },
+        "minimum_stay:2": {
+          "PASS": 30
+        },
+        "occupancy:1": {
+          "PASS": 30
+        },
+        "occupancy:2": {
+          "PASS": 30
+        },
+        "present_accommodation:1": {
+          "PASS": 30
+        },
+        "present_accommodation:2": {
+          "PASS": 30
+        },
+        "present_attraction:2": {
+          "PASS": 30
+        },
+        "present_meals:2": {
+          "PASS": 30
+        },
+        "present_transport:1": {
+          "PASS": 30
+        },
+        "present_transport:3": {
+          "PASS": 30
+        },
+        "query_coverage": {
+          "PASS": 30
+        },
+        "requirement:047bfee0fe1f13bc9e7a1831a3bb3922f9a3b3412dbfdd470be597b8840af4dc": {
+          "PASS": 2
+        },
+        "requirement:080fa50548846969733e91da165f09ab4534e160459da5f19b91f330121caf2d": {
+          "PASS": 1
+        },
+        "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+          "PASS": 5
+        },
+        "requirement:2c3bf3a62187f6637db0ae955ff9b743b8b99bbb120732da94db8bb08b0b804c": {
+          "PASS": 1
+        },
+        "requirement:48a8abadad856f83cd86782c4feb06ad5e76ec44805b79154029a6e0e40ee3f4": {
+          "PASS": 1
+        },
+        "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+          "PASS": 1
+        },
+        "requirement:750d8fccb4a3a049934f98bf9ba6630eec203c3f7969f911aaf3fc892bf0f55a": {
+          "PASS": 1
+        },
+        "requirement:8f2b5902edc90fc63003f8007286d2d19007ecb3484158999036d98eb8c4433f": {
+          "PASS": 1
+        },
+        "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+          "PASS": 1
+        },
+        "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+          "PASS": 3
+        },
+        "requirement:c5a491633150db2223d68e2d9678401467bc99f0a3354abc4a5af00efcfa383d": {
+          "PASS": 3
+        },
+        "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+          "PASS": 3
+        },
+        "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+          "PASS": 2
+        },
+        "return_convention": {
+          "PASS": 30
+        },
+        "structure": {
+          "PASS": 30
+        },
+        "timing:01": {
+          "UNKNOWN": 30
+        },
+        "timing:02": {
+          "UNKNOWN": 30
+        },
+        "timing:03": {
+          "UNKNOWN": 30
+        },
+        "transport:01": {
+          "PASS": 30
+        },
+        "transport:02": {
+          "PASS": 30
+        },
+        "transport:03": {
+          "PASS": 30
+        },
+        "transport_modes": {
+          "PASS": 30
+        }
+      },
+      "cost": {
+        "calls": {
+          "n": 52,
+          "known": 46,
+          "mean": 7.565217391304348,
+          "median": 8.0,
+          "p90": 8.0
+        },
+        "output_reserved": {
+          "n": 52,
+          "known": 46,
+          "mean": 11442.08695652174,
+          "median": 12288.0,
+          "p90": 12288.0
+        },
+        "input_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "output_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "reasoning_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "http_seconds": {
+          "n": 52,
+          "known": 46,
+          "mean": 78.71566964593472,
+          "median": 80.33273604049737,
+          "p90": 88.21510399999897
+        },
+        "engine_seconds": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        }
+      },
+      "repair": {}
+    },
+    "D-chain": {
+      "n": 52,
+      "delivered": 44,
+      "outcomes": {
+        "RECOVERED": 40,
+        "FAIL": 4,
+        "unassessed": 8
+      },
+      "finding_counts": {
+        "activity:01": {
+          "PASS": 44
+        },
+        "activity:02": {
+          "PASS": 44
+        },
+        "activity:03": {
+          "PASS": 44
+        },
+        "budget": {
+          "PASS": 41,
+          "FAIL": 3
+        },
+        "budget_cost_coverage": {
+          "UNKNOWN": 44
+        },
+        "destination_count": {
+          "PASS": 44
+        },
+        "destination_identity": {
+          "PASS": 44
+        },
+        "destination_region": {
+          "PASS": 44
+        },
+        "diverse_attractions": {
+          "PASS": 44
+        },
+        "diverse_restaurants": {
+          "PASS": 44
+        },
+        "itinerary_contract": {
+          "PASS": 44
+        },
+        "lodging_identity:1": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "meal:1:breakfast": {
+          "PASS": 44
+        },
+        "meal:1:dinner": {
+          "PASS": 44
+        },
+        "meal:1:lunch": {
+          "PASS": 44
+        },
+        "meal:2:breakfast": {
+          "PASS": 44
+        },
+        "meal:2:dinner": {
+          "PASS": 44
+        },
+        "meal:2:lunch": {
+          "PASS": 44
+        },
+        "meal:3:breakfast": {
+          "PASS": 44
+        },
+        "meal:3:dinner": {
+          "PASS": 44
+        },
+        "meal:3:lunch": {
+          "PASS": 44
+        },
+        "minimum_stay:1": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "minimum_stay:2": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "occupancy:1": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "occupancy:2": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "present_accommodation:1": {
+          "PASS": 43,
+          "FAIL": 1
+        },
+        "present_accommodation:2": {
+          "PASS": 43,
+          "FAIL": 1
+        },
+        "present_attraction:2": {
+          "PASS": 44
+        },
+        "present_meals:2": {
+          "PASS": 44
+        },
+        "present_transport:1": {
+          "PASS": 44
+        },
+        "present_transport:3": {
+          "PASS": 44
+        },
+        "query_coverage": {
+          "PASS": 44
+        },
+        "requirement:047bfee0fe1f13bc9e7a1831a3bb3922f9a3b3412dbfdd470be597b8840af4dc": {
+          "PASS": 2
+        },
+        "requirement:080fa50548846969733e91da165f09ab4534e160459da5f19b91f330121caf2d": {
+          "PASS": 1
+        },
+        "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+          "PASS": 9
+        },
+        "requirement:1813c9c2c180e90d2050aadbd11d759271ad69786374118ea9ac2eaf7f3547ae": {
+          "PASS": 1
+        },
+        "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+          "PASS": 4
+        },
+        "requirement:2c3bf3a62187f6637db0ae955ff9b743b8b99bbb120732da94db8bb08b0b804c": {
+          "PASS": 3
+        },
+        "requirement:48a8abadad856f83cd86782c4feb06ad5e76ec44805b79154029a6e0e40ee3f4": {
+          "PASS": 1
+        },
+        "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+          "PASS": 1
+        },
+        "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+          "PASS": 2
+        },
+        "requirement:750d8fccb4a3a049934f98bf9ba6630eec203c3f7969f911aaf3fc892bf0f55a": {
+          "PASS": 1
+        },
+        "requirement:8f2b5902edc90fc63003f8007286d2d19007ecb3484158999036d98eb8c4433f": {
+          "PASS": 1
+        },
+        "requirement:96377fdd36d8c289d7e8ab90a8015ff484f74f8b852912d1090a6061d525e4bd": {
+          "PASS": 1
+        },
+        "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+          "FAIL": 1
+        },
+        "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+          "PASS": 2
+        },
+        "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+          "PASS": 5
+        },
+        "requirement:c45908208c76ed5b2be6b6cd2b3adc77520b6aa4b639bcee3bb6b143a8d8fee5": {
+          "PASS": 1
+        },
+        "requirement:c5a491633150db2223d68e2d9678401467bc99f0a3354abc4a5af00efcfa383d": {
+          "PASS": 3
+        },
+        "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+          "PASS": 1
+        },
+        "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+          "PASS": 5,
+          "UNKNOWN": 1
+        },
+        "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+          "PASS": 8
+        },
+        "return_convention": {
+          "PASS": 44
+        },
+        "structure": {
+          "PASS": 44
+        },
+        "timing:01": {
+          "UNKNOWN": 44
+        },
+        "timing:02": {
+          "UNKNOWN": 44
+        },
+        "timing:03": {
+          "UNKNOWN": 44
+        },
+        "transport:01": {
+          "PASS": 44
+        },
+        "transport:02": {
+          "PASS": 44
+        },
+        "transport:03": {
+          "PASS": 44
+        },
+        "transport_modes": {
+          "PASS": 44
+        }
+      },
+      "cost": {
+        "calls": {
+          "n": 52,
+          "known": 46,
+          "mean": 7.826086956521739,
+          "median": 8.0,
+          "p90": 8.0
+        },
+        "output_reserved": {
+          "n": 52,
+          "known": 46,
+          "mean": 11976.347826086956,
+          "median": 12288.0,
+          "p90": 12288.0
+        },
+        "input_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "output_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "reasoning_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "http_seconds": {
+          "n": 52,
+          "known": 46,
+          "mean": 63.76359764308705,
+          "median": 62.42258664650217,
+          "p90": 76.64690731200244
+        },
+        "engine_seconds": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        }
+      },
+      "repair": {
+        "R1": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 3,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 43,
+          "decisions": {
+            "accepted": 6
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 3,
+              "invalidation_size": 19,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 5,
+              "invalidation_size": 23,
+              "rounds": 5,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+              "PASS": 1
+            },
+            "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+              "FAIL": 1
+            },
+            "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+              "PASS": 1
+            },
+            "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+              "PASS": 2
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 1
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 3,
+            "wallet_insufficient_for_candidates": 1
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 3.75,
+            "median": 3.5,
+            "p90": 4.7
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 7,
+              "median": 6.5,
+              "p90": 9.4
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 11776,
+              "median": 11264.0,
+              "p90": 15769.6
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 53527.75,
+              "median": 53042.5,
+              "p90": 70285.0
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 1473.5,
+              "median": 959.5,
+              "p90": 2598.0
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 91.64379993725152,
+              "median": 74.37269079200178,
+              "p90": 156.92686516990324
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 91.92051211450143,
+              "median": 74.63177068750156,
+              "p90": 157.29988770370255
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 8.434782608695652,
+              "median": 8.0,
+              "p90": 8.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 13000.347826086956,
+              "median": 12288.0,
+              "p90": 12288.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 71.73262372458719,
+              "median": 62.85033047899378,
+              "p90": 90.75339377050113
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "R4": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 3,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 43,
+          "decisions": {
+            "accepted": 6,
+            "rejected": 1
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 2,
+              "invalidation_size": 8,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 5,
+              "invalidation_size": 23,
+              "rounds": 6,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+              "PASS": 1
+            },
+            "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+              "FAIL": 1
+            },
+            "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+              "PASS": 1
+            },
+            "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+              "PASS": 2
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 1
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 3,
+            "wallet_insufficient_for_candidates": 1
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 4.75,
+            "median": 3.0,
+            "p90": 8.9
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 8,
+              "median": 7.5,
+              "p90": 11.4
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 13056,
+              "median": 12288.0,
+              "p90": 18534.4
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 60085.5,
+              "median": 59170.5,
+              "p90": 83737.8
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 1767.75,
+              "median": 1143.5,
+              "p90": 3243.8
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 108.0099112402504,
+              "median": 87.10933720999856,
+              "p90": 192.68307383290266
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 108.34279990599953,
+              "median": 87.42105064550015,
+              "p90": 193.16099997929996
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 8.521739130434783,
+              "median": 8.0,
+              "p90": 8.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 13111.652173913044,
+              "median": 12288.0,
+              "p90": 12288.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 73.15576383789144,
+              "median": 62.85033047899378,
+              "p90": 90.67031195850177
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "R5": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 4,
+          "n_recovery_within_four_calls": 3,
+          "end_to_end_recovered": 44,
+          "decisions": {
+            "accepted": 6,
+            "rejected": 5
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 1,
+              "invalidation_size": 6,
+              "rounds": 6,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 8,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 11,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 3,
+              "invalidation_size": 19,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+              "PASS": 1
+            },
+            "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+              "PASS": 1
+            },
+            "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+              "PASS": 1
+            },
+            "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+              "PASS": 2
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 1
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 4
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 2.75,
+            "median": 2.5,
+            "p90": 4.4
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 4.25,
+              "median": 2.5,
+              "p90": 8.9
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 8192,
+              "median": 5120.0,
+              "p90": 16793.6
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 33566,
+              "median": 21114.5,
+              "p90": 68962.7
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 1126.5,
+              "median": 293.5,
+              "p90": 2762.8
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 68.95178490624858,
+              "median": 26.943356771000254,
+              "p90": 157.07469334559718
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 69.15044305200172,
+              "median": 27.081579937501374,
+              "p90": 157.4508080000025
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 8.195652173913043,
+              "median": 8.0,
+              "p90": 8.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 12688.695652173914,
+              "median": 12288.0,
+              "p90": 12288.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 69.75940502623911,
+              "median": 62.85033047899378,
+              "p90": 85.35837337450084
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "global": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 0,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 40,
+          "decisions": {},
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 3,
+              "FAIL": 1
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "FAIL": 2,
+              "PASS": 2
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "minimum_stay:2": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "occupancy:1": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "occupancy:2": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "present_accommodation:1": {
+              "PASS": 3,
+              "FAIL": 1
+            },
+            "present_accommodation:2": {
+              "PASS": 3,
+              "FAIL": 1
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+              "PASS": 1
+            },
+            "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+              "FAIL": 1
+            },
+            "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+              "PASS": 1
+            },
+            "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+              "PASS": 1,
+              "UNKNOWN": 1
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 1
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "unreported": 4
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 1,
+            "median": 0.0,
+            "p90": 2.8
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 6,
+              "median": 6.0,
+              "p90": 6.0
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 24576,
+              "median": 24576.0,
+              "p90": 24576.0
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 26008.5,
+              "median": 25539.0,
+              "p90": 28657.2
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 3049.75,
+              "median": 3092.0,
+              "p90": 3835.6
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 102.9881228754989,
+              "median": 102.98985937549696,
+              "p90": 127.288028480303
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 8.347826086956522,
+              "median": 8.0,
+              "p90": 8.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 14113.391304347826,
+              "median": 12288.0,
+              "p90": 12288.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 72.71908658878262,
+              "median": 62.85033047899378,
+              "p90": 90.93180520850183
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "R2": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 4,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 44,
+          "decisions": {
+            "accepted": 6,
+            "discarded_invalid_output": 1,
+            "rejected": 1
+          },
+          "discard_reasons": {
+            "model_or_incomplete_response": 1
+          },
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 1,
+              "invalidation_size": 6,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 8,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 5,
+              "invalidation_size": 23,
+              "rounds": 6,
+              "discarded_rounds": 1,
+              "discarded_calls": 4,
+              "discarded_output_reserved": 6144
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+              "PASS": 1
+            },
+            "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+              "PASS": 1
+            },
+            "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+              "PASS": 1
+            },
+            "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+              "PASS": 2
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 1
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 4
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 3.5,
+            "median": 3.0,
+            "p90": 5.1
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 8,
+              "median": 7.5,
+              "p90": 11.4
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 13056,
+              "median": 12288.0,
+              "p90": 18534.4
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 60257.75,
+              "median": 59010.0,
+              "p90": 84348.5
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 2330.5,
+              "median": 1171.0,
+              "p90": 4693.3
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 138.23952243650047,
+              "median": 94.14264562449898,
+              "p90": 240.1009158189019
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 138.5718641349995,
+              "median": 94.44606183299948,
+              "p90": 240.57021614109908
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 8.521739130434783,
+              "median": 8.0,
+              "p90": 8.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 13111.652173913044,
+              "median": 12288.0,
+              "p90": 12288.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 75.78442568104361,
+              "median": 62.85033047899378,
+              "p90": 90.93180520850183
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        }
+      }
+    },
+    "D-auto": {
+      "n": 52,
+      "delivered": 44,
+      "outcomes": {
+        "RECOVERED": 40,
+        "unassessed": 8,
+        "FAIL": 4
+      },
+      "finding_counts": {
+        "activity:01": {
+          "PASS": 44
+        },
+        "activity:02": {
+          "PASS": 44
+        },
+        "activity:03": {
+          "PASS": 44
+        },
+        "budget": {
+          "PASS": 42,
+          "FAIL": 2
+        },
+        "budget_cost_coverage": {
+          "UNKNOWN": 44
+        },
+        "destination_count": {
+          "PASS": 44
+        },
+        "destination_identity": {
+          "PASS": 44
+        },
+        "destination_region": {
+          "PASS": 44
+        },
+        "diverse_attractions": {
+          "PASS": 44
+        },
+        "diverse_restaurants": {
+          "PASS": 44
+        },
+        "itinerary_contract": {
+          "PASS": 44
+        },
+        "lodging_identity:1": {
+          "PASS": 44
+        },
+        "meal:1:breakfast": {
+          "PASS": 44
+        },
+        "meal:1:dinner": {
+          "PASS": 44
+        },
+        "meal:1:lunch": {
+          "PASS": 44
+        },
+        "meal:2:breakfast": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "meal:2:dinner": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "meal:2:lunch": {
+          "PASS": 43,
+          "UNKNOWN": 1
+        },
+        "meal:3:breakfast": {
+          "PASS": 44
+        },
+        "meal:3:dinner": {
+          "PASS": 44
+        },
+        "meal:3:lunch": {
+          "PASS": 44
+        },
+        "minimum_stay:1": {
+          "PASS": 44
+        },
+        "minimum_stay:2": {
+          "PASS": 44
+        },
+        "occupancy:1": {
+          "PASS": 44
+        },
+        "occupancy:2": {
+          "PASS": 44
+        },
+        "present_accommodation:1": {
+          "PASS": 44
+        },
+        "present_accommodation:2": {
+          "PASS": 44
+        },
+        "present_attraction:2": {
+          "PASS": 44
+        },
+        "present_meals:2": {
+          "PASS": 42,
+          "FAIL": 2
+        },
+        "present_transport:1": {
+          "PASS": 44
+        },
+        "present_transport:3": {
+          "PASS": 44
+        },
+        "query_coverage": {
+          "PASS": 44
+        },
+        "requirement:047bfee0fe1f13bc9e7a1831a3bb3922f9a3b3412dbfdd470be597b8840af4dc": {
+          "PASS": 2
+        },
+        "requirement:080fa50548846969733e91da165f09ab4534e160459da5f19b91f330121caf2d": {
+          "PASS": 1
+        },
+        "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+          "PASS": 9
+        },
+        "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+          "PASS": 4
+        },
+        "requirement:2c3bf3a62187f6637db0ae955ff9b743b8b99bbb120732da94db8bb08b0b804c": {
+          "PASS": 3
+        },
+        "requirement:48a8abadad856f83cd86782c4feb06ad5e76ec44805b79154029a6e0e40ee3f4": {
+          "PASS": 1
+        },
+        "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+          "FAIL": 1
+        },
+        "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+          "PASS": 2
+        },
+        "requirement:750d8fccb4a3a049934f98bf9ba6630eec203c3f7969f911aaf3fc892bf0f55a": {
+          "PASS": 1
+        },
+        "requirement:8f2b5902edc90fc63003f8007286d2d19007ecb3484158999036d98eb8c4433f": {
+          "PASS": 1
+        },
+        "requirement:96377fdd36d8c289d7e8ab90a8015ff484f74f8b852912d1090a6061d525e4bd": {
+          "PASS": 1
+        },
+        "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+          "PASS": 1
+        },
+        "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+          "PASS": 2
+        },
+        "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+          "PASS": 5
+        },
+        "requirement:c5a491633150db2223d68e2d9678401467bc99f0a3354abc4a5af00efcfa383d": {
+          "PASS": 3
+        },
+        "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+          "PASS": 1
+        },
+        "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+          "PASS": 6
+        },
+        "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+          "PASS": 7
+        },
+        "return_convention": {
+          "PASS": 44
+        },
+        "structure": {
+          "PASS": 44
+        },
+        "timing:01": {
+          "UNKNOWN": 44
+        },
+        "timing:02": {
+          "UNKNOWN": 44
+        },
+        "timing:03": {
+          "UNKNOWN": 44
+        },
+        "transport:01": {
+          "PASS": 44
+        },
+        "transport:02": {
+          "PASS": 44
+        },
+        "transport:03": {
+          "PASS": 44
+        },
+        "transport_modes": {
+          "PASS": 44
+        }
+      },
+      "cost": {
+        "calls": {
+          "n": 52,
+          "known": 46,
+          "mean": 9.41304347826087,
+          "median": 10.0,
+          "p90": 10.0
+        },
+        "output_reserved": {
+          "n": 52,
+          "known": 46,
+          "mean": 13345.391304347826,
+          "median": 14336.0,
+          "p90": 14336.0
+        },
+        "input_tokens": {
+          "n": 52,
+          "known": 46,
+          "mean": 50170.30434782609,
+          "median": 50900.5,
+          "p90": 59632.5
+        },
+        "output_tokens": {
+          "n": 52,
+          "known": 46,
+          "mean": 1491.9565217391305,
+          "median": 1519.5,
+          "p90": 1703.0
+        },
+        "reasoning_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "http_seconds": {
+          "n": 52,
+          "known": 46,
+          "mean": 101.16045389932617,
+          "median": 106.35646206199817,
+          "p90": 115.74896345950037
+        },
+        "engine_seconds": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        }
+      },
+      "repair": {
+        "R1": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 2,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 42,
+          "decisions": {
+            "rejected": 4,
+            "accepted": 5
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 1,
+              "invalidation_size": 14,
+              "rounds": 3,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 11,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 5,
+              "invalidation_size": 23,
+              "rounds": 5,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+              "PASS": 1
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+              "FAIL": 1
+            },
+            "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+              "FAIL": 1
+            },
+            "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+              "PASS": 1
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 2
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 2,
+            "candidates_exhausted": 1,
+            "wallet_insufficient_for_candidates": 1
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 3.75,
+            "median": 4.0,
+            "p90": 4.7
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 7.5,
+              "median": 7.5,
+              "p90": 11.4
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 12800,
+              "median": 12288.0,
+              "p90": 19251.2
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 58135.25,
+              "median": 53522.5,
+              "p90": 90179.6
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 2237,
+              "median": 2404.5,
+              "p90": 3133.1
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 133.80262332324946,
+              "median": 127.50500077100514,
+              "p90": 200.81743950109632
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 134.09463640649938,
+              "median": 127.76734735450009,
+              "p90": 201.24495475899857
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 10.065217391304348,
+              "median": 10.0,
+              "p90": 10.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 14458.434782608696,
+              "median": 14336.0,
+              "p90": 14336.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 55225.54347826087,
+              "median": 52103.0,
+              "p90": 68024.0
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 1686.4782608695652,
+              "median": 1522.0,
+              "p90": 1831.5
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 112.795464623087,
+              "median": 107.17510414499884,
+              "p90": 119.60161410399814
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "R4": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 2,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 42,
+          "decisions": {
+            "accepted": 6,
+            "rejected": 2
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 4,
+              "invalidation_size": 22,
+              "rounds": 3,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 6,
+              "invalidation_size": 24,
+              "rounds": 5,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+              "PASS": 1
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+              "FAIL": 1
+            },
+            "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+              "FAIL": 1
+            },
+            "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+              "PASS": 1
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 2
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 2,
+            "wallet_insufficient_for_candidates": 2
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 4.75,
+            "median": 5.0,
+            "p90": 6.7
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 10.5,
+              "median": 12.0,
+              "p90": 12.0
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 14336,
+              "median": 15616.0,
+              "p90": 17408.0
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 73165.25,
+              "median": 81295.0,
+              "p90": 88091.5
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 2308,
+              "median": 2552.5,
+              "p90": 3145.9
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 158.14504573950217,
+              "median": 175.9549767080025,
+              "p90": 204.1263540739008
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 158.55768376025026,
+              "median": 176.4176843335008,
+              "p90": 204.61246516640057
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 10.326086956521738,
+              "median": 10.0,
+              "p90": 10.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 14592,
+              "median": 14336.0,
+              "p90": 14336.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 56532.5,
+              "median": 52103.0,
+              "p90": 68732.5
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 1692.6521739130435,
+              "median": 1522.0,
+              "p90": 1831.5
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 114.91219700710897,
+              "median": 107.17510414499884,
+              "p90": 119.60161410399814
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "R5": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 1,
+          "n_recovery_within_four_calls": 1,
+          "end_to_end_recovered": 41,
+          "decisions": {
+            "accepted": 7,
+            "rejected": 14
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 1,
+              "invalidation_size": 6,
+              "rounds": 4,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 1,
+              "invalidation_size": 14,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 1,
+              "invalidation_size": 17,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 8,
+              "rounds": 5,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 11,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 16,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 2,
+              "invalidation_size": 19,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 3,
+              "invalidation_size": 13,
+              "rounds": 2,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "FAIL": 1,
+              "PASS": 3
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+              "PASS": 1
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+              "FAIL": 1
+            },
+            "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+              "FAIL": 1
+            },
+            "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+              "PASS": 1
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 2
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "wallet_insufficient_for_candidates": 3,
+            "recovered": 1
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 3.25,
+            "median": 3.5,
+            "p90": 5.0
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 9,
+              "median": 11.5,
+              "p90": 12.0
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 15616,
+              "median": 19968.0,
+              "p90": 20480.0
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 70626.75,
+              "median": 87787.5,
+              "p90": 96910.0
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 3667.25,
+              "median": 3057.5,
+              "p90": 6941.9
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 193.88100458375266,
+              "median": 191.52658789600355,
+              "p90": 328.13034320120204
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 194.33569747924957,
+              "median": 192.09893037499933,
+              "p90": 328.70551821690094
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 10.195652173913043,
+              "median": 10.0,
+              "p90": 10.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 14703.304347826086,
+              "median": 14336.0,
+              "p90": 14336.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 56311.760869565216,
+              "median": 52103.0,
+              "p90": 64676.5
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 1810.8478260869565,
+              "median": 1522.0,
+              "p90": 1807.5
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 118.01967168921772,
+              "median": 106.72135772900037,
+              "p90": 117.18336193849973
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "global": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 0,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 40,
+          "decisions": {},
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "FAIL": 2,
+              "PASS": 2
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "meal:2:dinner": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "meal:2:lunch": {
+              "PASS": 3,
+              "UNKNOWN": 1
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 2,
+              "FAIL": 2
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+              "PASS": 1
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+              "FAIL": 1
+            },
+            "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+              "PASS": 1
+            },
+            "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+              "PASS": 1
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 2
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "unreported": 4
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 0,
+            "median": 0.0,
+            "p90": 0.0
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 6,
+              "median": 6.0,
+              "p90": 6.0
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 24576,
+              "median": 24576.0,
+              "p90": 24576.0
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 24504,
+              "median": 24366.0,
+              "p90": 25082.1
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 4014.25,
+              "median": 3793.0,
+              "p90": 5876.8
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 131.9691437497495,
+              "median": 125.1379469584972,
+              "p90": 190.1460802216032
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 9.934782608695652,
+              "median": 10.0,
+              "p90": 10.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 15482.434782608696,
+              "median": 14336.0,
+              "p90": 14336.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 52301.086956521736,
+              "median": 52103.0,
+              "p90": 67017.0
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 1841.0217391304348,
+              "median": 1522.0,
+              "p90": 1831.5
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 112.6360316166957,
+              "median": 107.17510414499884,
+              "p90": 119.60161410399814
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        },
+        "R2": {
+          "eligible": 4,
+          "observed": 4,
+          "recovered": 4,
+          "n_recovery_within_four_calls": 0,
+          "end_to_end_recovered": 44,
+          "decisions": {
+            "accepted": 8,
+            "rejected": 1
+          },
+          "discard_reasons": {},
+          "rounds_by_planned_calls_and_invalidation": [
+            {
+              "planned_calls": 2,
+              "invalidation_size": 8,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 3,
+              "invalidation_size": 19,
+              "rounds": 1,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 4,
+              "invalidation_size": 22,
+              "rounds": 3,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            },
+            {
+              "planned_calls": 6,
+              "invalidation_size": 24,
+              "rounds": 4,
+              "discarded_rounds": 0,
+              "discarded_calls": 0,
+              "discarded_output_reserved": 0
+            }
+          ],
+          "final_finding_counts": {
+            "activity:01": {
+              "PASS": 4
+            },
+            "activity:02": {
+              "PASS": 4
+            },
+            "activity:03": {
+              "PASS": 4
+            },
+            "budget": {
+              "PASS": 4
+            },
+            "budget_cost_coverage": {
+              "UNKNOWN": 4
+            },
+            "destination_count": {
+              "PASS": 4
+            },
+            "destination_identity": {
+              "PASS": 4
+            },
+            "destination_region": {
+              "PASS": 4
+            },
+            "diverse_attractions": {
+              "PASS": 4
+            },
+            "diverse_restaurants": {
+              "PASS": 4
+            },
+            "itinerary_contract": {
+              "PASS": 4
+            },
+            "lodging_identity:1": {
+              "PASS": 4
+            },
+            "meal:1:breakfast": {
+              "PASS": 4
+            },
+            "meal:1:dinner": {
+              "PASS": 4
+            },
+            "meal:1:lunch": {
+              "PASS": 4
+            },
+            "meal:2:breakfast": {
+              "PASS": 4
+            },
+            "meal:2:dinner": {
+              "PASS": 4
+            },
+            "meal:2:lunch": {
+              "PASS": 4
+            },
+            "meal:3:breakfast": {
+              "PASS": 4
+            },
+            "meal:3:dinner": {
+              "PASS": 4
+            },
+            "meal:3:lunch": {
+              "PASS": 4
+            },
+            "minimum_stay:1": {
+              "PASS": 4
+            },
+            "minimum_stay:2": {
+              "PASS": 4
+            },
+            "occupancy:1": {
+              "PASS": 4
+            },
+            "occupancy:2": {
+              "PASS": 4
+            },
+            "present_accommodation:1": {
+              "PASS": 4
+            },
+            "present_accommodation:2": {
+              "PASS": 4
+            },
+            "present_attraction:2": {
+              "PASS": 4
+            },
+            "present_meals:2": {
+              "PASS": 4
+            },
+            "present_transport:1": {
+              "PASS": 4
+            },
+            "present_transport:3": {
+              "PASS": 4
+            },
+            "query_coverage": {
+              "PASS": 4
+            },
+            "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+              "PASS": 1
+            },
+            "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+              "PASS": 1
+            },
+            "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+              "PASS": 1
+            },
+            "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+              "PASS": 1
+            },
+            "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+              "PASS": 1
+            },
+            "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+              "PASS": 2
+            },
+            "return_convention": {
+              "PASS": 4
+            },
+            "structure": {
+              "PASS": 4
+            },
+            "timing:01": {
+              "UNKNOWN": 4
+            },
+            "timing:02": {
+              "UNKNOWN": 4
+            },
+            "timing:03": {
+              "UNKNOWN": 4
+            },
+            "transport:01": {
+              "PASS": 4
+            },
+            "transport:02": {
+              "PASS": 4
+            },
+            "transport:03": {
+              "PASS": 4
+            },
+            "transport_modes": {
+              "PASS": 4
+            }
+          },
+          "stop_reasons": {
+            "recovered": 4
+          },
+          "changed_plan_fields": {
+            "n": 4,
+            "known": 4,
+            "mean": 4.5,
+            "median": 4.0,
+            "p90": 6.1
+          },
+          "repair_cost": {
+            "calls": {
+              "n": 4,
+              "known": 4,
+              "mean": 10.25,
+              "median": 11.5,
+              "p90": 12.0
+            },
+            "output_reserved": {
+              "n": 4,
+              "known": 4,
+              "mean": 14464,
+              "median": 15616.0,
+              "p90": 17766.4
+            },
+            "input_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 72218.25,
+              "median": 81214.5,
+              "p90": 85502.8
+            },
+            "output_tokens": {
+              "n": 4,
+              "known": 4,
+              "mean": 2231.75,
+              "median": 2483.0,
+              "p90": 2853.0
+            },
+            "reasoning_tokens": {
+              "n": 4,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 141.35281512475194,
+              "median": 167.73258029099816,
+              "p90": 183.00701163360645
+            },
+            "engine_seconds": {
+              "n": 4,
+              "known": 4,
+              "mean": 141.7550005310004,
+              "median": 168.17925768700115,
+              "p90": 183.48122038729997
+            }
+          },
+          "end_to_end_cost": {
+            "calls": {
+              "n": 52,
+              "known": 46,
+              "mean": 10.304347826086957,
+              "median": 10.0,
+              "p90": 10.0
+            },
+            "output_reserved": {
+              "n": 52,
+              "known": 46,
+              "mean": 14603.130434782608,
+              "median": 14336.0,
+              "p90": 14336.0
+            },
+            "input_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 56450.15217391304,
+              "median": 52103.0,
+              "p90": 68732.5
+            },
+            "output_tokens": {
+              "n": 52,
+              "known": 46,
+              "mean": 1686.0217391304348,
+              "median": 1522.0,
+              "p90": 1831.5
+            },
+            "reasoning_tokens": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            },
+            "http_seconds": {
+              "n": 52,
+              "known": 46,
+              "mean": 113.45200304060896,
+              "median": 107.17510414499884,
+              "p90": 119.60161410399814
+            },
+            "engine_seconds": {
+              "n": 52,
+              "known": 0,
+              "mean": null,
+              "median": null,
+              "p90": null
+            }
+          }
+        }
+      }
+    },
+    "D-fixed-nc": {
+      "n": 52,
+      "delivered": 27,
+      "outcomes": {
+        "unassessed": 25,
+        "FAIL": 27
+      },
+      "finding_counts": {
+        "activity:01": {
+          "PASS": 27
+        },
+        "activity:02": {
+          "PASS": 27
+        },
+        "activity:03": {
+          "PASS": 27
+        },
+        "budget": {
+          "PASS": 9,
+          "FAIL": 18
+        },
+        "budget_cost_coverage": {
+          "UNKNOWN": 27
+        },
+        "destination_count": {
+          "PASS": 27
+        },
+        "destination_identity": {
+          "PASS": 27
+        },
+        "destination_region": {
+          "PASS": 27
+        },
+        "diverse_attractions": {
+          "FAIL": 24,
+          "PASS": 3
+        },
+        "diverse_restaurants": {
+          "FAIL": 27
+        },
+        "itinerary_contract": {
+          "PASS": 27
+        },
+        "lodging_identity:1": {
+          "PASS": 24,
+          "UNKNOWN": 3
+        },
+        "meal:1:breakfast": {
+          "PASS": 27
+        },
+        "meal:1:dinner": {
+          "PASS": 27
+        },
+        "meal:1:lunch": {
+          "PASS": 27
+        },
+        "meal:2:breakfast": {
+          "PASS": 27
+        },
+        "meal:2:dinner": {
+          "PASS": 26,
+          "UNKNOWN": 1
+        },
+        "meal:2:lunch": {
+          "PASS": 27
+        },
+        "meal:3:breakfast": {
+          "PASS": 27
+        },
+        "meal:3:dinner": {
+          "PASS": 27
+        },
+        "meal:3:lunch": {
+          "PASS": 27
+        },
+        "minimum_stay:1": {
+          "PASS": 24,
+          "UNKNOWN": 3
+        },
+        "minimum_stay:2": {
+          "PASS": 24,
+          "UNKNOWN": 3
+        },
+        "occupancy:1": {
+          "PASS": 24,
+          "UNKNOWN": 3
+        },
+        "occupancy:2": {
+          "PASS": 24,
+          "UNKNOWN": 3
+        },
+        "present_accommodation:1": {
+          "PASS": 24,
+          "FAIL": 3
+        },
+        "present_accommodation:2": {
+          "PASS": 24,
+          "FAIL": 3
+        },
+        "present_attraction:2": {
+          "PASS": 27
+        },
+        "present_meals:2": {
+          "PASS": 26,
+          "FAIL": 1
+        },
+        "present_transport:1": {
+          "PASS": 27
+        },
+        "present_transport:3": {
+          "PASS": 27
+        },
+        "query_coverage": {
+          "PASS": 27
+        },
+        "requirement:047bfee0fe1f13bc9e7a1831a3bb3922f9a3b3412dbfdd470be597b8840af4dc": {
+          "PASS": 1
+        },
+        "requirement:080fa50548846969733e91da165f09ab4534e160459da5f19b91f330121caf2d": {
+          "PASS": 1
+        },
+        "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+          "PASS": 5
+        },
+        "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+          "PASS": 2
+        },
+        "requirement:2c3bf3a62187f6637db0ae955ff9b743b8b99bbb120732da94db8bb08b0b804c": {
+          "PASS": 2
+        },
+        "requirement:48a8abadad856f83cd86782c4feb06ad5e76ec44805b79154029a6e0e40ee3f4": {
+          "FAIL": 1
+        },
+        "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+          "PASS": 2
+        },
+        "requirement:96377fdd36d8c289d7e8ab90a8015ff484f74f8b852912d1090a6061d525e4bd": {
+          "FAIL": 1
+        },
+        "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+          "PASS": 1
+        },
+        "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+          "PASS": 1,
+          "FAIL": 1
+        },
+        "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+          "PASS": 1,
+          "UNKNOWN": 1
+        },
+        "requirement:c5a491633150db2223d68e2d9678401467bc99f0a3354abc4a5af00efcfa383d": {
+          "UNKNOWN": 1,
+          "PASS": 1
+        },
+        "requirement:c68cb752044939d451001d9dcc2bae9f7f80d13f72788daa91f34c4a496030b9": {
+          "PASS": 1
+        },
+        "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+          "PASS": 3,
+          "UNKNOWN": 1
+        },
+        "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+          "PASS": 3
+        },
+        "return_convention": {
+          "PASS": 27
+        },
+        "structure": {
+          "PASS": 27
+        },
+        "timing:01": {
+          "UNKNOWN": 27
+        },
+        "timing:02": {
+          "UNKNOWN": 27
+        },
+        "timing:03": {
+          "UNKNOWN": 27
+        },
+        "transport:01": {
+          "PASS": 27
+        },
+        "transport:02": {
+          "PASS": 27
+        },
+        "transport:03": {
+          "PASS": 27
+        },
+        "transport_modes": {
+          "PASS": 27
+        }
+      },
+      "cost": {
+        "calls": {
+          "n": 52,
+          "known": 46,
+          "mean": 7.3478260869565215,
+          "median": 8.0,
+          "p90": 8.0
+        },
+        "output_reserved": {
+          "n": 52,
+          "known": 46,
+          "mean": 10996.869565217392,
+          "median": 12288.0,
+          "p90": 12288.0
+        },
+        "input_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "output_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "reasoning_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "http_seconds": {
+          "n": 52,
+          "known": 46,
+          "mean": 71.87005608152187,
+          "median": 73.31856377100485,
+          "p90": 85.75265610499264
+        },
+        "engine_seconds": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        }
+      },
+      "repair": {}
+    },
+    "D-chain-nc": {
+      "n": 52,
+      "delivered": 36,
+      "outcomes": {
+        "RECOVERED": 6,
+        "FAIL": 30,
+        "unassessed": 16
+      },
+      "finding_counts": {
+        "activity:01": {
+          "PASS": 36
+        },
+        "activity:02": {
+          "PASS": 36
+        },
+        "activity:03": {
+          "PASS": 36
+        },
+        "budget": {
+          "PASS": 12,
+          "FAIL": 24
+        },
+        "budget_cost_coverage": {
+          "UNKNOWN": 36
+        },
+        "destination_count": {
+          "PASS": 36
+        },
+        "destination_identity": {
+          "PASS": 36
+        },
+        "destination_region": {
+          "PASS": 36
+        },
+        "diverse_attractions": {
+          "PASS": 36
+        },
+        "diverse_restaurants": {
+          "PASS": 36
+        },
+        "itinerary_contract": {
+          "PASS": 36
+        },
+        "lodging_identity:1": {
+          "PASS": 31,
+          "UNKNOWN": 5
+        },
+        "meal:1:breakfast": {
+          "PASS": 36
+        },
+        "meal:1:dinner": {
+          "PASS": 36
+        },
+        "meal:1:lunch": {
+          "PASS": 36
+        },
+        "meal:2:breakfast": {
+          "PASS": 36
+        },
+        "meal:2:dinner": {
+          "PASS": 36
+        },
+        "meal:2:lunch": {
+          "PASS": 36
+        },
+        "meal:3:breakfast": {
+          "PASS": 36
+        },
+        "meal:3:dinner": {
+          "PASS": 36
+        },
+        "meal:3:lunch": {
+          "PASS": 36
+        },
+        "minimum_stay:1": {
+          "PASS": 31,
+          "UNKNOWN": 5
+        },
+        "minimum_stay:2": {
+          "PASS": 31,
+          "UNKNOWN": 5
+        },
+        "occupancy:1": {
+          "PASS": 31,
+          "UNKNOWN": 5
+        },
+        "occupancy:2": {
+          "PASS": 31,
+          "UNKNOWN": 5
+        },
+        "present_accommodation:1": {
+          "PASS": 31,
+          "FAIL": 5
+        },
+        "present_accommodation:2": {
+          "PASS": 31,
+          "FAIL": 5
+        },
+        "present_attraction:2": {
+          "PASS": 36
+        },
+        "present_meals:2": {
+          "PASS": 36
+        },
+        "present_transport:1": {
+          "PASS": 36
+        },
+        "present_transport:3": {
+          "PASS": 36
+        },
+        "query_coverage": {
+          "PASS": 36
+        },
+        "requirement:047bfee0fe1f13bc9e7a1831a3bb3922f9a3b3412dbfdd470be597b8840af4dc": {
+          "PASS": 2
+        },
+        "requirement:080fa50548846969733e91da165f09ab4534e160459da5f19b91f330121caf2d": {
+          "PASS": 1
+        },
+        "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+          "PASS": 8
+        },
+        "requirement:1813c9c2c180e90d2050aadbd11d759271ad69786374118ea9ac2eaf7f3547ae": {
+          "PASS": 1
+        },
+        "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+          "PASS": 3,
+          "UNKNOWN": 1
+        },
+        "requirement:2c3bf3a62187f6637db0ae955ff9b743b8b99bbb120732da94db8bb08b0b804c": {
+          "PASS": 2
+        },
+        "requirement:48a8abadad856f83cd86782c4feb06ad5e76ec44805b79154029a6e0e40ee3f4": {
+          "FAIL": 1
+        },
+        "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+          "FAIL": 1
+        },
+        "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+          "PASS": 1
+        },
+        "requirement:750d8fccb4a3a049934f98bf9ba6630eec203c3f7969f911aaf3fc892bf0f55a": {
+          "PASS": 1
+        },
+        "requirement:8f2b5902edc90fc63003f8007286d2d19007ecb3484158999036d98eb8c4433f": {
+          "PASS": 1
+        },
+        "requirement:96377fdd36d8c289d7e8ab90a8015ff484f74f8b852912d1090a6061d525e4bd": {
+          "PASS": 1
+        },
+        "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+          "PASS": 1,
+          "FAIL": 1
+        },
+        "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+          "PASS": 2,
+          "UNKNOWN": 1,
+          "FAIL": 1
+        },
+        "requirement:c45908208c76ed5b2be6b6cd2b3adc77520b6aa4b639bcee3bb6b143a8d8fee5": {
+          "FAIL": 1
+        },
+        "requirement:c5a491633150db2223d68e2d9678401467bc99f0a3354abc4a5af00efcfa383d": {
+          "UNKNOWN": 2
+        },
+        "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+          "PASS": 4,
+          "UNKNOWN": 1
+        },
+        "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+          "PASS": 8
+        },
+        "return_convention": {
+          "PASS": 36
+        },
+        "structure": {
+          "PASS": 36
+        },
+        "timing:01": {
+          "UNKNOWN": 36
+        },
+        "timing:02": {
+          "UNKNOWN": 36
+        },
+        "timing:03": {
+          "UNKNOWN": 36
+        },
+        "transport:01": {
+          "PASS": 36
+        },
+        "transport:02": {
+          "PASS": 36
+        },
+        "transport:03": {
+          "PASS": 36
+        },
+        "transport_modes": {
+          "PASS": 36
+        }
+      },
+      "cost": {
+        "calls": {
+          "n": 52,
+          "known": 46,
+          "mean": 7.543478260869565,
+          "median": 8.0,
+          "p90": 8.0
+        },
+        "output_reserved": {
+          "n": 52,
+          "known": 46,
+          "mean": 11397.565217391304,
+          "median": 12288.0,
+          "p90": 12288.0
+        },
+        "input_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "output_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "reasoning_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "http_seconds": {
+          "n": 52,
+          "known": 46,
+          "mean": 61.28224883602165,
+          "median": 61.516654584002026,
+          "p90": 76.90174420749827
+        },
+        "engine_seconds": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        }
+      },
+      "repair": {}
+    },
+    "B0": {
+      "n": 52,
+      "delivered": 50,
+      "outcomes": {
+        "FAIL": 44,
+        "unassessed": 8
+      },
+      "finding_counts": {
+        "activity:01": {
+          "PASS": 19,
+          "FAIL": 24
+        },
+        "activity:02": {
+          "FAIL": 43
+        },
+        "activity:03": {
+          "FAIL": 15,
+          "PASS": 28
+        },
+        "budget": {
+          "PASS": 18,
+          "UNKNOWN": 5,
+          "FAIL": 20
+        },
+        "budget_cost_coverage": {
+          "UNKNOWN": 43
+        },
+        "destination_count": {
+          "PASS": 43
+        },
+        "destination_identity": {
+          "PASS": 43
+        },
+        "destination_region": {
+          "PASS": 43
+        },
+        "diverse_attractions": {
+          "PASS": 43
+        },
+        "diverse_restaurants": {
+          "PASS": 42,
+          "FAIL": 1
+        },
+        "itinerary_contract": {
+          "PASS": 43
+        },
+        "lodging_identity:1": {
+          "PASS": 38,
+          "FAIL": 5
+        },
+        "meal:1:breakfast": {
+          "PASS": 43
+        },
+        "meal:1:dinner": {
+          "PASS": 41,
+          "FAIL": 1,
+          "UNKNOWN": 1
+        },
+        "meal:1:lunch": {
+          "PASS": 43
+        },
+        "meal:2:breakfast": {
+          "PASS": 42,
+          "UNKNOWN": 1
+        },
+        "meal:2:dinner": {
+          "PASS": 41,
+          "UNKNOWN": 1,
+          "FAIL": 1
+        },
+        "meal:2:lunch": {
+          "PASS": 41,
+          "FAIL": 1,
+          "UNKNOWN": 1
+        },
+        "meal:3:breakfast": {
+          "PASS": 42,
+          "UNKNOWN": 1
+        },
+        "meal:3:dinner": {
+          "PASS": 43
+        },
+        "meal:3:lunch": {
+          "PASS": 42,
+          "UNKNOWN": 1
+        },
+        "minimum_stay:1": {
+          "PASS": 31,
+          "FAIL": 7,
+          "UNKNOWN": 5
+        },
+        "minimum_stay:2": {
+          "PASS": 31,
+          "FAIL": 7,
+          "UNKNOWN": 5
+        },
+        "occupancy:1": {
+          "PASS": 38,
+          "UNKNOWN": 5
+        },
+        "occupancy:2": {
+          "PASS": 38,
+          "UNKNOWN": 5
+        },
+        "present_accommodation:1": {
+          "PASS": 43
+        },
+        "present_accommodation:2": {
+          "PASS": 43
+        },
+        "present_attraction:2": {
+          "PASS": 43
+        },
+        "present_meals:2": {
+          "PASS": 43
+        },
+        "present_transport:1": {
+          "PASS": 43
+        },
+        "present_transport:3": {
+          "PASS": 43
+        },
+        "query_coverage": {
+          "PASS": 43
+        },
+        "requirement:047bfee0fe1f13bc9e7a1831a3bb3922f9a3b3412dbfdd470be597b8840af4dc": {
+          "PASS": 1
+        },
+        "requirement:080fa50548846969733e91da165f09ab4534e160459da5f19b91f330121caf2d": {
+          "FAIL": 1
+        },
+        "requirement:17a20680f5dfbcda3e0bdf00613cc7a647a6c2d3307b340060add4db5d5ac39b": {
+          "PASS": 9
+        },
+        "requirement:1813c9c2c180e90d2050aadbd11d759271ad69786374118ea9ac2eaf7f3547ae": {
+          "PASS": 1
+        },
+        "requirement:1caf70fe865123309b6be488e6532befc81612e46df5e1c1026c7a9e56222172": {
+          "UNKNOWN": 1,
+          "FAIL": 2,
+          "PASS": 1
+        },
+        "requirement:2c3bf3a62187f6637db0ae955ff9b743b8b99bbb120732da94db8bb08b0b804c": {
+          "PASS": 3
+        },
+        "requirement:48a8abadad856f83cd86782c4feb06ad5e76ec44805b79154029a6e0e40ee3f4": {
+          "PASS": 1
+        },
+        "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998": {
+          "PASS": 1
+        },
+        "requirement:5b43fd03f5db325800746aa3a340c5800f52370ca876fe7b7474301a1cfc2a6c": {
+          "PASS": 2
+        },
+        "requirement:750d8fccb4a3a049934f98bf9ba6630eec203c3f7969f911aaf3fc892bf0f55a": {
+          "FAIL": 1
+        },
+        "requirement:8f2b5902edc90fc63003f8007286d2d19007ecb3484158999036d98eb8c4433f": {
+          "PASS": 1
+        },
+        "requirement:96377fdd36d8c289d7e8ab90a8015ff484f74f8b852912d1090a6061d525e4bd": {
+          "FAIL": 1
+        },
+        "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d": {
+          "PASS": 1
+        },
+        "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0": {
+          "PASS": 1,
+          "UNKNOWN": 1
+        },
+        "requirement:bdaeedb91bc8e9071934d61a4ec2e2281d3ddb00074cf6c5f6ce9c1bc0c0428b": {
+          "UNKNOWN": 2,
+          "PASS": 3
+        },
+        "requirement:c45908208c76ed5b2be6b6cd2b3adc77520b6aa4b639bcee3bb6b143a8d8fee5": {
+          "PASS": 1
+        },
+        "requirement:c5a491633150db2223d68e2d9678401467bc99f0a3354abc4a5af00efcfa383d": {
+          "FAIL": 1,
+          "UNKNOWN": 1,
+          "PASS": 1
+        },
+        "requirement:e3c47eddd8ad172841ad59b571b4b94ffde1657d32a9feba3b63305292da094d": {
+          "PASS": 5,
+          "FAIL": 1
+        },
+        "requirement:e968eb8f817be3256c83d4b3201eec1522f7073a7a237e9b901bbf5a2bbd13d7": {
+          "PASS": 8
+        },
+        "return_convention": {
+          "PASS": 43
+        },
+        "structure": {
+          "PASS": 43
+        },
+        "timing:01": {
+          "UNKNOWN": 43
+        },
+        "timing:02": {
+          "UNKNOWN": 43
+        },
+        "timing:03": {
+          "UNKNOWN": 43
+        },
+        "transport:01": {
+          "PASS": 43
+        },
+        "transport:02": {
+          "PASS": 43
+        },
+        "transport:03": {
+          "PASS": 43
+        },
+        "transport_modes": {
+          "PASS": 39,
+          "FAIL": 4
+        }
+      },
+      "cost": {
+        "calls": {
+          "n": 52,
+          "known": 52,
+          "mean": 1,
+          "median": 1.0,
+          "p90": 1.0
+        },
+        "output_reserved": {
+          "n": 52,
+          "known": 52,
+          "mean": 4096,
+          "median": 4096.0,
+          "p90": 4096.0
+        },
+        "input_tokens": {
+          "n": 52,
+          "known": 52,
+          "mean": 3782.096153846154,
+          "median": 3632.5,
+          "p90": 4520.0
+        },
+        "output_tokens": {
+          "n": 52,
+          "known": 52,
+          "mean": 332.8076923076923,
+          "median": 294.5,
+          "p90": 438.0
+        },
+        "reasoning_tokens": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        },
+        "http_seconds": {
+          "n": 52,
+          "known": 52,
+          "mean": 14.598179597807722,
+          "median": 13.368892208500256,
+          "p90": 17.825165662499423
+        },
+        "engine_seconds": {
+          "n": 52,
+          "known": 0,
+          "mean": null,
+          "median": null,
+          "p90": null
+        }
+      },
+      "repair": {}
+    }
+  },
+  "construction_contrasts": {
+    "D-chain_vs_D-fixed": {
+      "n": 52,
+      "wins": 40,
+      "losses": 0,
+      "ties": 12,
+      "difference": 0.7692307692307693,
+      "exact_two_sided_p": 1.8189894035458565e-12,
+      "bootstrap_95": [
+        0.6538461538461539,
+        0.8653846153846154
+      ],
+      "bonferroni_wilson_95": [
+        0.5301229224796514,
+        0.8727979471575394
+      ]
+    },
+    "D-chain-nc_vs_D-fixed-nc": {
+      "n": 52,
+      "wins": 6,
+      "losses": 0,
+      "ties": 46,
+      "difference": 0.11538461538461539,
+      "exact_two_sided_p": 0.03125,
+      "bootstrap_95": [
+        0.038461538461538464,
+        0.21153846153846154
+      ],
+      "bonferroni_wilson_95": [
+        -0.03953322424216313,
+        0.2499713546877418
+      ]
+    },
+    "D-chain_vs_D-chain-nc": {
+      "n": 52,
+      "wins": 34,
+      "losses": 0,
+      "ties": 18,
+      "difference": 0.6538461538461539,
+      "exact_two_sided_p": 1.1641532182693481e-10,
+      "bootstrap_95": [
+        0.5192307692307693,
+        0.7692307692307693
+      ],
+      "bonferroni_wilson_95": [
+        0.4103321651565377,
+        0.7821505740350745
+      ]
+    },
+    "D-fixed_vs_D-fixed-nc": {
+      "n": 52,
+      "wins": 0,
+      "losses": 0,
+      "ties": 52,
+      "difference": 0.0,
+      "exact_two_sided_p": 1.0,
+      "bootstrap_95": [
+        0,
+        0
+      ],
+      "bonferroni_wilson_95": [
+        -0.08810143473582602,
+        0.08810143473582602
+      ]
+    },
+    "D-auto_vs_D-chain": {
+      "n": 52,
+      "wins": 5,
+      "losses": 5,
+      "ties": 42,
+      "difference": 0.0,
+      "exact_two_sided_p": 1.0,
+      "bootstrap_95": [
+        -0.11538461538461539,
+        0.11538461538461539
+      ],
+      "bonferroni_wilson_95": [
+        -0.18891945412316064,
+        0.18891945412316064
+      ]
+    },
+    "D-auto_vs_B0": {
+      "n": 52,
+      "wins": 40,
+      "losses": 0,
+      "ties": 12,
+      "difference": 0.7692307692307693,
+      "exact_two_sided_p": 1.8189894035458565e-12,
+      "bootstrap_95": [
+        0.6538461538461539,
+        0.8653846153846154
+      ],
+      "bonferroni_wilson_95": [
+        0.5301229224796514,
+        0.8727979471575394
+      ]
+    },
+    "D-chain_vs_B0": {
+      "n": 52,
+      "wins": 40,
+      "losses": 0,
+      "ties": 12,
+      "difference": 0.7692307692307693,
+      "exact_two_sided_p": 1.8189894035458565e-12,
+      "bootstrap_95": [
+        0.6538461538461539,
+        0.8653846153846154
+      ],
+      "bonferroni_wilson_95": [
+        0.5301229224796514,
+        0.8727979471575394
+      ]
+    }
+  },
+  "repair_contrasts": {
+    "D-chain": {
+      "R5_vs_global": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "difference": 1.0,
+          "exact_two_sided_p": 0.125,
+          "bootstrap_95": [
+            1,
+            1
+          ],
+          "bonferroni_wilson_95": [
+            -0.11346399611668367,
+            1
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 4,
+          "losses": 0,
+          "ties": 0,
+          "difference": 1.0,
+          "exact_two_sided_p": 0.125,
+          "bootstrap_95": [
+            1,
+            1
+          ],
+          "bonferroni_wilson_95": [
+            -0.11346399611668367,
+            1
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 2,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 2,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 4,
+            "right": 0,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": -1.75,
+            "median": -3.5,
+            "p90": 2.9
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": -16384,
+            "median": -19456.0,
+            "p90": -7782.4
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 7557.5,
+            "median": -5232.0,
+            "p90": 44530.7
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -1923.25,
+            "median": -2799.5,
+            "p90": 450.8
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": -34.036337969250326,
+            "median": -76.55214631299714,
+            "p90": 71.00457708739995
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 4,
+          "losses": 0,
+          "ties": 48,
+          "difference": 0.07692307692307693,
+          "exact_two_sided_p": 0.125,
+          "bootstrap_95": [
+            0.019230769230769232,
+            0.15384615384615385
+          ],
+          "bonferroni_wilson_95": [
+            -0.0613406544088083,
+            0.2016327413725274
+          ]
+        }
+      },
+      "R5_vs_R4": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 1,
+          "losses": 0,
+          "ties": 3,
+          "difference": 0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0.75
+          ],
+          "bonferroni_wilson_95": [
+            -0.519343195468345,
+            0.740977196439174
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 1,
+          "losses": 0,
+          "ties": 3,
+          "difference": 0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0.75
+          ],
+          "bonferroni_wilson_95": [
+            -0.519343195468345,
+            0.740977196439174
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 2,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 3,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 3,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 3,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 2,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 3,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 3,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 4,
+            "right": 3,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": -3.75,
+            "median": -4.0,
+            "p90": -1.9
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": -4864,
+            "median": -6144.0,
+            "p90": -1126.4
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -26519.5,
+            "median": -30314.5,
+            "p90": -10130.2
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -641.25,
+            "median": -681.5,
+            "p90": -379.3
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": -39.05812633400183,
+            "median": -27.366995938500622,
+            "p90": -15.928989787006866
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": -39.19235685399781,
+            "median": -27.50635127049827,
+            "p90": -16.010320316797152
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 1,
+          "losses": 0,
+          "ties": 51,
+          "difference": 0.019230769230769232,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0.057692307692307696
+          ],
+          "bonferroni_wilson_95": [
+            -0.08529980072276208,
+            0.12037282246369184
+          ]
+        }
+      },
+      "R4_vs_R1": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "difference": 0.0,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.5567319980583418,
+            0.5567319980583418
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "difference": 0.0,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.5567319980583418,
+            0.5567319980583418
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 2,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": 1,
+            "median": 1.0,
+            "p90": 2.0
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": 1280,
+            "median": 1024.0,
+            "p90": 2764.8
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 6557.75,
+            "median": 6135.5,
+            "p90": 13452.8
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 294.25,
+            "median": 211.0,
+            "p90": 647.0
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 16.36611130299889,
+            "median": 12.73664641799678,
+            "p90": 35.75620866299941
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 16.422287791498093,
+            "median": 12.789279957998588,
+            "p90": 35.86111227559741
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 0,
+          "losses": 0,
+          "ties": 52,
+          "difference": 0.0,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.08810143473582602,
+            0.08810143473582602
+          ]
+        }
+      },
+      "R4_vs_R2": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 0,
+          "losses": 1,
+          "ties": 3,
+          "difference": -0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            -0.75,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.740977196439174,
+            0.519343195468345
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 0,
+          "losses": 1,
+          "ties": 3,
+          "difference": -0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            -0.75,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.740977196439174,
+            0.519343195468345
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 3,
+            "right": 3,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 3,
+            "right": 4,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": 0,
+            "median": 0.0,
+            "p90": 0.0
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": 0,
+            "median": 0.0,
+            "p90": 0.0
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -172.25,
+            "median": 0.0,
+            "p90": 224.7
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -562.75,
+            "median": -117.0,
+            "p90": 40.3
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": -30.22961119625006,
+            "median": -29.84952224850076,
+            "p90": 0.6424229483998716
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": -30.22906422899996,
+            "median": -29.85480427100083,
+            "p90": 0.6425234750007803
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 0,
+          "losses": 1,
+          "ties": 51,
+          "difference": -0.019230769230769232,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            -0.057692307692307696,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.12037282246369184,
+            0.08529980072276208
+          ]
+        }
+      }
+    },
+    "D-auto": {
+      "R5_vs_global": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 1,
+          "losses": 0,
+          "ties": 3,
+          "difference": 0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0.75
+          ],
+          "bonferroni_wilson_95": [
+            -0.519343195468345,
+            0.740977196439174
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 1,
+          "losses": 0,
+          "ties": 3,
+          "difference": 0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0.75
+          ],
+          "bonferroni_wilson_95": [
+            -0.519343195468345,
+            0.740977196439174
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": 3,
+            "median": 5.5,
+            "p90": 6.0
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": -8960,
+            "median": -4608.0,
+            "p90": -4096.0
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 46122.75,
+            "median": 63537.0,
+            "p90": 71998.0
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -347,
+            "median": -739.0,
+            "p90": 3270.2
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 61.911860834003164,
+            "median": 52.72624735500176,
+            "p90": 206.78642651360207
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 1,
+          "losses": 0,
+          "ties": 51,
+          "difference": 0.019230769230769232,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0.057692307692307696
+          ],
+          "bonferroni_wilson_95": [
+            -0.08529980072276208,
+            0.12037282246369184
+          ]
+        }
+      },
+      "R5_vs_R4": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 0,
+          "losses": 1,
+          "ties": 3,
+          "difference": -0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            -0.75,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.740977196439174,
+            0.519343195468345
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 0,
+          "losses": 1,
+          "ties": 3,
+          "difference": -0.25,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            -0.75,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.740977196439174,
+            0.519343195468345
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 1,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": -1.5,
+            "median": -0.5,
+            "p90": 0.0
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": 1280,
+            "median": 2560.0,
+            "p90": 5580.8
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": -2538.5,
+            "median": 3540.0,
+            "p90": 12167.5
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 1359.25,
+            "median": 331.5,
+            "p90": 3971.1
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 35.73595884425049,
+            "median": 8.309136729505553,
+            "p90": 134.38756403019906
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 35.77801371899932,
+            "median": 8.409510000497903,
+            "p90": 134.51631640819977
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 0,
+          "losses": 1,
+          "ties": 51,
+          "difference": -0.019230769230769232,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            -0.057692307692307696,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.12037282246369184,
+            0.08529980072276208
+          ]
+        }
+      },
+      "R4_vs_R1": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "difference": 0.0,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.5567319980583418,
+            0.5567319980583418
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "ties": 4,
+          "difference": 0.0,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.5567319980583418,
+            0.5567319980583418
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 0,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 2,
+            "right": 2,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": 3,
+            "median": 1.5,
+            "p90": 6.9
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": 1536,
+            "median": 768.0,
+            "p90": 5683.2
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 15030,
+            "median": 5897.5,
+            "p90": 41764.4
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 71,
+            "median": -6.0,
+            "p90": 587.1
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 24.342422416252703,
+            "median": 1.0672548544989695,
+            "p90": 74.79841218350666
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 24.46304735375088,
+            "median": 1.1334520620002877,
+            "p90": 75.03087075879958
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 0,
+          "losses": 0,
+          "ties": 52,
+          "difference": 0.0,
+          "exact_two_sided_p": 1.0,
+          "bootstrap_95": [
+            0,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.08810143473582602,
+            0.08810143473582602
+          ]
+        }
+      },
+      "R4_vs_R2": {
+        "eligible": 4,
+        "complete_pairs": 4,
+        "missing_pairs": 0,
+        "complete_case": {
+          "n": 4,
+          "wins": 0,
+          "losses": 2,
+          "ties": 2,
+          "difference": -0.5,
+          "exact_two_sided_p": 0.5,
+          "bootstrap_95": [
+            -1,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.8730723783859983,
+            0.4298043764443401
+          ]
+        },
+        "all_eligible_missing_as_nonrecovery": {
+          "n": 4,
+          "wins": 0,
+          "losses": 2,
+          "ties": 2,
+          "difference": -0.5,
+          "exact_two_sided_p": 0.5,
+          "bootstrap_95": [
+            -1,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.8730723783859983,
+            0.4298043764443401
+          ]
+        },
+        "curve_by_calls": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 2,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 6,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 8,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 10,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 12,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          }
+        ],
+        "curve_by_reserved": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 1,
+            "right": 1,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 1,
+            "right": 2,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          }
+        ],
+        "curve_by_output_tokens": [
+          {
+            "limit": 0,
+            "left": 0,
+            "right": 0,
+            "n": 4
+          },
+          {
+            "limit": 4096,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 8192,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 12288,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 16384,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 20480,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          },
+          {
+            "limit": 24576,
+            "left": 2,
+            "right": 4,
+            "n": 4
+          }
+        ],
+        "paired_cost_left_minus_right": {
+          "calls": {
+            "n": 4,
+            "known": 4,
+            "mean": 0.25,
+            "median": 0.0,
+            "p90": 0.7
+          },
+          "output_reserved": {
+            "n": 4,
+            "known": 4,
+            "mean": -128,
+            "median": 0.0,
+            "p90": 0.0
+          },
+          "input_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 947,
+            "median": 83.0,
+            "p90": 2588.7
+          },
+          "output_tokens": {
+            "n": 4,
+            "known": 4,
+            "mean": 76.25,
+            "median": -90.5,
+            "p90": 636.9
+          },
+          "reasoning_tokens": {
+            "n": 4,
+            "known": 0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          },
+          "http_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 16.792230614750224,
+            "median": 18.09959035400061,
+            "p90": 40.06284784610689
+          },
+          "engine_seconds": {
+            "n": 4,
+            "known": 4,
+            "mean": 16.80268322924985,
+            "median": 18.095203770999433,
+            "p90": 40.107859245498915
+          }
+        },
+        "end_to_end_all_queries_missing_as_nonrecovery": {
+          "n": 52,
+          "wins": 0,
+          "losses": 2,
+          "ties": 50,
+          "difference": -0.038461538461538464,
+          "exact_two_sided_p": 0.5,
+          "bootstrap_95": [
+            -0.09615384615384616,
+            0
+          ],
+          "bonferroni_wilson_95": [
+            -0.14920657378262772,
+            0.07906053030076815
+          ]
+        }
+      }
+    }
+  },
+  "structure_context_interaction": 0.6538461538461539,
+  "construction_failure_reasons": {
+    "ungrounded_entity": 18,
+    "bundle_day_partition": 15,
+    "Expecting ',' delimiter: line 1 column 264 (char 263)": 1,
+    "ungrounded_transfer": 5,
+    "Expecting ',' delimiter: line 1 column 331 (char 330)": 1,
+    "Expecting ',' delimiter: line 1 column 276 (char 275)": 1,
+    "Expecting ',' delimiter: line 1 column 266 (char 265)": 1,
+    "Expecting ',' delimiter: line 1 column 285 (char 284)": 1,
+    "budget_allocation_contract": 1,
+    "Expecting ',' delimiter: line 1 column 281 (char 280)": 1,
+    "Expecting ',' delimiter: line 1 column 267 (char 266)": 2,
+    "Expecting ',' delimiter: line 1 column 305 (char 304)": 1,
+    "Expecting ',' delimiter: line 1 column 268 (char 267)": 1
+  },
+  "construction_failure_reasons_by_condition": {
+    "D-fixed": {
+      "bundle_day_partition": 9,
+      "ungrounded_entity": 5,
+      "ungrounded_transfer": 1,
+      "Expecting ',' delimiter: line 1 column 276 (char 275)": 1
+    },
+    "D-chain": {
+      "ungrounded_entity": 1,
+      "ungrounded_transfer": 1
+    },
+    "D-auto": {
+      "ungrounded_transfer": 1,
+      "budget_allocation_contract": 1
+    },
+    "D-fixed-nc": {
+      "ungrounded_entity": 6,
+      "bundle_day_partition": 4,
+      "Expecting ',' delimiter: line 1 column 264 (char 263)": 1,
+      "ungrounded_transfer": 1,
+      "Expecting ',' delimiter: line 1 column 331 (char 330)": 1,
+      "Expecting ',' delimiter: line 1 column 266 (char 265)": 1,
+      "Expecting ',' delimiter: line 1 column 285 (char 284)": 1,
+      "Expecting ',' delimiter: line 1 column 267 (char 266)": 2,
+      "Expecting ',' delimiter: line 1 column 305 (char 304)": 1,
+      "Expecting ',' delimiter: line 1 column 268 (char 267)": 1
+    },
+    "D-chain-nc": {
+      "ungrounded_entity": 6,
+      "bundle_day_partition": 2,
+      "ungrounded_transfer": 1,
+      "Expecting ',' delimiter: line 1 column 281 (char 280)": 1
+    }
+  },
+  "global_parser": {
+    "candidates": 48,
+    "valid": 23,
+    "decisions": {
+      "invalid": 25,
+      "rejected": 22,
+      "accepted": 1
+    },
+    "issues": {
+      "line 30: unsupported syntax": 10,
+      "line 31: unsupported syntax": 2,
+      "line 32: unsupported syntax": 2,
+      "line 29: unsupported syntax": 15,
+      "line 33: unsupported syntax": 1,
+      "line 34: unsupported syntax": 1,
+      "line 35: unsupported syntax": 1
+    }
+  },
+  "identity_diagnostic": {
+    "B0": {
+      "fail_findings": 82,
+      "all_items_individually_grounded": 81
+    },
+    "D-auto": {
+      "fail_findings": 18,
+      "all_items_individually_grounded": 18
+    },
+    "D-chain": {
+      "fail_findings": 16,
+      "all_items_individually_grounded": 16
+    }
+  },
+  "exports": {
+    "D-fixed.jsonl": {
+      "sha256": "2550a667e90fd072cec0cd57314c366d5ede9852e498beca7ade0370340d65c2",
+      "rows": 1000,
+      "delivered": 30
+    },
+    "D-chain.jsonl": {
+      "sha256": "d3f70fd4abc62b896dc7bdfa71fec49fbc471f29ad23111f8fb9208bca44dbe1",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-chain-R1.jsonl": {
+      "sha256": "c2a053b79dc005e1388f13b00fffdf93a44649bf4689eadbab91bd4eccbf2895",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-chain-R4.jsonl": {
+      "sha256": "58986692035a2ae286c8242fb660862c18852612b1063e5a98eda61a2bd5a296",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-chain-R5.jsonl": {
+      "sha256": "7f65236dab465f9f076ca4906b87fe675c2f061078e20c10395b21717ef60637",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-chain-global.jsonl": {
+      "sha256": "04401bcf0fc42f7267258caf3d09657efa891698beedba125fda88640149cf3b",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-chain-R2.jsonl": {
+      "sha256": "6d3412e9a239cc838b97ad2be0e946956db1a6e269dbf38825f42cef4b7b9209",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-auto.jsonl": {
+      "sha256": "8eb61080ed8d59589a7f292ff96ac06457ba3e7feb2bfafcd894872945eba6b5",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-auto-R1.jsonl": {
+      "sha256": "6cc1b2f2d07e8720880419637f8386fc1a3b485ac907cc98d4aa47ea97deaaa7",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-auto-R4.jsonl": {
+      "sha256": "2271e57e1a384a637d1bc5774b89337403a67d0ce8c0aaf3c3781d10d0f4d215",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-auto-R5.jsonl": {
+      "sha256": "d2148668d0a96745f5762157cc0b8d31975e2e49c247bd4af036fab17e9e9d99",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-auto-global.jsonl": {
+      "sha256": "8eb61080ed8d59589a7f292ff96ac06457ba3e7feb2bfafcd894872945eba6b5",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-auto-R2.jsonl": {
+      "sha256": "4d4ea58c784038e90471846abe5d9daf93c24ffec8259f8400e1880e761b119d",
+      "rows": 1000,
+      "delivered": 44
+    },
+    "D-fixed-nc.jsonl": {
+      "sha256": "c6b963f6f314c00d02f92373da646e95008873dcb270aaafb68c44e85c31cd74",
+      "rows": 1000,
+      "delivered": 27
+    },
+    "D-chain-nc.jsonl": {
+      "sha256": "dca669a31277cb64fc087457ad53248ed8ae1706f8ad50c2724e066d83284482",
+      "rows": 1000,
+      "delivered": 36
+    },
+    "B0.jsonl": {
+      "sha256": "a9e09f29fc973170c404025f50cdc5b4438fa2baffe4a2421d911c9ac5cfd694",
+      "rows": 1000,
+      "delivered": 50
+    }
+  },
+  "eligible_states": [
+    {
+      "row": 692,
+      "condition": "D-chain",
+      "initial_fails": [
+        "budget"
+      ],
+      "outcomes": {
+        "R1": "RECOVERED",
+        "R2": "RECOVERED",
+        "R4": "RECOVERED",
+        "R5": "RECOVERED",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [],
+        "R2": [],
+        "R4": [],
+        "R5": [],
+        "global": [
+          "budget"
+        ]
+      },
+      "s0_sha256": "7fe94f9fb41c35e9682a05ff618596d76400091a5e2510221a4620771d15d23d"
+    },
+    {
+      "row": 357,
+      "condition": "D-auto",
+      "initial_fails": [
+        "budget"
+      ],
+      "outcomes": {
+        "R1": "RECOVERED",
+        "R2": "RECOVERED",
+        "R4": "RECOVERED",
+        "R5": "FAIL",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [],
+        "R2": [],
+        "R4": [],
+        "R5": [
+          "budget"
+        ],
+        "global": [
+          "budget"
+        ]
+      },
+      "s0_sha256": "a24b4ef63abb678b277500ac551467483227e6482b1c2343da1b387ecf593e76"
+    },
+    {
+      "row": 746,
+      "condition": "D-auto",
+      "initial_fails": [
+        "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998",
+        "present_meals:2"
+      ],
+      "outcomes": {
+        "R1": "FAIL",
+        "R2": "RECOVERED",
+        "R4": "FAIL",
+        "R5": "FAIL",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [
+          "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998"
+        ],
+        "R2": [],
+        "R4": [
+          "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998"
+        ],
+        "R5": [
+          "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998"
+        ],
+        "global": [
+          "requirement:5529f9d0e3db2d4d0ef65600dc6f7c760a88c72dd55a9cda76653febd87f4998",
+          "present_meals:2"
+        ]
+      },
+      "s0_sha256": "b3c2a90839c5273f63684dccfb42cdb5f22284cdd29e7469209a7c916c8e6219"
+    },
+    {
+      "row": 758,
+      "condition": "D-auto",
+      "initial_fails": [
+        "present_meals:2"
+      ],
+      "outcomes": {
+        "R1": "FAIL",
+        "R2": "RECOVERED",
+        "R4": "FAIL",
+        "R5": "FAIL",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [
+          "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0"
+        ],
+        "R2": [],
+        "R4": [
+          "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0"
+        ],
+        "R5": [
+          "requirement:ba6812015309103a77311603272237210fa599e6a10a47a7d0244874554df5e0"
+        ],
+        "global": [
+          "present_meals:2"
+        ]
+      },
+      "s0_sha256": "3ab5cefd336591f8233006c47125dd706dd182155aefad8df2d6b4028c08a810"
+    },
+    {
+      "row": 86,
+      "condition": "D-chain",
+      "initial_fails": [
+        "budget"
+      ],
+      "outcomes": {
+        "R1": "RECOVERED",
+        "R2": "RECOVERED",
+        "R4": "RECOVERED",
+        "R5": "RECOVERED",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [],
+        "R2": [],
+        "R4": [],
+        "R5": [],
+        "global": [
+          "budget"
+        ]
+      },
+      "s0_sha256": "93a48513339792d7d0768e3065e1af167bb25eab633c8dcfd09ea0f866d3cdb7"
+    },
+    {
+      "row": 17,
+      "condition": "D-auto",
+      "initial_fails": [
+        "budget"
+      ],
+      "outcomes": {
+        "R1": "RECOVERED",
+        "R2": "RECOVERED",
+        "R4": "RECOVERED",
+        "R5": "RECOVERED",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [],
+        "R2": [],
+        "R4": [],
+        "R5": [],
+        "global": [
+          "budget"
+        ]
+      },
+      "s0_sha256": "529f9bbbccf4c6cd5816ee3407648f0e256fc05bac7e25a40b92a5af55a71ec5"
+    },
+    {
+      "row": 728,
+      "condition": "D-chain",
+      "initial_fails": [
+        "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d",
+        "budget"
+      ],
+      "outcomes": {
+        "R1": "FAIL",
+        "R2": "RECOVERED",
+        "R4": "FAIL",
+        "R5": "RECOVERED",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [
+          "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d"
+        ],
+        "R2": [],
+        "R4": [
+          "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d"
+        ],
+        "R5": [],
+        "global": [
+          "activity:02",
+          "requirement:b89a2ae162753dabba4ab46aece14428cf31f682f87f1aeb2b8b153285eb9f8d"
+        ]
+      },
+      "s0_sha256": "6716f99c00f83d4dd1eb8604d1cdb01253d07f5d6e22ea88b1d52372933d2749"
+    },
+    {
+      "row": 380,
+      "condition": "D-chain",
+      "initial_fails": [
+        "present_accommodation:1",
+        "present_accommodation:2"
+      ],
+      "outcomes": {
+        "R1": "RECOVERED",
+        "R2": "RECOVERED",
+        "R4": "RECOVERED",
+        "R5": "RECOVERED",
+        "global": "FAIL"
+      },
+      "final_fails": {
+        "R1": [],
+        "R2": [],
+        "R4": [],
+        "R5": [],
+        "global": [
+          "present_accommodation:1",
+          "present_accommodation:2"
+        ]
+      },
+      "s0_sha256": "4357a9c2ab096176f910fff656f50fee71aa754e67789037144dea7374257448"
+    }
+  ],
+  "analysis_script_sha256": "e1b2c86676183d3070efdb33cfdf6cab3f345d83f7790e107dd89fb071aa8d54",
+  "diagnostics_sha256": "7e0e9d2208cae2d4884ed87c5d72f74cbc53af26604de945a245e2088db0fe80",
+  "detailed_analysis_sha256": "55e457eb2cd24ac0a308f57275eecf4433dda096a784283edbd0e84a37ed4e91",
+  "scope": "descriptive post-test development, operational verifier only; no new model calls or rescoring",
+  "execution": {
+    "started_at": "2026-11-18T18:41:10.875734+01:00",
+    "exit_code": 0,
+    "finished_at": "2026-11-19T00:13:22.772461+01:00"
+  },
+  "manifest_path": "protocols/glm308_scoped_resilient_v1_seed42/block_1_52.json",
+  "run_path": "results/rq0/glm308_scoped_resilient_v1_seed42/4811ea151af632347eae930046723bed03c393f72eae2de91c62001f9c5e4c58",
+  "analysis_path": "results/rq0/glm308_scoped_resilient_analysis/4811ea151af632347eae930046723bed03c393f72eae2de91c62001f9c5e4c58",
+  "additional_validation_shapes": {
+    "bundle_partition_shapes": {
+      "{'meals': {2: 1}, 'activities': {2: 2}}": 12,
+      "{'meals': {2: 1}, 'activities': {2: 3}}": 3
+    },
+    "entity_lookup_failure_shapes": {
+      "[('breakfast', 0, False), ('lunch', 0, False)]": 1,
+      "[('value', 0, True)]": 6,
+      "[('breakfast', 0, False)]": 3,
+      "[('value', 0, False), ('value', 0, False)]": 7,
+      "[('value', 2, False)]": 1
+    },
+    "scope": "read-only shapes and scalar lookup counts; no score changes"
+  },
+  "preservation": {
+    "verified_at": "2026-11-19T00:50:20.266088+01:00",
+    "manifest_sha256": "4811ea151af632347eae930046723bed03c393f72eae2de91c62001f9c5e4c58",
+    "archive": "results/rq0/backups/glm_scoped_block1_20261119.tar.gz",
+    "archive_sha256": "9e4809b31273c752f22f6b022de70d8e089e97dc9e972167087d0fad42f9256d",
+    "archive_bytes": 83026254,
+    "archived_files": 32380,
+    "raw_files_verified": 32209,
+    "source_files_verified": 118,
+    "exports_verified": 16,
+    "export_rows_each": 1000,
+    "dataset_sha256": "d1c8918683455ee9986e2e61a1aa31cf8f7a493a775b6d7ff59f26a421b89cc1",
+    "includes": [
+      "original raw and ledgers",
+      "analysis and all 16 exports",
+      "launch/log/PID/exit metadata",
+      "frozen source snapshot",
+      "referenced manifests",
+      "pinned test CSV"
+    ],
+    "verification": "every archived member SHA-256 matches source; raw inventory and all export hashes unchanged",
+    "backup_scope": "local archive on the same Mac; no remote raw backup",
+    "evaluator_status": "operational reports only; future official aggregate scoring and submission eligibility remain separate"
+  }
+}

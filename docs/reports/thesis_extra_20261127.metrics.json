@@ -1,0 +1,1682 @@
+{
+ "cache_qwen": {
+  "B0 construction": {
+   "cacheable_with_system_reuse": 0.0,
+   "cacheable_within_query": 0.0,
+   "calls": 308,
+   "input_tokens": 1305307,
+   "uncached_input_tokens": 1305307
+  },
+  "D-auto construction": {
+   "cacheable_with_system_reuse": 0.077,
+   "cacheable_within_query": 0.055,
+   "calls": 2054,
+   "input_tokens": 13872685,
+   "uncached_input_tokens": 12802410
+  },
+  "D-auto repair R1": {
+   "cacheable_with_system_reuse": 0.319,
+   "cacheable_within_query": 0.311,
+   "calls": 371,
+   "input_tokens": 3325322,
+   "uncached_input_tokens": 2266158
+  },
+  "D-auto repair R2": {
+   "cacheable_with_system_reuse": 0.33,
+   "cacheable_within_query": 0.295,
+   "calls": 537,
+   "input_tokens": 4423697,
+   "uncached_input_tokens": 2962978
+  },
+  "D-auto repair R4": {
+   "cacheable_with_system_reuse": 0.347,
+   "cacheable_within_query": 0.293,
+   "calls": 543,
+   "input_tokens": 4462033,
+   "uncached_input_tokens": 2914726
+  },
+  "D-auto repair R5": {
+   "cacheable_with_system_reuse": 0.487,
+   "cacheable_within_query": 0.453,
+   "calls": 338,
+   "input_tokens": 3166931,
+   "uncached_input_tokens": 1625585
+  },
+  "D-auto repair global": {
+   "cacheable_with_system_reuse": 0.871,
+   "cacheable_within_query": 0.828,
+   "calls": 420,
+   "input_tokens": 2093910,
+   "uncached_input_tokens": 269169
+  },
+  "D-chain construction": {
+   "cacheable_with_system_reuse": 0.141,
+   "cacheable_within_query": 0.05,
+   "calls": 1608,
+   "input_tokens": 11871683,
+   "uncached_input_tokens": 10197509
+  },
+  "D-chain repair R1": {
+   "cacheable_with_system_reuse": 0.282,
+   "cacheable_within_query": 0.282,
+   "calls": 411,
+   "input_tokens": 3552575,
+   "uncached_input_tokens": 2550771
+  },
+  "D-chain repair R2": {
+   "cacheable_with_system_reuse": 0.362,
+   "cacheable_within_query": 0.308,
+   "calls": 541,
+   "input_tokens": 4500649,
+   "uncached_input_tokens": 2870808
+  },
+  "D-chain repair R4": {
+   "cacheable_with_system_reuse": 0.375,
+   "cacheable_within_query": 0.313,
+   "calls": 532,
+   "input_tokens": 4425154,
+   "uncached_input_tokens": 2766124
+  },
+  "D-chain repair R5": {
+   "cacheable_with_system_reuse": 0.438,
+   "cacheable_within_query": 0.398,
+   "calls": 351,
+   "input_tokens": 3078226,
+   "uncached_input_tokens": 1730693
+  },
+  "D-chain repair global": {
+   "cacheable_with_system_reuse": 0.825,
+   "cacheable_within_query": 0.825,
+   "calls": 422,
+   "input_tokens": 2103576,
+   "uncached_input_tokens": 367625
+  },
+  "D-chain-nc construction": {
+   "cacheable_with_system_reuse": 0.107,
+   "cacheable_within_query": 0.058,
+   "calls": 1564,
+   "input_tokens": 9845655,
+   "uncached_input_tokens": 8793020
+  },
+  "D-fixed construction": {
+   "cacheable_with_system_reuse": 0.05,
+   "cacheable_within_query": 0.05,
+   "calls": 1608,
+   "input_tokens": 11816586,
+   "uncached_input_tokens": 11225725
+  },
+  "D-fixed-nc construction": {
+   "cacheable_with_system_reuse": 0.062,
+   "cacheable_within_query": 0.058,
+   "calls": 1571,
+   "input_tokens": 9761986,
+   "uncached_input_tokens": 9154786
+  },
+  "per_query": {
+   "B0": {
+    "cacheable": 0.0,
+    "input_per_query": 4238,
+    "uncached_per_query": 4238
+   },
+   "D-chain": {
+    "cacheable": 0.138,
+    "input_per_query": 44121,
+    "uncached_per_query": 38051
+   },
+   "D-chain + R5": {
+    "cacheable": 0.193,
+    "input_per_query": 54115,
+    "uncached_per_query": 43670
+   },
+   "D-chain + globale": {
+    "cacheable": 0.23,
+    "input_per_query": 50951,
+    "uncached_per_query": 39244
+   }
+  },
+  "queries": 308,
+  "shared prefix": {
+   "cacheable_with_system_reuse": 0.114,
+   "cacheable_within_query": 0.0,
+   "calls": 580,
+   "input_tokens": 1717506,
+   "uncached_input_tokens": 1522140
+  }
+ },
+ "constraints": {
+  "glm": {
+   "B0-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 297,
+      "passed": 297
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 297,
+      "passed": 292
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 297,
+      "passed": 237
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 297,
+      "passed": 297
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 297,
+      "passed": 296
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 297,
+      "passed": 244
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 297,
+      "passed": 286
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 297,
+      "passed": 285
+     },
+     "hard/valid_cost": {
+      "applicable": 244,
+      "passed": 132
+     },
+     "hard/valid_cuisine": {
+      "applicable": 65,
+      "passed": 50
+     },
+     "hard/valid_room_rule": {
+      "applicable": 93,
+      "passed": 76
+     },
+     "hard/valid_room_type": {
+      "applicable": 78,
+      "passed": 78
+     },
+     "hard/valid_transportation": {
+      "applicable": 63,
+      "passed": 63
+     }
+    },
+    "delivered": 297
+   },
+   "D-chain-R5": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "hard/valid_cost": {
+      "applicable": 244,
+      "passed": 238
+     },
+     "hard/valid_cuisine": {
+      "applicable": 62,
+      "passed": 60
+     },
+     "hard/valid_room_rule": {
+      "applicable": 94,
+      "passed": 94
+     },
+     "hard/valid_room_type": {
+      "applicable": 82,
+      "passed": 82
+     },
+     "hard/valid_transportation": {
+      "applicable": 62,
+      "passed": 62
+     }
+    },
+    "delivered": 244
+   },
+   "D-chain-global": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 244,
+      "passed": 242
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 244,
+      "passed": 242
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "hard/valid_cost": {
+      "applicable": 242,
+      "passed": 215
+     },
+     "hard/valid_cuisine": {
+      "applicable": 62,
+      "passed": 59
+     },
+     "hard/valid_room_rule": {
+      "applicable": 92,
+      "passed": 92
+     },
+     "hard/valid_room_type": {
+      "applicable": 82,
+      "passed": 82
+     },
+     "hard/valid_transportation": {
+      "applicable": 62,
+      "passed": 62
+     }
+    },
+    "delivered": 244
+   },
+   "D-chain-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 244,
+      "passed": 241
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 244,
+      "passed": 244
+     },
+     "hard/valid_cost": {
+      "applicable": 241,
+      "passed": 210
+     },
+     "hard/valid_cuisine": {
+      "applicable": 62,
+      "passed": 59
+     },
+     "hard/valid_room_rule": {
+      "applicable": 91,
+      "passed": 91
+     },
+     "hard/valid_room_type": {
+      "applicable": 82,
+      "passed": 82
+     },
+     "hard/valid_transportation": {
+      "applicable": 62,
+      "passed": 62
+     }
+    },
+    "delivered": 244
+   },
+   "D-chain-nc-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 185,
+      "passed": 149
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 185,
+      "passed": 185
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 185,
+      "passed": 185
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 185,
+      "passed": 185
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 185,
+      "passed": 185
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 185,
+      "passed": 185
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 185,
+      "passed": 184
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 185,
+      "passed": 185
+     },
+     "hard/valid_cost": {
+      "applicable": 149,
+      "passed": 37
+     },
+     "hard/valid_cuisine": {
+      "applicable": 42,
+      "passed": 33
+     },
+     "hard/valid_room_rule": {
+      "applicable": 45,
+      "passed": 43
+     },
+     "hard/valid_room_type": {
+      "applicable": 44,
+      "passed": 43
+     },
+     "hard/valid_transportation": {
+      "applicable": 32,
+      "passed": 32
+     }
+    },
+    "delivered": 185
+   },
+   "D-fixed-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 165,
+      "passed": 165
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 165,
+      "passed": 165
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 165,
+      "passed": 165
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 165,
+      "passed": 18
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 165,
+      "passed": 165
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 165,
+      "passed": 165
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 165,
+      "passed": 3
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 165,
+      "passed": 165
+     },
+     "hard/valid_cost": {
+      "applicable": 165,
+      "passed": 152
+     },
+     "hard/valid_cuisine": {
+      "applicable": 25,
+      "passed": 22
+     },
+     "hard/valid_room_rule": {
+      "applicable": 57,
+      "passed": 57
+     },
+     "hard/valid_room_type": {
+      "applicable": 45,
+      "passed": 45
+     },
+     "hard/valid_transportation": {
+      "applicable": 25,
+      "passed": 25
+     }
+    },
+    "delivered": 165
+   }
+  },
+  "qwen": {
+   "B0-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 305,
+      "passed": 290
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 305,
+      "passed": 297
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 305,
+      "passed": 204
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 305,
+      "passed": 305
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 305,
+      "passed": 305
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 305,
+      "passed": 285
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 305,
+      "passed": 271
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 305,
+      "passed": 291
+     },
+     "hard/valid_cost": {
+      "applicable": 270,
+      "passed": 166
+     },
+     "hard/valid_cuisine": {
+      "applicable": 65,
+      "passed": 49
+     },
+     "hard/valid_room_rule": {
+      "applicable": 93,
+      "passed": 39
+     },
+     "hard/valid_room_type": {
+      "applicable": 77,
+      "passed": 74
+     },
+     "hard/valid_transportation": {
+      "applicable": 59,
+      "passed": 59
+     }
+    },
+    "delivered": 305
+   },
+   "D-chain-R5": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "hard/valid_cost": {
+      "applicable": 267,
+      "passed": 253
+     },
+     "hard/valid_cuisine": {
+      "applicable": 67,
+      "passed": 66
+     },
+     "hard/valid_room_rule": {
+      "applicable": 97,
+      "passed": 97
+     },
+     "hard/valid_room_type": {
+      "applicable": 84,
+      "passed": 84
+     },
+     "hard/valid_transportation": {
+      "applicable": 65,
+      "passed": 65
+     }
+    },
+    "delivered": 267
+   },
+   "D-chain-global": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 267,
+      "passed": 239
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 267,
+      "passed": 265
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "hard/valid_cost": {
+      "applicable": 239,
+      "passed": 210
+     },
+     "hard/valid_cuisine": {
+      "applicable": 60,
+      "passed": 60
+     },
+     "hard/valid_room_rule": {
+      "applicable": 70,
+      "passed": 65
+     },
+     "hard/valid_room_type": {
+      "applicable": 75,
+      "passed": 75
+     },
+     "hard/valid_transportation": {
+      "applicable": 51,
+      "passed": 51
+     }
+    },
+    "delivered": 267
+   },
+   "D-chain-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 267,
+      "passed": 224
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 267,
+      "passed": 266
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "hard/valid_cost": {
+      "applicable": 224,
+      "passed": 197
+     },
+     "hard/valid_cuisine": {
+      "applicable": 58,
+      "passed": 58
+     },
+     "hard/valid_room_rule": {
+      "applicable": 55,
+      "passed": 55
+     },
+     "hard/valid_room_type": {
+      "applicable": 72,
+      "passed": 72
+     },
+     "hard/valid_transportation": {
+      "applicable": 46,
+      "passed": 46
+     }
+    },
+    "delivered": 267
+   },
+   "D-chain-nc-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 227,
+      "passed": 11
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 227,
+      "passed": 227
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 227,
+      "passed": 227
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 227,
+      "passed": 215
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 227,
+      "passed": 227
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 227,
+      "passed": 227
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 227,
+      "passed": 173
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 227,
+      "passed": 222
+     },
+     "hard/valid_cost": {
+      "applicable": 11,
+      "passed": 3
+     },
+     "hard/valid_cuisine": {
+      "applicable": 3,
+      "passed": 3
+     },
+     "hard/valid_room_rule": {
+      "applicable": 1,
+      "passed": 1
+     },
+     "hard/valid_room_type": {
+      "applicable": 1,
+      "passed": 1
+     },
+     "hard/valid_transportation": {
+      "applicable": 1,
+      "passed": 1
+     }
+    },
+    "delivered": 227
+   },
+   "D-fixed-initial": {
+    "checks": {
+     "commonsense/is_not_absent": {
+      "applicable": 267,
+      "passed": 224
+     },
+     "commonsense/is_reasonable_visiting_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_accommodation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_attractions": {
+      "applicable": 267,
+      "passed": 2
+     },
+     "commonsense/is_valid_information_in_current_city": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_information_in_sandbox": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "commonsense/is_valid_restaurants": {
+      "applicable": 267,
+      "passed": 1
+     },
+     "commonsense/is_valid_transportation": {
+      "applicable": 267,
+      "passed": 267
+     },
+     "hard/valid_cost": {
+      "applicable": 224,
+      "passed": 209
+     },
+     "hard/valid_cuisine": {
+      "applicable": 59,
+      "passed": 45
+     },
+     "hard/valid_room_rule": {
+      "applicable": 55,
+      "passed": 55
+     },
+     "hard/valid_room_type": {
+      "applicable": 74,
+      "passed": 74
+     },
+     "hard/valid_transportation": {
+      "applicable": 49,
+      "passed": 49
+     }
+    },
+    "delivered": 267
+   }
+  }
+ },
+ "cross_model": {
+  "B0-initial": {
+   "both": 37,
+   "glm": 78,
+   "neither": 199,
+   "only_glm": 41,
+   "only_qwen": 31,
+   "qwen": 68
+  },
+  "D-chain-R5": {
+   "both": 221,
+   "glm": 236,
+   "neither": 41,
+   "only_glm": 15,
+   "only_qwen": 31,
+   "qwen": 252
+  },
+  "D-chain-R5 both fail": {
+   "n": 41,
+   "not_delivered_by_both": 34
+  },
+  "D-chain-global": {
+   "both": 172,
+   "glm": 211,
+   "neither": 66,
+   "only_glm": 39,
+   "only_qwen": 31,
+   "qwen": 203
+  },
+  "D-chain-initial": {
+   "both": 166,
+   "glm": 209,
+   "neither": 69,
+   "only_glm": 43,
+   "only_qwen": 30,
+   "qwen": 196
+  }
+ },
+ "extraction": {
+  "glm": {
+   "all_fields_correct": 266,
+   "all_fields_except_terminal_raw": 293,
+   "d_chain_r5_extraction_error_not_delivered": 41,
+   "d_chain_r5_pass_when_extraction_correct": {
+    "n": 266,
+    "passed": 236
+   },
+   "local_constraints_annotated": 350,
+   "local_constraints_exact": 347,
+   "terminal_correct": 271
+  },
+  "qwen": {
+   "all_fields_correct": 272,
+   "all_fields_except_terminal_raw": 301,
+   "d_chain_r5_extraction_error_not_delivered": 35,
+   "d_chain_r5_pass_when_extraction_correct": {
+    "n": 272,
+    "passed": 251
+   },
+   "local_constraints_annotated": 350,
+   "local_constraints_exact": 346,
+   "terminal_correct": 280
+  },
+  "trip": {
+   "official_exact_match_s_search": {
+    "v1.3": "60/60",
+    "v1.4": "57/60, the other 3 checked by hand: valid alternatives to the gold"
+   },
+   "v1.3": {
+    "extraction_failed": 0,
+    "n": 60,
+    "s_search_kernel_pass": 60,
+    "s_search_model_calls_after_extraction": 0
+   },
+   "v1.4": {
+    "extraction_failed": 0,
+    "n": 60,
+    "s_search_kernel_pass": 60,
+    "s_search_model_calls_after_extraction": 0
+   }
+  }
+ },
+ "note": "offline, saved artefacts only; aggregates only. TravelPlanner: 308 three-day test queries, official per-instance verdicts. Cache: estimate from saved request texts (characters mapped to the call input tokens), Qwen only.",
+ "outcomes": {
+  "glm": {
+   "exports": {
+    "B0-initial": {
+     "delivered": 297,
+     "delivered_failed": 219,
+     "failed_checks": {
+      "is_reasonable_visiting_city": 5,
+      "is_valid_accommodation": 60,
+      "is_valid_information_in_current_city": 1,
+      "is_valid_information_in_sandbox": 53,
+      "is_valid_restaurants": 11,
+      "is_valid_transportation": 12,
+      "valid_cost": 112,
+      "valid_cuisine": 15,
+      "valid_room_rule": 17
+     },
+     "failed_kind": {
+      "commonsense": 128,
+      "solo hard": 91
+     },
+     "n": 308,
+     "not_delivered": 11,
+     "valid": 78,
+     "valid_share_of_delivered": 0.263
+    },
+    "D-chain-R5": {
+     "delivered": 244,
+     "delivered_failed": 8,
+     "failed_checks": {
+      "valid_cost": 6,
+      "valid_cuisine": 2
+     },
+     "failed_kind": {
+      "solo hard": 8
+     },
+     "n": 308,
+     "not_delivered": 64,
+     "valid": 236,
+     "valid_share_of_delivered": 0.967
+    },
+    "D-chain-global": {
+     "delivered": 244,
+     "delivered_failed": 33,
+     "failed_checks": {
+      "is_not_absent": 2,
+      "is_valid_restaurants": 2,
+      "valid_cost": 27,
+      "valid_cuisine": 3
+     },
+     "failed_kind": {
+      "commonsense": 4,
+      "solo hard": 29
+     },
+     "n": 308,
+     "not_delivered": 64,
+     "valid": 211,
+     "valid_share_of_delivered": 0.865
+    },
+    "D-chain-initial": {
+     "delivered": 244,
+     "delivered_failed": 35,
+     "failed_checks": {
+      "is_not_absent": 3,
+      "valid_cost": 31,
+      "valid_cuisine": 3
+     },
+     "failed_kind": {
+      "commonsense": 3,
+      "solo hard": 32
+     },
+     "n": 308,
+     "not_delivered": 64,
+     "valid": 209,
+     "valid_share_of_delivered": 0.857
+    },
+    "D-chain-nc-initial": {
+     "delivered": 185,
+     "delivered_failed": 151,
+     "failed_checks": {
+      "is_not_absent": 36,
+      "is_valid_restaurants": 1,
+      "valid_cost": 112,
+      "valid_cuisine": 9,
+      "valid_room_rule": 2,
+      "valid_room_type": 1
+     },
+     "failed_kind": {
+      "commonsense": 37,
+      "solo hard": 114
+     },
+     "n": 308,
+     "not_delivered": 123,
+     "valid": 34,
+     "valid_share_of_delivered": 0.184
+    },
+    "D-fixed-initial": {
+     "delivered": 165,
+     "delivered_failed": 165,
+     "failed_checks": {
+      "is_valid_attractions": 147,
+      "is_valid_restaurants": 162,
+      "valid_cost": 13,
+      "valid_cuisine": 3
+     },
+     "failed_kind": {
+      "commonsense": 164,
+      "solo hard": 1
+     },
+     "n": 308,
+     "not_delivered": 143,
+     "valid": 0,
+     "valid_share_of_delivered": 0.0
+    }
+   },
+   "not_delivered_causes_D_chain": {
+    "interpretation_incomplete": 15,
+    "invalid_output": 12,
+    "terminal_conflict": 37
+   },
+   "outcome_by_extraction_D_chain_R5": {
+    "extraction_correct|delivered_fail": 7,
+    "extraction_correct|not_delivered": 23,
+    "extraction_correct|pass": 236,
+    "extraction_error|delivered_fail": 1,
+    "extraction_error|not_delivered": 41
+   }
+  },
+  "qwen": {
+   "exports": {
+    "B0-initial": {
+     "delivered": 305,
+     "delivered_failed": 237,
+     "failed_checks": {
+      "is_not_absent": 15,
+      "is_reasonable_visiting_city": 8,
+      "is_valid_accommodation": 101,
+      "is_valid_information_in_sandbox": 20,
+      "is_valid_restaurants": 34,
+      "is_valid_transportation": 14,
+      "valid_cost": 104,
+      "valid_cuisine": 16,
+      "valid_room_rule": 54,
+      "valid_room_type": 3
+     },
+     "failed_kind": {
+      "commonsense": 147,
+      "solo hard": 90
+     },
+     "n": 308,
+     "not_delivered": 3,
+     "valid": 68,
+     "valid_share_of_delivered": 0.223
+    },
+    "D-chain-R5": {
+     "delivered": 267,
+     "delivered_failed": 15,
+     "failed_checks": {
+      "valid_cost": 14,
+      "valid_cuisine": 1
+     },
+     "failed_kind": {
+      "solo hard": 15
+     },
+     "n": 308,
+     "not_delivered": 41,
+     "valid": 252,
+     "valid_share_of_delivered": 0.944
+    },
+    "D-chain-global": {
+     "delivered": 267,
+     "delivered_failed": 64,
+     "failed_checks": {
+      "is_not_absent": 28,
+      "is_valid_restaurants": 2,
+      "valid_cost": 29,
+      "valid_room_rule": 5
+     },
+     "failed_kind": {
+      "commonsense": 30,
+      "solo hard": 34
+     },
+     "n": 308,
+     "not_delivered": 41,
+     "valid": 203,
+     "valid_share_of_delivered": 0.76
+    },
+    "D-chain-initial": {
+     "delivered": 267,
+     "delivered_failed": 71,
+     "failed_checks": {
+      "is_not_absent": 43,
+      "is_valid_restaurants": 1,
+      "valid_cost": 27
+     },
+     "failed_kind": {
+      "commonsense": 44,
+      "solo hard": 27
+     },
+     "n": 308,
+     "not_delivered": 41,
+     "valid": 196,
+     "valid_share_of_delivered": 0.734
+    },
+    "D-chain-nc-initial": {
+     "delivered": 227,
+     "delivered_failed": 225,
+     "failed_checks": {
+      "is_not_absent": 216,
+      "is_valid_attractions": 12,
+      "is_valid_restaurants": 54,
+      "is_valid_transportation": 5,
+      "valid_cost": 8
+     },
+     "failed_kind": {
+      "commonsense": 220,
+      "solo hard": 5
+     },
+     "n": 308,
+     "not_delivered": 81,
+     "valid": 2,
+     "valid_share_of_delivered": 0.009
+    },
+    "D-fixed-initial": {
+     "delivered": 267,
+     "delivered_failed": 267,
+     "failed_checks": {
+      "is_not_absent": 43,
+      "is_valid_attractions": 265,
+      "is_valid_restaurants": 266,
+      "valid_cost": 15,
+      "valid_cuisine": 14
+     },
+     "failed_kind": {
+      "commonsense": 267
+     },
+     "n": 308,
+     "not_delivered": 41,
+     "valid": 0,
+     "valid_share_of_delivered": 0.0
+    }
+   },
+   "not_delivered_causes_D_chain": {
+    "interpretation_incomplete": 8,
+    "invalid_output": 3,
+    "segments_not_usable": 2,
+    "terminal_conflict": 28
+   },
+   "outcome_by_extraction_D_chain_R5": {
+    "extraction_correct|delivered_fail": 15,
+    "extraction_correct|not_delivered": 6,
+    "extraction_correct|pass": 251,
+    "extraction_error|not_delivered": 35,
+    "extraction_error|pass": 1
+   }
+  }
+ },
+ "robustness": {
+  "tp": {
+   "glm": {
+    "calls": 10491,
+    "calls_with_retry": 0,
+    "calls_without_answer": 0,
+    "queries": 308,
+    "retries": 0
+   },
+   "qwen": {
+    "calls": 13759,
+    "calls_with_retry": 0,
+    "calls_without_answer": 0,
+    "queries": 308,
+    "retries": 0
+   }
+  },
+  "trip": {
+   "v1.3": {
+    "answered": 4947,
+    "calls": 4947,
+    "retries": 122,
+    "without_answer": 0
+   },
+   "v1.4": {
+    "answered": 5679,
+    "calls": 5679,
+    "retries": 115,
+    "without_answer": 0
+   }
+  }
+ },
+ "standard_metrics": {
+  "glm": {
+   "B0-initial": {
+    "commonsense_macro": 0.549,
+    "commonsense_micro": 0.907,
+    "delivery": 0.964,
+    "final_pass": 0.253,
+    "final_pass_count": 78,
+    "hard_macro": 0.383,
+    "hard_micro": 0.606
+   },
+   "D-auto-R1": {
+    "commonsense_macro": 0.753,
+    "commonsense_micro": 0.756,
+    "delivery": 0.756,
+    "final_pass": 0.724,
+    "final_pass_count": 223,
+    "hard_macro": 0.727,
+    "hard_micro": 0.766
+   },
+   "D-auto-R2": {
+    "commonsense_macro": 0.756,
+    "commonsense_micro": 0.756,
+    "delivery": 0.756,
+    "final_pass": 0.731,
+    "final_pass_count": 225,
+    "hard_macro": 0.731,
+    "hard_micro": 0.767
+   },
+   "D-auto-R4": {
+    "commonsense_macro": 0.756,
+    "commonsense_micro": 0.756,
+    "delivery": 0.756,
+    "final_pass": 0.731,
+    "final_pass_count": 225,
+    "hard_macro": 0.731,
+    "hard_micro": 0.767
+   },
+   "D-auto-R5": {
+    "commonsense_macro": 0.753,
+    "commonsense_micro": 0.756,
+    "delivery": 0.756,
+    "final_pass": 0.718,
+    "final_pass_count": 221,
+    "hard_macro": 0.721,
+    "hard_micro": 0.763
+   },
+   "D-auto-global": {
+    "commonsense_macro": 0.734,
+    "commonsense_micro": 0.754,
+    "delivery": 0.756,
+    "final_pass": 0.666,
+    "final_pass_count": 205,
+    "hard_macro": 0.669,
+    "hard_micro": 0.717
+   },
+   "D-auto-initial": {
+    "commonsense_macro": 0.727,
+    "commonsense_micro": 0.753,
+    "delivery": 0.756,
+    "final_pass": 0.659,
+    "final_pass_count": 203,
+    "hard_macro": 0.662,
+    "hard_micro": 0.711
+   },
+   "D-chain-R1": {
+    "commonsense_macro": 0.792,
+    "commonsense_micro": 0.792,
+    "delivery": 0.792,
+    "final_pass": 0.747,
+    "final_pass_count": 230,
+    "hard_macro": 0.747,
+    "hard_micro": 0.805
+   },
+   "D-chain-R2": {
+    "commonsense_macro": 0.792,
+    "commonsense_micro": 0.792,
+    "delivery": 0.792,
+    "final_pass": 0.769,
+    "final_pass_count": 237,
+    "hard_macro": 0.769,
+    "hard_micro": 0.816
+   },
+   "D-chain-R4": {
+    "commonsense_macro": 0.792,
+    "commonsense_micro": 0.792,
+    "delivery": 0.792,
+    "final_pass": 0.763,
+    "final_pass_count": 235,
+    "hard_macro": 0.763,
+    "hard_micro": 0.813
+   },
+   "D-chain-R5": {
+    "commonsense_macro": 0.792,
+    "commonsense_micro": 0.792,
+    "delivery": 0.792,
+    "final_pass": 0.766,
+    "final_pass_count": 236,
+    "hard_macro": 0.766,
+    "hard_micro": 0.815
+   },
+   "D-chain-global": {
+    "commonsense_macro": 0.779,
+    "commonsense_micro": 0.791,
+    "delivery": 0.792,
+    "final_pass": 0.685,
+    "final_pass_count": 211,
+    "hard_macro": 0.692,
+    "hard_micro": 0.775
+   },
+   "D-chain-initial": {
+    "commonsense_macro": 0.782,
+    "commonsense_micro": 0.791,
+    "delivery": 0.792,
+    "final_pass": 0.679,
+    "final_pass_count": 209,
+    "hard_macro": 0.679,
+    "hard_micro": 0.766
+   },
+   "D-chain-nc-initial": {
+    "commonsense_macro": 0.481,
+    "commonsense_micro": 0.586,
+    "delivery": 0.601,
+    "final_pass": 0.11,
+    "final_pass_count": 34,
+    "hard_macro": 0.11,
+    "hard_micro": 0.286
+   },
+   "D-fixed-initial": {
+    "commonsense_macro": 0.003,
+    "commonsense_micro": 0.41,
+    "delivery": 0.536,
+    "final_pass": 0.0,
+    "final_pass_count": 0,
+    "hard_macro": 0.484,
+    "hard_micro": 0.457
+   },
+   "D-fixed-nc-initial": {
+    "commonsense_macro": 0.003,
+    "commonsense_micro": 0.345,
+    "delivery": 0.455,
+    "final_pass": 0.0,
+    "final_pass_count": 0,
+    "hard_macro": 0.107,
+    "hard_micro": 0.213
+   }
+  },
+  "qwen": {
+   "B0-initial": {
+    "commonsense_macro": 0.513,
+    "commonsense_micro": 0.912,
+    "delivery": 0.99,
+    "final_pass": 0.221,
+    "final_pass_count": 68,
+    "hard_macro": 0.432,
+    "hard_micro": 0.588
+   },
+   "D-auto-R1": {
+    "commonsense_macro": 0.851,
+    "commonsense_micro": 0.853,
+    "delivery": 0.854,
+    "final_pass": 0.799,
+    "final_pass_count": 246,
+    "hard_macro": 0.799,
+    "hard_micro": 0.836
+   },
+   "D-auto-R2": {
+    "commonsense_macro": 0.854,
+    "commonsense_micro": 0.854,
+    "delivery": 0.854,
+    "final_pass": 0.799,
+    "final_pass_count": 246,
+    "hard_macro": 0.799,
+    "hard_micro": 0.836
+   },
+   "D-auto-R4": {
+    "commonsense_macro": 0.851,
+    "commonsense_micro": 0.853,
+    "delivery": 0.854,
+    "final_pass": 0.799,
+    "final_pass_count": 246,
+    "hard_macro": 0.799,
+    "hard_micro": 0.836
+   },
+   "D-auto-R5": {
+    "commonsense_macro": 0.854,
+    "commonsense_micro": 0.854,
+    "delivery": 0.854,
+    "final_pass": 0.789,
+    "final_pass_count": 243,
+    "hard_macro": 0.789,
+    "hard_micro": 0.831
+   },
+   "D-auto-global": {
+    "commonsense_macro": 0.789,
+    "commonsense_micro": 0.846,
+    "delivery": 0.854,
+    "final_pass": 0.646,
+    "final_pass_count": 199,
+    "hard_macro": 0.653,
+    "hard_micro": 0.713
+   },
+   "D-auto-initial": {
+    "commonsense_macro": 0.753,
+    "commonsense_micro": 0.841,
+    "delivery": 0.854,
+    "final_pass": 0.627,
+    "final_pass_count": 193,
+    "hard_macro": 0.63,
+    "hard_micro": 0.682
+   },
+   "D-chain-R1": {
+    "commonsense_macro": 0.867,
+    "commonsense_micro": 0.867,
+    "delivery": 0.867,
+    "final_pass": 0.808,
+    "final_pass_count": 249,
+    "hard_macro": 0.808,
+    "hard_micro": 0.854
+   },
+   "D-chain-R2": {
+    "commonsense_macro": 0.867,
+    "commonsense_micro": 0.867,
+    "delivery": 0.867,
+    "final_pass": 0.805,
+    "final_pass_count": 248,
+    "hard_macro": 0.805,
+    "hard_micro": 0.853
+   },
+   "D-chain-R4": {
+    "commonsense_macro": 0.867,
+    "commonsense_micro": 0.867,
+    "delivery": 0.867,
+    "final_pass": 0.815,
+    "final_pass_count": 251,
+    "hard_macro": 0.815,
+    "hard_micro": 0.857
+   },
+   "D-chain-R5": {
+    "commonsense_macro": 0.867,
+    "commonsense_micro": 0.867,
+    "delivery": 0.867,
+    "final_pass": 0.818,
+    "final_pass_count": 252,
+    "hard_macro": 0.818,
+    "hard_micro": 0.859
+   },
+   "D-chain-global": {
+    "commonsense_macro": 0.769,
+    "commonsense_micro": 0.855,
+    "delivery": 0.867,
+    "final_pass": 0.659,
+    "final_pass_count": 203,
+    "hard_macro": 0.666,
+    "hard_micro": 0.701
+   },
+   "D-chain-initial": {
+    "commonsense_macro": 0.724,
+    "commonsense_micro": 0.849,
+    "delivery": 0.867,
+    "final_pass": 0.636,
+    "final_pass_count": 196,
+    "hard_macro": 0.64,
+    "hard_micro": 0.65
+   },
+   "D-chain-nc-initial": {
+    "commonsense_macro": 0.023,
+    "commonsense_micro": 0.621,
+    "delivery": 0.737,
+    "final_pass": 0.006,
+    "final_pass_count": 2,
+    "hard_macro": 0.01,
+    "hard_micro": 0.014
+   },
+   "D-fixed-initial": {
+    "commonsense_macro": 0.0,
+    "commonsense_micro": 0.634,
+    "delivery": 0.867,
+    "final_pass": 0.0,
+    "final_pass_count": 0,
+    "hard_macro": 0.636,
+    "hard_micro": 0.657
+   },
+   "D-fixed-nc-initial": {
+    "commonsense_macro": 0.0,
+    "commonsense_micro": 0.453,
+    "delivery": 0.714,
+    "final_pass": 0.0,
+    "final_pass_count": 0,
+    "hard_macro": 0.006,
+    "hard_micro": 0.011
+   }
+  }
+ },
+ "verifier": {
+  "glm": {
+   "accepted_not_valid": 12,
+   "accepted_total": 2703,
+   "per_export": {
+    "B0-initial": {
+     "accepted_and_valid": 0,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 78
+    },
+    "D-auto-R1": {
+     "accepted_and_valid": 223,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-auto-R2": {
+     "accepted_and_valid": 225,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-auto-R4": {
+     "accepted_and_valid": 225,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-auto-R5": {
+     "accepted_and_valid": 221,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-auto-global": {
+     "accepted_and_valid": 204,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 1
+    },
+    "D-auto-initial": {
+     "accepted_and_valid": 203,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R1": {
+     "accepted_and_valid": 230,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R2": {
+     "accepted_and_valid": 237,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R4": {
+     "accepted_and_valid": 235,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R5": {
+     "accepted_and_valid": 236,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-chain-global": {
+     "accepted_and_valid": 209,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 2
+    },
+    "D-chain-initial": {
+     "accepted_and_valid": 209,
+     "accepted_not_valid": 1,
+     "rejected_but_valid": 0
+    },
+    "D-chain-nc-initial": {
+     "accepted_and_valid": 34,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-fixed-initial": {
+     "accepted_and_valid": 0,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-fixed-nc-initial": {
+     "accepted_and_valid": 0,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    }
+   },
+   "precision": 0.996,
+   "recall_structure_exports": 0.999,
+   "rejected_but_valid_structure_exports": 3
+  },
+  "qwen": {
+   "accepted_not_valid": 0,
+   "accepted_total": 2762,
+   "per_export": {
+    "B0-initial": {
+     "accepted_and_valid": 0,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 68
+    },
+    "D-auto-R1": {
+     "accepted_and_valid": 246,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-auto-R2": {
+     "accepted_and_valid": 246,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-auto-R4": {
+     "accepted_and_valid": 246,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-auto-R5": {
+     "accepted_and_valid": 243,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-auto-global": {
+     "accepted_and_valid": 193,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 6
+    },
+    "D-auto-initial": {
+     "accepted_and_valid": 193,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R1": {
+     "accepted_and_valid": 249,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R2": {
+     "accepted_and_valid": 248,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R4": {
+     "accepted_and_valid": 251,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-chain-R5": {
+     "accepted_and_valid": 252,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-chain-global": {
+     "accepted_and_valid": 197,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 6
+    },
+    "D-chain-initial": {
+     "accepted_and_valid": 196,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-chain-nc-initial": {
+     "accepted_and_valid": 2,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-fixed-initial": {
+     "accepted_and_valid": 0,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    },
+    "D-fixed-nc-initial": {
+     "accepted_and_valid": 0,
+     "accepted_not_valid": 0,
+     "rejected_but_valid": 0
+    }
+   },
+   "precision": 1.0,
+   "recall_structure_exports": 0.996,
+   "rejected_but_valid_structure_exports": 12
+  }
+ }
+}

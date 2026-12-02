@@ -1,0 +1,29 @@
+% Generato da scripts/thesis_figures/analisi_aggiuntive.py: non modificare a mano.
+% Fonte: file delle risposte e analisi operative (TravelPlanner, 308 richieste); call ledger e audit delle run principale e replica (Trip); secondi HTTP di attesa del modello
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Chiamate} & \multicolumn{3}{c}{Secondi} & Quota della \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Configurazione & lettura & costr. & ripar. & lettura & costr. & ripar. & costruzione \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{TravelPlanner, Qwen (media su 308 richieste)}} \\
+LLM da solo & 0,0 & 1,0 & 0,0 & 0 & 7 & 0 & 100\% \\
+GC & 1,9 & 5,2 & 0,0 & 11 & 27 & 0 & 71\% \\
+GC + RBC & 1,9 & 5,2 & 1,1 & 11 & 27 & 7 & 59\% \\
+GC + RG & 1,9 & 5,2 & 1,4 & 11 & 27 & 19 & 47\% \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{TravelPlanner, GLM (media su 308 richieste)}} \\
+LLM da solo & 0,0 & 1,0 & 0,0 & 0 & 15 & 0 & 100\% \\
+GC & 1,8 & 4,9 & 0,0 & 17 & 39 & 0 & 70\% \\
+GC + RBC & 1,8 & 4,9 & 0,6 & 17 & 39 & 11 & 59\% \\
+GC + RG & 1,8 & 4,9 & 0,7 & 17 & 39 & 14 & 56\% \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Trip, Qwen (media su 120 record)}} \\
+LLM da solo & 1,0 & 1,0 & 0,0 & 2 & 2 & 0 & 58\% \\
+Backtracking & 1,0 & 11,7 & 0,0 & 2 & 12 & 0 & 88\% \\
+Backtracking + RG & 1,0 & 11,7 & 0,4 & 2 & 12 & 1 & 80\% \\
+Greedy + RG & 1,0 & 4,4 & 1,6 & 2 & 4 & 4 & 43\% \\
+Ricerca deterministica & 1,0 & 0,0 & 0,0 & 2 & 0 & 0 & 0\% \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,340 @@
+{
+  "protocol_id": "rq0-pilot-v0.3-deterministic",
+  "status": "deterministic_demo_no_inference_authorized",
+  "base_commit": "9f33fb087a63ea3e0ef5bd69b069f57a17d98c00",
+  "previous_protocols_preserved": [
+    "rq0_pilot_v0_1.json",
+    "rq0_pilot_v0_2.json"
+  ],
+  "scenario": "scenarios/rq0_v0_3.json",
+  "scenario_sha256": "8b5375f0bf0a24316a6147bb5dc3839c4da04270e97f9747c74455ea92c1ebc3",
+  "scenario_contract": "Synthetic Alpha-Beta round trip, 1 person, 3 days 2022-03-27..29, USD 900. Segment A days 1-2 two Beta nights; B day 3 return. Initial first-listed Long Stay minimum 3, only 2 planned nights. All public references and calendar template included; no real B0 instance read.",
+  "artifact_contracts": [
+    {
+      "identity": "specification",
+      "kind": "specification",
+      "implementation": "query-v3",
+      "declared": [],
+      "supplied": [],
+      "external": [
+        "query"
+      ]
+    },
+    {
+      "identity": "segment:A",
+      "kind": "segment",
+      "implementation": "window-v3",
+      "declared": [
+        "specification"
+      ],
+      "supplied": [
+        "specification"
+      ],
+      "external": [
+        "segment:A"
+      ]
+    },
+    {
+      "identity": "choice:A",
+      "kind": "lodging_choice",
+      "implementation": "choice-v3",
+      "declared": [
+        "segment:A"
+      ],
+      "supplied": [
+        "segment:A"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "stay:A",
+      "kind": "stay",
+      "implementation": "stay-v3",
+      "declared": [
+        "segment:A",
+        "choice:A"
+      ],
+      "supplied": [
+        "segment:A",
+        "choice:A"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "transport:A",
+      "kind": "transport",
+      "implementation": "transport-v3",
+      "declared": [
+        "segment:A"
+      ],
+      "supplied": [
+        "segment:A"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "meals:A",
+      "kind": "meals",
+      "implementation": "meals-v3",
+      "declared": [
+        "segment:A"
+      ],
+      "supplied": [
+        "segment:A"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "activities:A",
+      "kind": "activities",
+      "implementation": "activities-v3",
+      "declared": [
+        "segment:A"
+      ],
+      "supplied": [
+        "segment:A"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "calendar:A",
+      "kind": "calendar",
+      "implementation": "calendar-v3",
+      "declared": [
+        "segment:A",
+        "transport:A",
+        "meals:A",
+        "activities:A"
+      ],
+      "supplied": [
+        "segment:A",
+        "transport:A",
+        "meals:A",
+        "activities:A"
+      ],
+      "external": [
+        "calendar_template"
+      ]
+    },
+    {
+      "identity": "segment:B",
+      "kind": "segment",
+      "implementation": "window-v3",
+      "declared": [
+        "specification"
+      ],
+      "supplied": [
+        "specification"
+      ],
+      "external": [
+        "segment:B"
+      ]
+    },
+    {
+      "identity": "stay:B",
+      "kind": "stay",
+      "implementation": "stay-v3",
+      "declared": [
+        "segment:B"
+      ],
+      "supplied": [
+        "segment:B"
+      ],
+      "external": []
+    },
+    {
+      "identity": "transport:B",
+      "kind": "transport",
+      "implementation": "transport-v3",
+      "declared": [
+        "segment:B"
+      ],
+      "supplied": [
+        "segment:B"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "meals:B",
+      "kind": "meals",
+      "implementation": "meals-v3",
+      "declared": [
+        "segment:B"
+      ],
+      "supplied": [
+        "segment:B"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "activities:B",
+      "kind": "activities",
+      "implementation": "activities-v3",
+      "declared": [
+        "segment:B"
+      ],
+      "supplied": [
+        "segment:B"
+      ],
+      "external": [
+        "reference_information"
+      ]
+    },
+    {
+      "identity": "calendar:B",
+      "kind": "calendar",
+      "implementation": "calendar-v3",
+      "declared": [
+        "segment:B",
+        "transport:B",
+        "meals:B",
+        "activities:B"
+      ],
+      "supplied": [
+        "segment:B",
+        "transport:B",
+        "meals:B",
+        "activities:B"
+      ],
+      "external": [
+        "calendar_template"
+      ]
+    },
+    {
+      "identity": "route",
+      "kind": "route",
+      "implementation": "route-v3",
+      "declared": [
+        "segment:A",
+        "segment:B"
+      ],
+      "supplied": [
+        "segment:A",
+        "segment:B"
+      ],
+      "external": []
+    },
+    {
+      "identity": "global",
+      "kind": "global",
+      "implementation": "manifest-v3",
+      "declared": [
+        "specification",
+        "segment:A",
+        "choice:A",
+        "stay:A",
+        "transport:A",
+        "meals:A",
+        "activities:A",
+        "calendar:A",
+        "segment:B",
+        "stay:B",
+        "transport:B",
+        "meals:B",
+        "activities:B",
+        "calendar:B",
+        "route"
+      ],
+      "supplied": [
+        "specification",
+        "segment:A",
+        "choice:A",
+        "stay:A",
+        "transport:A",
+        "meals:A",
+        "activities:A",
+        "calendar:A",
+        "segment:B",
+        "stay:B",
+        "transport:B",
+        "meals:B",
+        "activities:B",
+        "calendar:B",
+        "route"
+      ],
+      "external": []
+    }
+  ],
+  "assembler": "Strict day partition/date/field/event projection with versioned JSON pointer bindings, global checksum manifest and local Direct v2 parser; reject missing/incompatible artifacts; never invent calendar or normalize decisions.",
+  "conditions": {
+    "snapshot": "One common instrumented construction, immutable clone per arm, no cross-arm feedback",
+    "information": "Same query, reference sources, producer input contracts and operational feedback. Only regenerated producers receive the same repair_feedback source. All actually supplied information recorded even if a trusted function ignores it.",
+    "dependencies": "declared equals supplied initially; conservative union retained; no causal claims",
+    "calendar": "Explicit dated segment and calendar artifacts; rebuilt itinerary/calendar view every arm, reuse allowed when actual dependencies unchanged",
+    "verifier": "rq0-operational-v0.2 unchanged, full mandatory catalogue, independent from official evaluator"
+  },
+  "strategies": {
+    "R0": "All 15 non-global producer identities; global manifest regenerated by closure",
+    "R1": "Mapped FAIL symptomatic scope singles/pairs",
+    "R-upstream": "Direct informational parents of mapped FAIL symptomatic scope, singles/pairs"
+  },
+  "selection": {
+    "implementation": "rq0_v2.candidates unchanged",
+    "max_candidates": 12,
+    "max_compound": 2,
+    "ranking": "Descending count of FAIL findings intersected by invalidation, fewer targets, lexical IDs; one first-ranked candidate per strategy. UNKNOWN retained, never turned into FAIL; no cost/causality claims. Missing scope is error/not_identifiable."
+  },
+  "actions": {
+    "initial": "Choice takes first-listed public lodging; stay projects recommendation, final day no lodging. Meals/activities select distinct public rows by day index; transport uses literal public road text; dates/windows explicit.",
+    "repair": "Both choice and stay boundaries have identical first-listed public lodging with integral minimum nights <= segment overnight count action. Both see the same segment window, references and operational feedback. Stay may override recommendation explicitly. Other producers recompute their normal deterministic output; no strategy name supplied to any producer.",
+    "alternatives": "Long Stay minimum 3 or Short Stay minimum 2 at same price 100, occupancy 2; finite candidates, source order tie-break; unavailable/ambiguous alternatives fail without retry. No verifier calls inside action or candidate search.",
+    "comparability": "Target determines available intervention boundary. Actions are fixed before run; all three may succeed. No arm-specific replacement functions, hidden best-of or artificial failure."
+  },
+  "budget": {
+    "api_calls": 0,
+    "inference_tokens": null,
+    "construction_executions": 16,
+    "max_repair_executions_per_arm": 16,
+    "interventions_per_arm": 1,
+    "attempts_per_invalidated_producer": 1,
+    "retry": false,
+    "concurrency": 1
+  },
+  "invalidation": "Target plus incomplete provenance/source/contract changes; transitive declared+observed closure; unbounded/stale versions force global fallback. Regeneration with equal content is not reuse. Immutable prior versions preserved.",
+  "metrics": [
+    "per-constraint raw/mapped findings and evidence",
+    "FAIL-to-PASS resolved constraints",
+    "new FAIL",
+    "UNKNOWN and PASS-to-nonPASS regressions",
+    "operational final state",
+    "invalidated/regenerated/changed/equal-regenerated/reused identities and generative counts",
+    "execution events/actual input values/versions/external values and hashes",
+    "construction/repair wall seconds, selection/verification seconds, producer seconds",
+    "attempts/errors/retries/concurrency, calls=0 tokens=null",
+    "official_success=NOT_EVALUATED"
+  ],
+  "recovery": "Only accepted complete assembly/output/reuse contract and all mandatory verifier checks PASS. Fewer FAILs alone is partial improvement; no mandatory UNKNOWN. No assertion of official success or real-world feasibility.",
+  "errors": [
+    "invalid DAG or producer contract",
+    "initial construction/assembly error aborts before arms",
+    "no initial FAIL: episode not admitted",
+    "not_identifiable scope/target",
+    "producer failure: retain partial attempt events and costs, no accepted state",
+    "assembly incompatibility: rejected candidate retained, no accepted reuse/recovery",
+    "UNKNOWN prevents recovery; no replacement case",
+    "source/contract drift invalidates affected closure; between-arm scenario drift forbidden"
+  ],
+  "stop": "One selected closure plus full reassembly/verification per arm; first technical error stops that arm, no retry. Initial integrity/admission error stops episode. No stopping based on favorable outcomes.",
+  "methodological_limits": [
+    "One deterministic demonstration, not LLM policy efficacy, superiority, prevalence or RQ2 evaluation",
+    "Known failure and action catalogue engineered for inspectable mechanics; production functions trusted pure, not sandboxed",
+    "Execution count is not inference token count, monetary cost, or proxy for LLM savings",
+    "Wall times depend on host and instrumentation; content/replay deterministic except measured timing",
+    "Verifier limited query grammar, nominal clock, public listed-cost ledger excludes attractions/taxes/unlisted costs; no official score",
+    "B0 provenance remains incomplete; no real train:1/30/40 regeneration or retroactive provenance"
+  ]
+}

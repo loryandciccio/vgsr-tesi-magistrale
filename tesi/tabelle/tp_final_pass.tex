@@ -1,0 +1,31 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: qwen308_official_evaluation_20261120.metrics.json exports.*.official_full_test; glm308_official_evaluation_20261121.metrics.json summary.*.official_full_test_final_pass_rate
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Qwen} & GLM \\
+\cmidrule(lr){2-7}\cmidrule(l){8-8}
+ & & \multicolumn{2}{c}{\emph{Commonsense}} & \multicolumn{2}{c}{\emph{Hard}} & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Configurazione & \emph{Delivery} & micro & macro & micro & macro & \emph{Final Pass} & \emph{Final Pass} \\
+\midrule
+LLM da solo & 30,5 & 28,1 & 15,8 & 16,9 & 13,3 & 6,8 & 7,8 \\
+\multicolumn{8}{@{}l}{\emph{Solo costruzione}} \\
+GI senza contesto & 22,0 & 14,0 & 0,0 & 0,3 & 0,2 & 0,0 & 0,0 \\
+GI & 26,7 & 19,5 & 0,0 & 18,9 & 19,6 & 0,0 & 0,0 \\
+GC senza contesto & 22,7 & 19,1 & 0,7 & 0,4 & 0,3 & 0,2 & 3,4 \\
+GC & 26,7 & 26,2 & 22,3 & 18,7 & 19,7 & 19,6 & 20,9 \\
+GM & 26,3 & 25,9 & 23,2 & 19,6 & 19,4 & 19,3 & 20,3 \\
+\multicolumn{8}{@{}l}{\emph{Costruzione e riparazione}} \\
+GC + RS & 26,7 & 26,7 & 26,7 & 24,5 & 24,9 & 24,9 & 23,0 \\
+GC + RV & 26,7 & 26,7 & 26,7 & 24,5 & 24,8 & 24,8 & \textbf{23,7} \\
+GC + RB & 26,7 & 26,7 & 26,7 & 24,6 & 25,1 & 25,1 & 23,5 \\
+GC + RBC & 26,7 & 26,7 & 26,7 & 24,7 & 25,2 & \textbf{25,2} & 23,6 \\
+GC + RG & 26,7 & 26,3 & 23,7 & 20,1 & 20,5 & 20,3 & 21,1 \\
+GM + RS & 26,3 & 26,3 & 26,2 & 24,0 & 24,6 & 24,6 & 22,3 \\
+GM + RV & 26,3 & 26,3 & 26,3 & 24,0 & 24,6 & 24,6 & 22,5 \\
+GM + RB & 26,3 & 26,3 & 26,2 & 24,0 & 24,6 & 24,6 & 22,5 \\
+GM + RBC & 26,3 & 26,3 & 26,3 & 23,9 & 24,3 & 24,3 & 22,1 \\
+GM + RG & 26,3 & 26,1 & 24,3 & 20,5 & 20,1 & 19,9 & 20,5 \\
+\bottomrule
+\end{tabular}

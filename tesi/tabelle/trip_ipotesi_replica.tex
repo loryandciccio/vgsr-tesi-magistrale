@@ -1,0 +1,22 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.IPOTESI_REPLICA (replica: ipotesi e verifica nei report della run)
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+& Ipotesi & Esito & Dati \\
+\midrule
+1 & La struttura batte l'LLM da solo: primo piano con GV e con GC & confermata & 28 a 2, $p = 8{,}7\cdot 10^{-7}$ (Holm $1{,}7\cdot 10^{-6}$) \\
+2 & Il backtracking batte la costruzione greedy di almeno 20 piani su 60 & confermata sulla direzione, smentita sulla soglia & significativa in ogni configurazione ($p \le 2{,}1\cdot 10^{-5}$); differenza minima 19 (GV + RG: 46 contro 27) \\
+\addlinespace
+3 & Con lo scambio di tappe e la riapertura del suffisso, RB e RBC salvano chiaramente di più sulla costruzione greedy (almeno il 10\% con GV, il 15\% con GC) & smentita & GC: 2 su 48 (4,2\%) per entrambe, non sopra il 7,5\% della run principale; GV: 2 e 1 su 48 \\
+4 & I tentativi di riparazione che lasciano invariati gli errori si riducono almeno della metà & non conclusiva & GV 48\% e 47\% (erano 68\%), GC 36\% e 58\% (erano 56--57\%): nessuno sotto la metà \\
+5 & Con GC lo scambio di tappe serve meno che con GV & non conclusiva & scambi applicati: GV 1 e 0, GC 0 e 0; lo scambio non è quasi mai scattato \\
+6 & RG salva almeno quanto RB e RBC & confermata & costruzione greedy: RG 15 e 14 contro 1--2 ($p \le 4{,}9\cdot 10^{-4}$); backtracking: 1 contro 0 \\
+7 & Con il backtracking la riparazione salva al più 3 piani & confermata & RG 1, RB e RBC 0 \\
+8 & La ricerca deterministica risolve almeno 58 record su 60 & confermata & 60 su 60; soluzione ufficiale ritrovata in 57 su 60 \\
+9 & Nessun piano coincide con la soluzione ufficiale senza essere valido per il verificatore & confermata & 0 casi; i 3 piani validi diversi dalla soluzione ufficiale, controllati a mano, sono alternative corrette \\
+10 & GC e GV differiscono al più di 2 piani con il backtracking e con la ricerca deterministica; con la costruzione greedy GC almeno pari a GV & confermata & backtracking e ricerca deterministica: differenza 0; greedy: RB 14 e 14, RBC 14 contro 13 \\
+11 & Esecuzione pulita, sotto le 20.000 chiamate & confermata & replica dei dati identica, 0 richieste incerte, nessun arresto, 5.679 chiamate, circa 3 ore e 20 minuti \\
+\bottomrule
+\end{tabular}

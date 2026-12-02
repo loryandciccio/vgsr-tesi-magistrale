@@ -1,0 +1,20 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.STATUTO
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+Evidenza & Dati & Statuto & Domande \\
+\midrule
+Grafo del piano & TravelPlanner, 60 richieste di validation & preregistrato, dati esclusi dallo sviluppo & RQ1 \\
+Archi e contesto & TravelPlanner, 60 richieste di validation & preregistrato, dati esclusi dallo sviluppo & RQ1 \\
+Ordine della riparazione (RBC contro RB) & TravelPlanner, 75 piani della validation & preregistrato, ma confuso da una regola persa nella riparazione & RQ3a \\
+Campagna completa & TravelPlanner, 308 richieste del test, Qwen e GLM & descrittivo: metodo corretto dopo aver visto parte del test & RQ1--RQ5 \\
+Metriche sul test completo & TravelPlanner, 1.000 richieste & descrittivo; l'unico confrontabile con la classifica & RQ1 \\
+Run pilota & Trip, 30 record nuovi & preregistrato & RQ1, RQ3 \\
+Run principale e replica & Trip, 60 + 60 record nuovi & ipotesi fissate prima del lancio; le prime due confermative & RQ1, RQ2, RQ3 \\
+Aggregato delle due run & Trip, 120 record & descrittivo, test non corretti per molteplicità & RQ1, RQ3 \\
+Località, categorie, criterio dalla descrizione, costi, cache & run già osservate & post hoc: spiega, non conferma & RQ3b, RQ4, RQ5 \\
+Piloti dello sviluppo & TravelPlanner, 14 richieste di sviluppo; Trip, 2 record di sviluppo & sviluppo, descrittivo & storia \\
+\bottomrule
+\end{tabular}

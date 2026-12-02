@@ -1,0 +1,48 @@
+{
+  "version": "rq0-v0.9.1-b0-historical-evidence-v1",
+  "status": "historical_observation_not_current_confirmation",
+  "instance": {
+    "benchmark": "TravelPlanner",
+    "split": "train",
+    "row_index": 1
+  },
+  "endpoint": "https://<servizio-modelli>/v1/chat/completions",
+  "requested_model": "lab-qwen38",
+  "returned_model": "lab-qwen38",
+  "observed_payload": {
+    "model": "lab-qwen38",
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "observed": {
+    "finish_reason": "stop",
+    "attempts": 1,
+    "prompt_tokens": 4293,
+    "completion_tokens": 300,
+    "http_seconds": 7.952223915999639,
+    "runner_concurrency": 1
+  },
+  "historical_input_heuristic_units": 16505,
+  "current_server_limits": {
+    "input": null,
+    "output": null,
+    "context": null
+  },
+  "current_tokenizer": null,
+  "current_counting_policy": null,
+  "source_sha256": {
+    "results/diagnostics/b0_train12_live/0099bd9e-acc9-4b30-a6e8-bb09285726e2/summary.json": "582f2e2afa2dda7244c377f6165f9d419ff6cf1759a33bbabc3916679ea85423",
+    "results/diagnostics/b0_train12_live/0099bd9e-acc9-4b30-a6e8-bb09285726e2/request.jsonl": "b1a033d635619b7223a02ddaef69f5d4d78c5f6aa948b993b4ae94e3c4cf6c0a",
+    "results/analysis/b0_train12_historical_context_20261103/train-01-676ca08cc2/analysis.json": "affb428016d339e029f5ddb0a780ea58b247d36aec290180aa97468376880174"
+  },
+  "original_response_sha256": "c631d22a944d50cec49f516802fdea367ad4db7895f0e94d6cff15e201b35b00",
+  "limitations": [
+    "Requested max_tokens=4096 was accepted; not proof of the current maximum or enforcement.",
+    "131072 was an historical assumption and is not adopted by this pilot.",
+    "Thinking OFF requested; hidden reasoning and accounting are unverified.",
+    "New compact prompt differs; historical success is not a context admissibility proof."
+  ]
+}

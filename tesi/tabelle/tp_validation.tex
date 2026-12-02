@@ -1,0 +1,23 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.VALIDATION (cohort_v4_3_validation_live_20261110.md, cohort_v4_3_ablation_live_20261111.md)
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\emph{Commonsense}} & \multicolumn{1}{c}{\emph{Hard}} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}
+Configurazione & Consegnati & micro & macro & macro & Validi \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Grafo del piano (prova preregistrata)}} \\
+GI & 42 & 0,502 & 0 & 28 & 0 \\
+GC & 42 & 0,675 & 30 & 25 & 25 \\
+GM & 42 & 0,673 & 29 & 27 & \textbf{26} \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Archi e contesto (ablazione preregistrata)}} \\
+GI senza contesto & 35 & 0,363 & 0 & 0 & 0 \\
+GC senza contesto & 36 & 0,500 & 0 & 0 & 0 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Riferimenti sulle stesse richieste}} \\
+LLM da solo & 60 & 0,931 & 29 & 30 & 15 \\
+Prima struttura, senza riparazione & 34 & 0,356 & 0 & 0 & 0 \\
+Prima struttura + RG & 34 & 0,504 & 13 & 14 & 8 \\
+\bottomrule
+\end{tabular}

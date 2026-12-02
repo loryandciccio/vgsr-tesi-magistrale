@@ -1,0 +1,36 @@
+% Schema 2: i grafi del piano per un viaggio di tre giorni su TravelPlanner.
+% Nodi generati dal modello: andata (giorno 1), ritorno (giorno 3), alloggio (notti 1-2), un nodo per giorno
+% (pasti e attrazione). Archi del codice: il ritorno legge l'andata, l'alloggio legge l'andata,
+% ogni giorno legge la tratta e l'alloggio di quel giorno; GC aggiunge giorno d-1 -> giorno d.
+\newcommand{\nodiTP}{%
+  \node[nodo] (a) at (-1.55,1.9) {andata};
+  \node[nodo] (r) at (1.55,1.9) {ritorno};
+  \node[nodo] (l) at (-0.6,0.95) {alloggio};
+  \node[nodo] (g1) at (-1.55,0) {giorno 1};
+  \node[nodo] (g2) at (0,0) {giorno 2};
+  \node[nodo] (g3) at (1.55,0) {giorno 3};}
+\newcommand{\archiTP}{%
+  \draw[freccia] (a) -- (r);
+  \draw[freccia] (a) -- (l);
+  \draw[freccia] (a) -- (g1);
+  \draw[freccia] (l) -- (g1);
+  \draw[freccia] (l) -- (g2);
+  \draw[freccia] (r) -- (g3);}
+\begin{tikzpicture}[schema]
+  \begin{scope}
+    \nodiTP \archiTP
+    \node[anchor=north] at (0,-0.5) {(a) GI: giorni indipendenti};
+  \end{scope}
+  \begin{scope}[xshift=4.95cm]
+    \nodiTP \archiTP
+    \draw[->, draw=selettiva, line width=1.1pt] (g1) -- (g2);
+    \draw[->, draw=selettiva, line width=1.1pt] (g2) -- (g3);
+    \node[anchor=north] at (0,-0.5) {(b) GC: giorni in catena};
+  \end{scope}
+  \begin{scope}[xshift=9.9cm]
+    \nodiTP
+    \node[nodo, dashed] (b) at (0,1.9) {budget};
+    \node[anchor=north] at (0,-0.5) {(c) GM: grafo del modello};
+    \node[piccola, anchor=north, align=center] at (0,-0.95) {archi scritti dal modello,\\controllati dal codice};
+  \end{scope}
+\end{tikzpicture}

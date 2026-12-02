@@ -1,0 +1,19 @@
+{
+ "calls": 1284,
+ "code_sha256": "581fad5f5afe098ed0110a60327ec6ef558dadfa903501cc61db0d668ec3a60a",
+ "protocol_sha256": "b70587e26b4af336963663bcb889d558a4df43bbe20be014343fe10dc4a34a47",
+ "replay_identical": true,
+ "status": "completed",
+ "transport": {
+  "attempts_without_outcome": 0,
+  "attested_not_sent": 0,
+  "failed_attempts": 28,
+  "halted": null,
+  "input_tokens": 1063736,
+  "logical_calls": 1284,
+  "output_tokens": 20497,
+  "physical_attempts": 1312,
+  "successful_responses": 1284,
+  "uncertain": 0
+ }
+}

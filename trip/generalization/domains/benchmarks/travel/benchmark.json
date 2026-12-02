@@ -1,0 +1,51 @@
+{
+ "name": "toy_travel",
+ "spec": "domains.travel:SPEC",
+ "data": {
+  "path": "data.jsonl",
+  "id": "id",
+  "query": "query",
+  "context": "context",
+  "gold": "gold"
+ },
+ "catalogs": [
+  {
+   "match": "Transport options",
+   "catalog": "transport",
+   "key": "{id}",
+   "numbers": [
+    "price"
+   ]
+  },
+  {
+   "match": "Hotels in (?P<city>.+)",
+   "catalog": "hotels",
+   "key": "{name}",
+   "numbers": [
+    "price",
+    "min_nights"
+   ]
+  },
+  {
+   "match": "Restaurants in (?P<city>.+)",
+   "catalog": "restaurants",
+   "key": "{name}",
+   "numbers": [
+    "avg_cost"
+   ]
+  },
+  {
+   "match": "Attractions in (?P<city>.+)",
+   "catalog": "attractions",
+   "key": "{name}"
+  }
+ ],
+ "export": {
+  "format": "text",
+  "header": "Travel Plan:\n",
+  "per": "day",
+  "separator": "\n\n",
+  "block": "Day {i}:\nCurrent City: {current_city}\nTransportation: {transport}\nBreakfast: {breakfast}\nAttraction: {attractions}\nLunch: {lunch}\nDinner: {dinner}\nAccommodation: {accommodation}",
+  "list_join": ";"
+ }
+}

@@ -1,0 +1,18 @@
+% Generato da scripts/thesis_figures/tabelle_report.py: non modificare a mano.
+% Fonte: dati_report.BENCHMARK
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+ & TravelPlanner & Trip \\
+\midrule
+Richiesta & testo libero con vincoli impliciti (budget, alloggio, cucina, trasporti) & testo con città, durate, eventi in date fisse, voli diretti \\
+Piano & 3 giorni: trasporti, pasti, attrazioni e alloggio & una sequenza di 3--10 città con le date \\
+Decisione del modello & grande: un nodo può contenere tutti i pasti di un giorno & piccola: una città per tappa \\
+Vincoli che legano parti lontane & pochi, e diretti (budget totale, ristoranti diversi) & molti, attraverso le date cumulative \\
+Lettura della richiesta & difficile: ritorno alla partenza implicito & facile: nessuna estrazione fallita su 150 record \\
+Valutazione ufficiale & vincoli \emph{commonsense} e \emph{hard}; valido se li passa tutti & corrispondenza esatta con la soluzione ufficiale \\
+Dati usati per lo sviluppo & 14 richieste di addestramento & 40 record di sviluppo \\
+Dati usati per le prove & 60 richieste di validation; 308 richieste di tre giorni del test & 30 + 60 + 60 record nuovi, disgiunti \\
+\bottomrule
+\end{tabular}
