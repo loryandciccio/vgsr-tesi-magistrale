@@ -86,7 +86,7 @@ Il codice conserva anche le versioni intermedie dello sviluppo, riassunto nell'A
 
 ## Rigenerare tabelle e grafici
 
-Servono Python 3.11 o successivo e matplotlib. Dalla radice di questa cartella:
+Servono Python 3.11 o successivo, matplotlib e, per i grafici, pdfLaTeX (TeX Live), che matplotlib usa per comporre testi e caratteri come nella tesi. Dalla radice di questa cartella:
 
 ```
 python3 scripts/thesis_figures/tabelle_report.py
@@ -94,7 +94,7 @@ python3 scripts/thesis_figures/tabelle_tesi.py
 python3 scripts/thesis_figures/figure_tesi.py
 ```
 
-I tre script leggono solo i dati riassuntivi in `docs/reports/` e riscrivono le tabelle e i grafici della tesi; il risultato è identico ai file presenti in `tesi/`. In testa a ogni tabella generata un commento indica lo script e il dato di partenza. Altri tre script, `analisi_aggiuntive.py`, `repair_r4_r5.py` e `casi_studio.py`, leggono anche i dati completi delle run, che qui non sono inclusi: i loro risultati sono salvati in `docs/reports/analisi_aggiuntive_20261129.metrics.json` e in `docs/tesi/dati/`, e le tabelle e i grafici che producono sono già in `tesi/`.
+I tre script leggono solo i dati riassuntivi in `docs/reports/` e riscrivono le tabelle e i grafici della tesi. Le tabelle risultano identiche ai file presenti in `tesi/`; i grafici anche, a meno della data di creazione e dell'identificativo che pdfLaTeX scrive in ogni PDF. La verifica è stata fatta con Python 3.14, matplotlib 3.11 e pdfTeX 1.40.29. In testa a ogni tabella generata un commento indica lo script e il dato di partenza. Altri tre script, `analisi_aggiuntive.py`, `repair_r4_r5.py` e `casi_studio.py`, leggono anche i dati completi delle run, che qui non sono inclusi: i loro risultati sono salvati in `docs/reports/analisi_aggiuntive_20261129.metrics.json` e in `docs/tesi/dati/`, e le tabelle e i grafici che producono sono già in `tesi/`.
 
 ## Eseguire i test del nucleo di Trip
 
@@ -121,6 +121,22 @@ Ogni esecuzione è descritta da un protocollo congelato (`protocols/` per Travel
 Gli esperimenti hanno usato il servizio del laboratorio di intelligenza artificiale dell'Università Roma Tre, come indicato nel Capitolo 4 della tesi. In questa cartella il suo indirizzo è sostituito dal segnaposto `https://<servizio-modelli>/v1`: per rieseguire va sostituito in tutta la cartella con l'indirizzo del proprio servizio (per il codice di TravelPlanner è in `src/autonomous_llm_planning/config.py`, per Trip in `trip/generalization/live/https.py`). Nel codice e nei protocolli i modelli compaiono con le etichette del servizio: `lab-qwen38` è Qwen3.8-Flash-Next, `lab-glm53-fast` è GLM-5.3-Flash.
 
 Le impostazioni dei modelli e i budget sono riassunti nella Tabella 4.2 della tesi, la procedura nell'Appendice A. I modelli sono stati usati in forma quantizzata attraverso un servizio non deterministico anche a temperatura zero, quindi una nuova esecuzione può dare risultati diversi.
+
+### Versioni dei dati e del valutatore
+
+Questi sono i file usati negli esperimenti, con l'impronta SHA-256 che li identifica. Le stesse impronte sono registrate nel codice, nei protocolli e nei file di metriche in `docs/reports/`. La campagna sul test rifiuta un `test.csv` diverso, e la valutazione ufficiale rifiuta annotazioni o un `eval.py` diversi; le impronte dei due file di controlli sono registrate, ma non confrontate.
+
+| Dati o strumento | Versione | SHA-256 |
+|---|---|---|
+| TravelPlanner, `train.csv` (solo sviluppo) | [osunlp/TravelPlanner](https://huggingface.co/datasets/osunlp/TravelPlanner/tree/8736504ecfc31b7f8b7e40122873c337e83fff7c) su Hugging Face, revisione `8736504ecfc31b7f8b7e40122873c337e83fff7c` | `2c02c4a31bf08599ea84013565a05d9a1a0a1b0c7613ded0ca932fb964780da1` |
+| TravelPlanner, `validation.csv` | stessa revisione | `0e54b26b13c0b6d50e8683765e930bffca949488c44634e530da899914d40e80` |
+| TravelPlanner, `test.csv` (1.000 richieste, senza annotazioni) | stessa revisione | `d1c8918683455ee9986e2e61a1aa31cf8f7a493a775b6d7ff59f26a421b89cc1` |
+| TravelPlanner, `test.csv` con le annotazioni, usato solo dal valutatore ufficiale | revisione `c0edcef5486863c597a7a070c0fa1860430c6343` | `841ad5d3d447b673ca208c2c620c9c1600267ca43c1aff135ffa1d92f1da06ea` |
+| Valutatore ufficiale, `evaluation/eval.py` | [OSU-NLP-Group/TravelPlanner](https://github.com/OSU-NLP-Group/TravelPlanner), commit `98f73a461676cec96ee24eaf28476e6a0e5bf91e` | `8439d0f04716bbb60a1f2ae7f14e5e1fc365ba9a8b7e3f079fcc416632826040` |
+| Controlli del valutatore, `commonsense_constraint.py` e `hard_constraint.py` | stesso repository, commit `e52c87f4ac348a3410c46dc3553c519db5ec5e23` | `13cfda27b03d3c638a3a597a8a5f9cbb21ab49fe482745f13db435c9b0c88a6d` e `18ffc300e9b61b87bcaf27fd54c5aa09c1319a4f403f308b53df3b696e5185b5` |
+| NATURAL PLAN, `trip_planning.json` | distribuzione ufficiale degli autori | `15c4755daec9433115f3a9f0dfdca5edafd4a10a7f51b742315eee65c6281e08` |
+
+Il valutatore ufficiale è stato eseguito senza rete, con la libreria `datasets` 5.1.0: l'unica sostituzione è il caricamento delle annotazioni, letto dal file locale indicato sopra (`scripts/evaluate_qwen308_official.py` e `scripts/evaluate_glm308_official.py`). I record di ciascuna run di Trip sono estratti da `trip_planning.json` con il seme indicato nel protocollo, che registra anche l'impronta del sottoinsieme estratto.
 
 ## Note
 
