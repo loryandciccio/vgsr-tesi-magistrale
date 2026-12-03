@@ -231,9 +231,10 @@ generalization/
               build_toy_benchmarks.py  -> domains/benchmarks/<nome>/{benchmark.json, data.jsonl}
   formats/    parser Python di riferimento per NATURAL PLAN (sostituito dalle regole)
   parity/     controlli offline su dati reali (TravelPlanner blocco 1, NATURAL PLAN)
-  tests/      63 test offline
+  tests/      507 test offline
 ```
 
 ```bash
 cd generalization && python3 -m unittest tests/test_generalization.py tests/test_parity_io.py tests/test_end_to_end.py tests/test_natural_plan.py tests/test_onboarding.py
+cd generalization && python3 -m unittest discover -s tests   # tutti i test
 ```

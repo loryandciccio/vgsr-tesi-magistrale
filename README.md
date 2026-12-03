@@ -23,6 +23,7 @@ Questa cartella contiene il testo della tesi, i dati riassuntivi e gli script da
 | `protocols/` | Protocolli congelati delle campagne su TravelPlanner |
 | `scripts/*.py` | Esecuzione delle campagne, valutazione ufficiale e analisi da cui derivano i dati riassuntivi |
 | `trip/generalization/` | Nucleo generico usato per Trip |
+| `trip/generalization/tests/` | Test automatici del nucleo generico, eseguibili senza rete e senza i dati delle run |
 | `trip/docs/` | Ipotesi e rapporti delle tre run di Trip |
 | `trip/results/` | Per ciascuna run di Trip, l'esito di ogni episodio (`campaigns.json`) e il riepilogo (`report.json`) |
 
@@ -95,6 +96,16 @@ python3 scripts/thesis_figures/figure_tesi.py
 
 I tre script leggono solo i dati riassuntivi in `docs/reports/` e riscrivono le tabelle e i grafici della tesi; il risultato è identico ai file presenti in `tesi/`. In testa a ogni tabella generata un commento indica lo script e il dato di partenza. Altri tre script, `analisi_aggiuntive.py`, `repair_r4_r5.py` e `casi_studio.py`, leggono anche i dati completi delle run, che qui non sono inclusi: i loro risultati sono salvati in `docs/reports/analisi_aggiuntive_20261129.metrics.json` e in `docs/tesi/dati/`, e le tabelle e i grafici che producono sono già in `tesi/`.
 
+## Eseguire i test del nucleo di Trip
+
+Serve Python 3.11 o successivo, senza pacchetti esterni; i test sono stati provati con Python 3.13 e 3.14. Dalla radice di questa cartella:
+
+```
+cd trip/generalization && python3 -m unittest discover -s tests
+```
+
+I 507 test usano un modello finto o nessun modello: non chiamano il servizio dei modelli e non leggono i dati delle run. Controllano la verifica, la costruzione dei grafi e dei piani, la riparazione selettiva e globale e il rispetto dei budget di chiamate.
+
 ## Dai dati delle run ai dati riassuntivi
 
 I file `.metrics.json` sono calcolati dai dati completi delle run con gli script di analisi in `scripts/`, per esempio `analyze_structure_full.py`, `analyze_thesis_tables.py`, `analyze_thesis_extra.py`, `analyze_repair_locality.py`, `analyze_failure_categories.py`, `compare_qwen308_local_official.py` e `compare_glm308_local_official.py`. I dati completi comprendono i piani prodotti, le risposte del modello e i registri delle chiamate: circa 17 GB per TravelPlanner e 185 MB per Trip. Per le dimensioni non sono inclusi; per Trip sono inclusi gli esiti di ogni episodio in `trip/results/`.
@@ -114,6 +125,6 @@ Le impostazioni dei modelli e i budget sono riassunti nella Tabella 4.2 della te
 ## Note
 
 - Questa cartella è una selezione del progetto: non contiene i dati completi delle run, i dataset dei benchmark, le credenziali e i documenti di lavoro interni. Alcuni rapporti nominano file che non fanno parte di questa selezione.
-- I test automatici del codice non sono inclusi, perché in gran parte leggono i dataset dei benchmark; restano nell'archivio del progetto.
+- Dei test automatici sono inclusi solo quelli del nucleo generico. Non sono inclusi i test del sistema per TravelPlanner, che in gran parte leggono i dataset dei benchmark, né i test del nucleo legati ai protocolli e all'esecuzione delle run, che leggono file non inclusi; restano nell'archivio del progetto. Due test citano un documento interno sugli invarianti del nucleo, che non fa parte di questa selezione.
 - Rispetto alla versione originale sono stati tolti alcuni commenti e note interne, e l'indirizzo del servizio dei modelli è sostituito da un segnaposto. Per questo le impronte del codice e dei protocolli registrate nei protocolli e nei rapporti delle run si riferiscono alla versione originale, conservata nell'archivio del progetto.
 - I rapporti delle run riportano gli identificativi dei commit dell'archivio originale, che non fanno parte di questa cartella.
