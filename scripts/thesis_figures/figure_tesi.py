@@ -65,7 +65,7 @@ def validita_costo():
                             ha='right' if off[0] < 0 else ('center' if off[0] == 0 else 'left'),
                             va='bottom' if off[1] > 2 else ('top' if off[1] < -6 else 'center'))
     ax.set_xlim(0, 11)
-    ax.set_ylim(0, 100)
+    ax.set_ylim(-5, 100)
     ax.set_ylabel(r'Piani validi (\%)')
     ax.set_xlabel('Chiamate al modello per richiesta (media)')
     etichetta(ax, '(a) TravelPlanner, 308 richieste di tre giorni')
